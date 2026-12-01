@@ -4,7 +4,7 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0D1117)](https://www.linkedin.com/in/amol-singhal257/)
 [![Email](https://img.shields.io/badge/Email-amol.singhal25@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0D1117)](mailto:amol.singhal25@gmail.com)
 
-Personal portfolio of **Amol Singhal** — Data Analyst and final-year B.Tech CSE (Data Science) student at ABESIT, Ghaziabad, graduating August 2026.
+Personal portfolio of **Amol Singhal** — Data Analyst Intern at Ikaai India Research Pvt. Ltd., MBA (Business Analytics) candidate at NMIMS CDOE, and B.Tech CSE (Data Science) graduate.
 
 ---
 
@@ -49,31 +49,37 @@ Light mode (`[data-theme="light"]`) switches to a warm parchment palette (`#f5f0
 
 | # | Section | Key Content |
 |---|---|---|
-| 01 | HERO | Name, role tagline, availability status, three canvas backgrounds |
-| 02 | ABOUT | Bio paragraph, fact list (education, stack, internships), KPI cards |
-| 03 | PROJECTS | FundScope · India AQI Dashboard · UPI Fraud Risk Analyser · PM-eBus KPI |
-| 04 | EXPERIENCE | NCRTC · Internship Studio · Zidio — expandable role detail |
-| 05 | SKILLS | Power BI · SQL · Python · React · DAX · Excel — orbital display |
-| 06 | BUILDING | In-progress projects with status indicators |
+| 01 | HERO | Name, role tagline, location, perspective grid canvas |
+| 02 | ABOUT | Bio paragraph, fact list (education, stack, certifications), KPI counters, pipeline diagram |
+| 03 | SKILLS | MIS & Reporting · Data & Research · Visualization · Spreadsheets · Code & Web · AI & Cloud · Design |
+| 04 | EXPERIENCE | Ikaai India · NCRTC · Internship Studio · Zidio — expandable role detail |
+| 05 | SELECTED WORK | TenderScope · IKAAI Attendance Portal · Tender Tracker · PM-eBus KPI · India AQI Dashboard · FundScope |
+| 06 | EDUCATION | MBA Business Analytics (NMIMS CDOE) · B.Tech CSE Data Science (ABESIT) · 6 Certifications |
 | 07 | CONTACT | Email copy, GitHub, LinkedIn, CV download |
 
 ---
 
 ## Projects Showcased
 
-### FundScope — Indian Mutual Fund Analyser
-Composite scoring engine for 28 Indian mutual funds across 5 categories. Calculates CAGR, Sharpe, Alpha, Volatility, and a weighted composite score. Full-stack: Python backend + Next.js 15 UI.
-→ [github.com/Amol257/fundscope](https://github.com/Amol257/fundscope)
+### TenderScope — AI Tender Intelligence (Internal Build)
+Automated tender discovery and AI relevance classification platform monitoring 1,567 active opportunities across 57 Central, state, and private portals (32 locations) with PDF parsing and `.xlsx`/CSV exports.
 
-### India AQI Dashboard
-Real-time national air quality tracker aggregating data from 511 CPCB monitoring stations across 28 states. Gemini AI integration for contextual health-risk insights.
-→ [amol257.github.io/india-aqi-dashboard](https://amol257.github.io/india-aqi-dashboard/)
+### IKAAI Attendance Portal (Internal Build)
+Executive biometric attendance and leave portal with Wi-Fi device sync, monthly target & grace-rule KPIs (82.1% attendance, 856.0 logged hours), 30-day employee status calendars (`P / WFH / CL / HL / WO / P/2`), and one-click Excel/PDF exports.
 
-### UPI Fraud Risk Analyser
-Multi-page analytics site analysing UPI payment fraud patterns across 120 bank-channel pairs over 60 months (Jan 2020–Dec 2024). Z-score velocity anomaly detection + MinMaxScaler risk scoring (0–100).
+### Tender Tracker (Internal Build)
+Proposal operations and bid-pipeline tracker managing identified UN/NGO/Govt RFPs, pre-bid & submission countdowns, owner assignments, team workload, and dual Tracker Table / Stage Board views.
 
 ### PM-eBus Sewa KPI Dashboard
-Power BI dashboards built during NCRTC internship to track live fleet operations for 6,000+ buses under India's PM-eBus Sewa programme.
+Power BI dashboards built during NCRTC internship to track live fleet operations across India's PM-eBus Sewa programme, cutting reporting time by 20–25%.
+
+### India AQI Dashboard
+Real-time national air quality tracker aggregating data from 511 CPCB monitoring stations across 28 states with Gemini AI contextual health-risk insights.
+→ [amol257.github.io/aqi-dashboard](https://amol257.github.io/aqi-dashboard/)
+
+### FundScope — Indian Mutual Fund Analyser
+Composite scoring engine for 32 Indian mutual funds across 5 categories calculating CAGR, Sharpe, Alpha, and FundBot AI queries. Full-stack: Python/SQLite backend + Next.js 15 UI.
+→ [amol257.github.io/fundscope](https://amol257.github.io/fundscope/)
 
 ---
 
@@ -125,7 +131,7 @@ open index.html   # or use Live Server in VS Code
 
 ## Contact
 
-Open to **Data Analyst**, **BI Analyst**, and **Business Analyst** roles in Delhi NCR — August 2026.
+Data Analyst Intern at **Ikaai India Research** · Open to **Data Analyst**, **BI Analyst**, and **MIS Analyst** roles in Delhi NCR.
 
 | Channel | Link |
 |---|---|

@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AMOL SINGHAL | DATA ANALYST</title>
+    <meta name="description" content="Portfolio of Amol Singhal — Data Analyst Intern at Ikaai India Research specializing in Power BI, DAX, SQL, Python, MIS automation, and survey analytics.">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23c8ff00' font-family='monospace' font-size='18' font-weight='bold'>AS</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
@@ -17,9 +20,16 @@
             --ink: #f0ece4;
             --accent: #c8ff00;
             --accent-rgb: 200, 255, 0;
+            --accent-ink: #080a02;
             --dim: #141414;
-            --muted: #404040;
-            --border: rgba(240, 236, 228, 0.08);
+            --muted: #8e8e8e;
+            --border: rgba(240, 236, 228, 0.1);
+            --surface-soft: rgba(255, 255, 255, 0.04);
+            --surface-glass: rgba(10, 10, 10, 0.72);
+            --surface-glass-scrolled: rgba(10, 10, 10, 0.94);
+            --status-good: #4ade80;
+            --status-warn: #fbbf24;
+            --status-danger: #f87171;
             --font-display: 'Bebas Neue', sans-serif;
             --font-mono: 'DM Mono', monospace;
             --font-serif: 'Fraunces', serif;
@@ -30,9 +40,16 @@
             --ink: #1a1208;
             --accent: #8a5a00;
             --accent-rgb: 138, 90, 0;
+            --accent-ink: #f5f0e8;
             --dim: #ede5d0;
             --muted: #6a5a2a;
             --border: rgba(26, 18, 8, 0.12);
+            --surface-soft: rgba(26, 18, 8, 0.04);
+            --surface-glass: rgba(245, 240, 232, 0.88);
+            --surface-glass-scrolled: rgba(245, 240, 232, 0.96);
+            --status-good: #15803d;
+            --status-warn: #b45309;
+            --status-danger: #b91c1c;
         }
 
         [data-theme="light"] body { background-color: #f5f0e8; background-image: none; }
@@ -86,7 +103,8 @@
         [data-theme="light"] .db-sessions-value { color: var(--ink) !important; }
         [data-theme="light"] .funnel-label { fill: var(--bg) !important; }
         [data-theme="light"] .gauge-track { stroke: rgba(138, 90, 0, 0.15) !important; }
-        [data-theme="light"] .gauge-value { fill: var(--ink) !important; }
+        [data-theme="light"] .gauge-value,
+        [data-theme="light"] .dashboard-pane svg text[fill="#fff"] { fill: var(--ink) !important; }
 
         /* CONTACT HEADLINE GLOW */
         [data-theme="light"] .contact-headline { text-shadow: 0 0 30px rgba(138, 90, 0, 0.3) !important; }
@@ -106,6 +124,7 @@
         /* Lenis setup: ensure native smooth scroll is disabled so Lenis drives RAF cleanly */
         html {
             scroll-behavior: auto !important;
+            overflow-x: clip;
         }
 
         html.lenis, html.lenis body {
@@ -132,14 +151,14 @@
             background-color: var(--bg);
             color: var(--ink);
             font-family: var(--font-serif);
-            overflow-x: hidden;
+            overflow-x: clip;
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
             background-image: radial-gradient(circle at 50% 50%, #0a0a0a 0%, #000000 100%);
         }
 
         /* Selection */
-        ::selection { background: var(--accent); color: #000; }
+        ::selection { background: var(--accent); color: var(--accent-ink); }
 
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 4px; }
@@ -163,21 +182,28 @@
             opacity: 0.15;
         }
 
-        a, button { cursor: none; color: inherit; text-decoration: none; transition: all 0.3s ease; }
+        a, button { cursor: none; color: inherit; text-decoration: none; transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease; }
+        a:focus-visible, button:focus-visible, .exp-row:focus-visible, .project-row:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
         ul { list-style: none; }
 
         /* Cursor */
         #cursor {
             position: fixed;
+            top: 0; left: 0;
             width: 10px; height: 10px;
             background: var(--ink);
             border-radius: 50%;
             pointer-events: none;
             z-index: 9999;
-            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            transform: translate3d(-100px, -100px, 0);
+            will-change: transform;
+            transition: background-color 0.25s ease, border-color 0.25s ease;
         }
-        #cursor.expand { width: 56px; height: 56px; mix-blend-mode: difference; background: #fff; }
-        #cursor.accent { background-color: var(--accent); }
+        #cursor.expand { background: rgba(var(--accent-rgb), 0.1); border: 0.5px solid var(--accent); mix-blend-mode: normal; }
+        #cursor.accent { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.14); }
 
         @media (max-width: 768px) { 
             #cursor { display: none; } 
@@ -229,14 +255,15 @@
             to   { transform: scaleX(1); }
         }
 
-        /* Scroll progress bar with luminous gradient */
+        /* Scroll progress bar with luminous gradient (GPU scaleX, zero reflow) */
         #scroll-progress {
             position: fixed; top: 0; left: 0; height: 3px;
             background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.6), var(--accent));
             box-shadow: 0 0 12px var(--accent);
-            width: 0%; z-index: 1001; transform-origin: left;
+            width: 100%; transform: scaleX(0); transform-origin: left;
+            z-index: 1001;
             pointer-events: none;
-            will-change: width;
+            will-change: transform;
         }
 
         /* Nav */
@@ -247,28 +274,41 @@
             z-index: 1000;
             font-family: var(--font-mono); text-transform: uppercase;
             font-size: 0.75rem; letter-spacing: 1px;
-            background: rgba(10, 10, 10, 0.65);
+            background: var(--surface-glass);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid transparent;
             color: var(--ink);
-            transition: padding 0.4s ease, background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+            transition: padding 0.4s ease, background-color 0.4s ease, border-color 0.4s ease;
         }
         nav.nav-scrolled {
             padding: 18px 50px;
-            background: rgba(10, 10, 10, 0.92);
+            background: var(--surface-glass-scrolled);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--border);
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
         }
         .nav-left { font-weight: 500; color: var(--ink); }
+        .nav-links {
+            display: flex; align-items: center; gap: 22px;
+        }
+        .nav-anchor {
+            color: var(--muted); font-size: 0.7rem; letter-spacing: 1px;
+            position: relative; padding: 4px 0;
+            transition: color 0.25s ease;
+        }
+        .nav-anchor:hover, .nav-anchor.active { color: var(--accent); }
+        .nav-anchor.active::after {
+            content: ''; position: absolute; left: 0; right: 0; bottom: -2px;
+            height: 1.5px; background: var(--accent);
+        }
+        @media (max-width: 1024px) { .nav-links { display: none; } }
         .nav-right { display: flex; align-items: center; gap: 14px; white-space: nowrap; color: var(--ink); }
         .nav-right span { color: var(--muted); }
         .dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; flex-shrink: 0; box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.6); }
         #theme-toggle {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
             color: var(--ink);
             font-family: var(--font-mono);
             font-size: 0.75rem;
@@ -276,7 +316,7 @@
             text-transform: uppercase;
             cursor: pointer;
             padding: 4px 10px;
-            transition: all 0.3s;
+            transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
             border-radius: 4px;
         }
         #theme-toggle:hover { color: var(--accent); border-color: var(--accent); background: rgba(var(--accent-rgb), 0.1); }
@@ -324,8 +364,9 @@
             #theme-toggle { 
                 font-size: 0 !important; 
                 padding: 0 !important;
-                width: 42px;
-                height: 42px;
+                width: 32px;
+                height: 32px;
+                margin-top: 4px;
                 border: 1.5px solid var(--accent);
                 border-radius: 50%;
                 display: flex;
@@ -334,12 +375,13 @@
                 background: rgba(var(--accent-rgb), 0.12);
                 position: relative;
                 letter-spacing: 0 !important;
+                flex-shrink: 0;
             }
             #theme-toggle::before {
                 content: "THEME";
-                font-size: 0.5rem;
+                font-size: 0.45rem;
                 position: absolute;
-                top: -14px;
+                top: -10px;
                 left: 50%;
                 transform: translateX(-50%);
                 color: var(--accent);
@@ -348,7 +390,7 @@
             }
             #theme-toggle::after { 
                 content: "◑"; 
-                font-size: 1.3rem; 
+                font-size: 1.05rem; 
                 color: var(--accent);
                 display: block;
                 line-height: 1;
@@ -364,31 +406,31 @@
             position: relative;
         }
 
-        /* ── SCROLL REVEAL ANIMATIONS ── */
-        .reveal-item {
+        /* ── SCROLL REVEAL ANIMATIONS (only hidden when JS is active) ── */
+        html.js .reveal-item {
             opacity: 0;
             transform: translateY(32px);
             transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: opacity, transform;
         }
-        .reveal-item.revealed {
+        html.js .reveal-item.revealed {
             opacity: 1;
             transform: translateY(0);
         }
 
-        .reveal-stagger > * {
+        html.js .reveal-stagger > * {
             opacity: 0;
             transform: translateY(24px);
             transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: opacity, transform;
         }
-        .reveal-stagger.revealed > *:nth-child(1) { transition-delay: 0.04s; opacity: 1; transform: translateY(0); }
-        .reveal-stagger.revealed > *:nth-child(2) { transition-delay: 0.12s; opacity: 1; transform: translateY(0); }
-        .reveal-stagger.revealed > *:nth-child(3) { transition-delay: 0.20s; opacity: 1; transform: translateY(0); }
-        .reveal-stagger.revealed > *:nth-child(4) { transition-delay: 0.28s; opacity: 1; transform: translateY(0); }
-        .reveal-stagger.revealed > *:nth-child(5) { transition-delay: 0.36s; opacity: 1; transform: translateY(0); }
-        .reveal-stagger.revealed > *:nth-child(6) { transition-delay: 0.44s; opacity: 1; transform: translateY(0); }
-        .reveal-stagger.revealed > *:nth-child(7) { transition-delay: 0.52s; opacity: 1; transform: translateY(0); }
+        html.js .reveal-stagger.revealed > *:nth-child(1) { transition-delay: 0.04s; opacity: 1; transform: translateY(0); }
+        html.js .reveal-stagger.revealed > *:nth-child(2) { transition-delay: 0.12s; opacity: 1; transform: translateY(0); }
+        html.js .reveal-stagger.revealed > *:nth-child(3) { transition-delay: 0.20s; opacity: 1; transform: translateY(0); }
+        html.js .reveal-stagger.revealed > *:nth-child(4) { transition-delay: 0.28s; opacity: 1; transform: translateY(0); }
+        html.js .reveal-stagger.revealed > *:nth-child(5) { transition-delay: 0.36s; opacity: 1; transform: translateY(0); }
+        html.js .reveal-stagger.revealed > *:nth-child(6) { transition-delay: 0.44s; opacity: 1; transform: translateY(0); }
+        html.js .reveal-stagger.revealed > *:nth-child(7) { transition-delay: 0.52s; opacity: 1; transform: translateY(0); }
 
         .section-header {
             display: flex; gap: 20px; margin-bottom: 70px;
@@ -403,34 +445,34 @@
 
         /* Hero */
         #hero {
-            min-height: 100vh; padding: 0 50px;
+            min-height: 100svh; padding: 0 50px;
             display: flex; flex-direction: column; justify-content: space-between;
-            padding-top: 80px; padding-bottom: 60px;
+            padding-top: 96px; padding-bottom: 24px;
             will-change: transform, opacity;
         }
         .hero-top {
             display: flex; justify-content: space-between; align-items: flex-start;
             font-family: var(--font-mono); font-size: 0.8rem;
-            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 40px;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
         }
         .hero-main { 
             flex-grow: 1; 
             display: flex;
             flex-direction: column;
             justify-content: center;
-            margin: 60px 0;
+            margin: 8px 0;
             will-change: transform, opacity;
         }
         .hero-headline {
             font-family: var(--font-display);
-            font-size: clamp(3rem, 10vw, 8.2rem);
-            line-height: 0.85;
+            font-size: clamp(2.6rem, min(7.6vw, 12.8vh), 6.8rem);
+            line-height: 0.94;
             text-transform: uppercase;
             letter-spacing: -0.02em;
             font-weight: 400;
-            margin-bottom: 60px;
+            margin-bottom: 12px;
         }
-        .hero-headline div { overflow: hidden; display: block; padding-bottom: 2px; }
+        .hero-headline div { overflow: hidden; display: block; padding: 0.04em 0 0.08em; }
         .hero-headline span {
             display: inline-block; transform: translateY(110%);
             transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -508,7 +550,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(200, 255, 0, 0.03);
+            background: rgba(var(--accent-rgb), 0.03);
             flex-shrink: 0;
             gap: 8px;
         }
@@ -543,25 +585,25 @@
         .mobile-project-tabs {
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
             flex-shrink: 0;
-            flex-wrap: nowrap;
+            flex-wrap: wrap;
+            justify-content: flex-end;
         }
 
         .mobile-proj-pill {
             font-family: var(--font-mono);
-            font-size: 0.58rem;
-            letter-spacing: 0.5px;
-            padding: 2.5px 7px;
-            background: rgba(255, 255, 255, 0.04);
+            font-size: 0.54rem;
+            letter-spacing: 0.4px;
+            padding: 2.5px 6px;
+            background: var(--surface-soft);
             color: var(--muted);
             border: 1px solid var(--border);
             border-radius: 3px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
             white-space: nowrap;
             line-height: 1.2;
-            outline: none;
         }
 
         .mobile-proj-pill:hover {
@@ -571,7 +613,7 @@
 
         .mobile-proj-pill.active {
             background: var(--accent) !important;
-            color: #000 !important;
+            color: var(--accent-ink) !important;
             border-color: var(--accent) !important;
             font-weight: 600;
             box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.35);
@@ -881,7 +923,7 @@
             padding: 2px 0;
         }
         .aqi-top-label { font-size: 7.5px; font-family: var(--font-mono); color: var(--accent); letter-spacing: 2px; margin-bottom: 2px; }
-        .aqi-main-status { font-size: 20px; font-family: var(--font-display); color: #fff; margin-bottom: 2px; }
+        .aqi-main-status { font-size: 20px; font-family: var(--font-display); color: var(--ink); margin-bottom: 2px; }
         .aqi-footer-stats {
             width: 100%;
             display: grid;
@@ -894,8 +936,184 @@
         }
         .aqi-f-item { display: flex; flex-direction: column; gap: 2px; text-align: center; }
         .aqi-f-label { font-size: 7px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; }
-        .aqi-f-val { font-size: 15px; font-family: var(--font-display); color: #fff; line-height: 1; }
+        .aqi-f-val { font-size: 15px; font-family: var(--font-display); color: var(--ink); line-height: 1; }
         .aqi-f-sub { font-size: 8px; color: var(--muted); margin-top: 1px; }
+
+        /* TenderScope Screenshot Replica Styles */
+        .ts-mock {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-family: var(--font-mono);
+            min-height: 0;
+        }
+        .ts-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .ts-brand {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 8px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+        .ts-brand-sub { color: var(--muted); font-weight: 400; font-size: 7px; }
+        .ts-nav-pills {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .ts-nav-pill {
+            font-size: 6.5px;
+            padding: 2px 5px;
+            border-radius: 3px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            background: var(--surface-soft);
+        }
+        .ts-nav-pill.active {
+            background: rgba(var(--accent-rgb), 0.14);
+            border-color: var(--accent);
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .ts-kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 5px;
+        }
+        .ts-kpi-box {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 5px 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .ts-kpi-box.active {
+            border-top: 2px solid var(--accent);
+            background: rgba(var(--accent-rgb), 0.06);
+        }
+        .ts-kpi-title { font-size: 6.2px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ts-kpi-num { font-family: var(--font-display); font-size: 16px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+        .ts-kpi-box.active .ts-kpi-num { color: var(--accent); }
+        .ts-kpi-sub { font-size: 5.8px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ts-filter-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .ts-filter-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+        .ts-filter-pill {
+            font-size: 6.2px;
+            padding: 2px 6px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            background: var(--surface-soft);
+            cursor: pointer;
+            font-family: var(--font-mono);
+            transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .ts-filter-pill:hover {
+            border-color: var(--accent);
+            color: var(--ink);
+        }
+        .ts-filter-pill.active {
+            background: var(--accent);
+            color: var(--accent-ink);
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+        .ts-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+            padding: 4px 6px;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            background: var(--surface-soft);
+            font-size: 6.2px;
+            color: var(--muted);
+        }
+        .ts-toolbar-tools { display: flex; gap: 4px; flex-shrink: 0; }
+        .ts-tool-btn {
+            padding: 1.5px 4px;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            color: var(--ink);
+            font-size: 6px;
+        }
+        .ts-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+        .ts-row-card {
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 5px 7px;
+            background: var(--surface-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .ts-row-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 6px;
+        }
+        .ts-row-title {
+            font-size: 7.2px;
+            line-height: 1.25;
+            color: var(--ink);
+            font-weight: 500;
+        }
+        .ts-aligned-badge {
+            font-size: 6px;
+            padding: 1.5px 5px;
+            border-radius: 999px;
+            border: 1px solid var(--status-good);
+            color: var(--status-good);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .ts-row-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            font-size: 6px;
+            color: var(--muted);
+            flex-wrap: wrap;
+        }
+        .ts-tag-chip {
+            padding: 1px 4px;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            color: var(--ink);
+            font-size: 5.8px;
+        }
+        @media (max-width: 600px) {
+            .ts-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
 
         .dashboard-footer {
             padding: 0;
@@ -925,10 +1143,10 @@
         @keyframes blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 
         /* india map special colors */
-        .india-fill { transition: all 0.5s ease; }
+        .india-fill { transition: fill 0.5s ease, stroke 0.5s ease, filter 0.5s ease; }
         .scanning .india-fill { filter: brightness(1.2); }
-        .hero-bottom { padding-top: 40px; }
-        .hero-divider { height: 1px; background: var(--ink); width: 100%; margin-bottom: 28px; }
+        .hero-bottom { padding-top: 20px; }
+        .hero-divider { height: 1px; background: var(--ink); width: 100%; margin-bottom: 20px; }
         .hero-tagline-row {
             display: flex; justify-content: space-between; align-items: center;
             font-family: var(--font-mono); font-size: 0.85rem;
@@ -943,7 +1161,7 @@
             will-change: transform;
             transition: transform 0.2s ease-out;
         }
-        .marquee-container.accent-bg { background: var(--accent); color: #000; border-color: var(--accent); }
+        .marquee-container.accent-bg { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
         .marquee-container.accent-text { color: var(--accent); }
         .marquee-content {
             display: inline-flex;
@@ -989,7 +1207,7 @@
         .stats-col { display: flex; flex-direction: column; gap: 40px; flex: 1; }
         .stats-col-right { border-left: 1px solid var(--border); padding-left: 32px; }
         .stat-block { display: flex; flex-direction: column; gap: 8px; }
-        .stat-num { font-family: var(--font-display); font-size: clamp(55px, 9vw, 110px); line-height: 1; }
+        .stat-num { font-family: var(--font-display); font-size: clamp(55px, 9vw, 110px); line-height: 1; font-variant-numeric: tabular-nums; }
         .stat-label { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; }
         .about-right { display: flex; flex-direction: column; gap: 12px; padding-top: 10px; }
         .bio-text { font-size: 1.4rem; line-height: 1.65; }
@@ -1003,11 +1221,11 @@
         .skill-row {
             display: grid; grid-template-columns: 240px 1fr; gap: 40px;
             padding: 32px 0; border-bottom: 1px solid var(--border);
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); align-items: center;
+            transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), padding-left 0.25s cubic-bezier(0.16, 1, 0.3, 1), padding-right 0.25s cubic-bezier(0.16, 1, 0.3, 1); align-items: center;
             position: relative; overflow: hidden;
         }
         .skill-row:hover {
-            background-color: var(--accent); color: #000;
+            background-color: var(--accent); color: var(--accent-ink);
             padding-left: 20px; padding-right: 20px;
             margin-left: -20px; margin-right: -20px;
         }
@@ -1033,14 +1251,14 @@
             opacity: 0.4;
         }
         .packet {
-            position: absolute; width: 12px; height: 1px; background: var(--accent);
+            position: absolute; left: 0; width: 12px; height: 1px; background: var(--accent);
             box-shadow: 0 0 8px var(--accent); border-radius: 1px;
             animation: packet-move linear infinite; opacity: 0;
         }
         @keyframes packet-move {
-            0% { left: 110%; opacity: 0; }
+            0% { transform: translateX(100vw); opacity: 0; }
             10%, 90% { opacity: 1; }
-            100% { left: -20%; opacity: 0; }
+            100% { transform: translateX(-120px); opacity: 0; }
         }
 
         .encr-list { display: flex; flex-direction: column; gap: 10px; pointer-events: none; margin-left: auto; margin-top: -4px; }
@@ -1052,21 +1270,21 @@
         @keyframes encr-slide { from{transform:translateX(-100%)} to{transform:translateX(300%)} }
         
         .signal-list { display: flex; align-items: flex-end; gap: 3px; pointer-events: none; margin-left: auto; margin-top: -2px; }
-        .signal-bar { width: 2px; background: var(--accent); animation: signal-pulse 1.2s ease-in-out infinite; transform-origin: bottom; }
+        .signal-bar { width: 2px; height: 100%; background: var(--accent); animation: signal-pulse 1.2s ease-in-out infinite; transform-origin: bottom; }
         .signal-bar:nth-child(2) { animation-delay: 0.2s; animation-duration: 0.8s; }
         .signal-bar:nth-child(3) { animation-delay: 0.4s; animation-duration: 1.5s; }
         .signal-bar:nth-child(4) { animation-delay: 0.1s; animation-duration: 1.1s; }
         .signal-bar:nth-child(5) { animation-delay: 0.3s; animation-duration: 0.9s; }
-        @keyframes signal-pulse { 0%, 100% { height: 40%; opacity: 0.3; } 50% { height: 100%; opacity: 1; } }
+        @keyframes signal-pulse { 0%, 100% { transform: scaleY(0.4); opacity: 0.3; } 50% { transform: scaleY(1); opacity: 1; } }
 
-        .hex-tag { position: absolute; padding: 2px 5px; border: 1px solid rgba(200,255,0,0.3); background: rgba(200,255,0,0.05); font-family: var(--font-mono); font-size: 8px; color: var(--accent); animation: hex-float 4s ease-in-out infinite, hex-fade 4s ease-in-out infinite; }
+        .hex-tag { position: absolute; padding: 2px 5px; border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.05); font-family: var(--font-mono); font-size: 8px; color: var(--accent); animation: hex-float 4s ease-in-out infinite, hex-fade 4s ease-in-out infinite; }
         @keyframes hex-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
         @keyframes hex-fade { 0%,100% { opacity: 0; } 20%,80% { opacity: 0.9; } }
-        .via { position: absolute; width: 10px; height: 10px; border: 1px solid rgba(200,255,0,0.2); border-radius: 50%; animation: via-pulse 3s ease-in-out infinite; }
+        .via { position: absolute; width: 10px; height: 10px; border: 1px solid rgba(var(--accent-rgb), 0.2); border-radius: 50%; animation: via-pulse 3s ease-in-out infinite; }
         @keyframes via-pulse { 0%,100% { transform:scale(1); opacity:0.3; } 50% { transform:scale(1.8); opacity:0.6; } }
         .blip { position: absolute; width: 4px; height: 8px; background: var(--accent); animation: blip-flash 0.5s ease infinite; }
         @keyframes blip-flash { 0%,100% { opacity:0; } 50% { opacity:0.6; } }
-        .bin-cluster { position: absolute; display: flex; flex-direction: column; font-family: var(--font-mono); font-size: 8px; color: rgba(200,255,0,0.5); line-height: 1.1; }
+        .bin-cluster { position: absolute; display: flex; flex-direction: column; font-family: var(--font-mono); font-size: 8px; color: rgba(var(--accent-rgb), 0.5); line-height: 1.1; }
         .bin-cluster span { animation: blink 2s infinite; }
         .glitch-word { position: absolute; font-family: var(--font-mono); font-size: 7px; color: var(--accent); letter-spacing: 0.4em; animation: glitch-word-anim 6s ease-in-out infinite; }
         @keyframes glitch-word-anim { 0%,100% { opacity:0; transform: skewX(0deg); } 10%,90% { opacity:0.6; } 50% { transform: skewX(25deg); } 60% { transform: skewX(-25deg); } }
@@ -1085,26 +1303,25 @@
         }
         .pipeline-shimmer {
             position: absolute;
-            top: 0;
+            top: 0; left: 0;
             width: 96px;
             height: 100%;
             background: linear-gradient(to right, transparent, rgba(255,255,255,0.03), transparent);
-            transform: skewX(12deg);
             animation: shimmer 2s linear infinite;
         }
-        @keyframes shimmer { from{left:-100%} to{left:200%} }
+        @keyframes shimmer { from{transform:translateX(-120px) skewX(12deg)} to{transform:translateX(560px) skewX(12deg)} }
         .exp-row { width: 100%; border-bottom: 1px solid var(--border); overflow: hidden; }
         .exp-header {
             display: grid; grid-template-columns: 55px 1fr 1fr 130px; gap: 30px;
             padding: 38px 0; align-items: center;
-            font-family: var(--font-mono); transition: all 0.3s; cursor: pointer;
+            font-family: var(--font-mono); transition: color 0.3s ease; cursor: pointer;
         }
         .exp-row:hover .exp-company,
         .exp-row:hover .exp-role,
         .exp-row:hover .exp-id,
         .exp-row:hover .exp-date {
             color: var(--accent);
-            text-shadow: 0 0 20px var(--accent), 0 0 10px rgba(200, 255, 0, 0.6);
+            text-shadow: 0 0 20px var(--accent), 0 0 10px rgba(var(--accent-rgb), 0.6);
         }
         .exp-row:hover { background: rgba(255,255,255,0.03); }
         .exp-id { color: var(--muted); font-size: 0.85rem; transition: color 0.3s; }
@@ -1130,7 +1347,7 @@
             transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
         }
         .exp-row.active .exp-content {
-            max-height: 700px; padding: 36px 60px;
+            max-height: 980px; padding: 36px 60px;
             transition: max-height 0.6s ease-in-out;
         }
         .exp-bullets { margin-bottom: 28px; display: flex; flex-direction: column; gap: 10px; }
@@ -1152,7 +1369,7 @@
         }
         .exp-quote strong {
             color: var(--accent);
-            text-shadow: 0 0 10px rgba(200, 255, 0, 0.4);
+            text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.4);
             font-weight: 600;
             display: block;
             margin-bottom: 6px;
@@ -1171,7 +1388,7 @@
             align-items: center;
             gap: 16px;
             padding-top: 16px;
-            opacity: 0.35;
+            opacity: 0.72;
             font-family: var(--font-mono);
             font-size: 0.68rem;
             color: var(--muted);
@@ -1210,7 +1427,7 @@
         }
         .project-row.active-scroll .project-name {
             color: var(--accent);
-            text-shadow: 0 0 15px rgba(200, 255, 0, 0.5);
+            text-shadow: 0 0 15px rgba(var(--accent-rgb), 0.5);
         }
         [data-theme="light"] .project-row.active-scroll .project-name {
             text-shadow: 0 0 15px rgba(138, 90, 0, 0.45) !important;
@@ -1249,6 +1466,12 @@
             transition: color 0.25s;
             font-weight: 500;
         }
+        .view-link-muted {
+            color: var(--muted);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.8px;
+        }
         .project-row:hover .view-link {
             color: var(--ink);
         }
@@ -1271,7 +1494,7 @@
         }
         .project-row:hover .project-name {
             color: var(--accent);
-            text-shadow: 0 0 15px rgba(200, 255, 0, 0.6);
+            text-shadow: 0 0 15px rgba(var(--accent-rgb), 0.6);
         }
 
         /* Direct Visible Project Details */
@@ -1388,17 +1611,17 @@
         .dashboard-pane::before {
             content: "";
             position: absolute;
-            top: -160px; left: 0; right: 0;
+            top: 0; left: 0; right: 0;
             height: 160px;
-            background: linear-gradient(to bottom, transparent, rgba(200, 255, 0, 0.1), transparent);
+            background: linear-gradient(to bottom, transparent, rgba(var(--accent-rgb), 0.1), transparent);
             z-index: 10;
             pointer-events: none;
             animation: scanline-sweep 8s linear infinite;
         }
 
         @keyframes scanline-sweep {
-            from { top: -160px; }
-            to { top: calc(100% + 160px); }
+            from { transform: translateY(-160px); }
+            to { transform: translateY(620px); }
         }
 
         .project-desc-inner {
@@ -1426,9 +1649,9 @@
         .edu-year { text-align: right; color: var(--muted); font-size: 0.88rem; }
         .certs-container { margin-top: 55px; }
         .certs-title { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 36px; border-bottom: 2px solid var(--ink); display: inline-block; padding-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
-        .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-        .cert-chip { border: 1px solid var(--border); padding: 16px; font-family: var(--font-mono); font-size: 0.76rem; transition: all 0.25s; text-transform: uppercase; letter-spacing: 0.5px; display: block; color: var(--ink); text-decoration: none; }
-        .cert-chip:hover { border-color: var(--accent); background: rgba(200, 255, 0, 0.04); }
+        .certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .cert-chip { border: 1px solid var(--border); padding: 16px; font-family: var(--font-mono); font-size: 0.76rem; transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease; text-transform: uppercase; letter-spacing: 0.5px; display: block; color: var(--ink); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cert-chip:hover { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.04); }
         .cert-link:hover { color: var(--accent); }
 
         /* Contact */
@@ -1450,9 +1673,9 @@
         .contact-headline {
             font-family: var(--font-display);
             font-size: clamp(4rem, 15vw, 12rem); line-height: 0.85;
-            letter-spacing: -4px; transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+            letter-spacing: -4px; transition: color 0.6s cubic-bezier(0.19, 1, 0.22, 1), text-shadow 0.6s cubic-bezier(0.19, 1, 0.22, 1);
             color: var(--accent);
-            text-shadow: 0 0 30px rgba(200, 255, 0, 0.4);
+            text-shadow: 0 0 30px rgba(var(--accent-rgb), 0.4);
             cursor: pointer;
             position: relative;
         }
@@ -1471,10 +1694,10 @@
         }
         .cta-btn {
             border: 1px solid var(--ink); padding: 14px 32px;
-            transition: all 0.3s; font-family: var(--font-mono); font-size: 0.88rem;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; font-family: var(--font-mono); font-size: 0.88rem;
             text-transform: uppercase; letter-spacing: 1px; cursor: pointer; background: transparent; color: var(--ink);
         }
-        .cta-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+        .cta-btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
         .contact-email { font-size: 1.15rem; }
         .contact-info {
             font-family: var(--font-mono); color: var(--muted);
@@ -1488,11 +1711,11 @@
         }
         .contact-link {
             color: var(--muted); border: 1px solid var(--border);
-            padding: 10px 20px; transition: all 0.2s;
+            padding: 10px 20px; transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
         }
         .contact-link:hover { color: var(--accent); border-color: var(--accent); }
         .cv-btn { color: var(--accent); border-color: var(--accent); }
-        .cv-btn:hover { background: var(--accent); color: #000; }
+        .cv-btn:hover { background: var(--accent); color: var(--accent-ink); }
 
         /* Footer */
         footer {
@@ -1528,16 +1751,15 @@
         #hero { position: relative; }
         #hero > *:not(#canvas-grid) { position: relative; z-index: 1; }
 
-        /* Global Section Padding Uniformity */
-        section { padding-top: 100px !important; padding-bottom: 100px !important; }
-        #hero { padding-top: 80px !important; padding-bottom: 60px !important; }
-        #contact { min-height: 80vh !important; }
+        /* Global Section Spacing */
+        #hero { padding-top: 96px; padding-bottom: 24px; }
+        #contact { min-height: 80vh; }
 
         /* Final Polish Components */
-        .exp-row { transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1); border-top: 1px solid var(--border); overflow: hidden; }
-        .exp-row:hover { background: rgba(200, 255, 0, 0.03); padding-left: 15px; border-left: 3px solid var(--accent); }
+        .exp-row { transition: background-color 0.4s cubic-bezier(0.19, 1, 0.22, 1), padding-left 0.4s cubic-bezier(0.19, 1, 0.22, 1), border-color 0.4s cubic-bezier(0.19, 1, 0.22, 1); border-top: 1px solid var(--border); overflow: hidden; }
+        .exp-row:hover { background: rgba(var(--accent-rgb), 0.03); padding-left: 15px; border-left: 3px solid var(--accent); }
         .tag {
-            background: rgba(240, 236, 228, 0.04);
+            background: var(--surface-soft);
             border: 1px solid var(--border);
             padding: 5px 12px;
             font-family: var(--font-mono);
@@ -1545,16 +1767,16 @@
             color: var(--muted);
             text-transform: uppercase;
             letter-spacing: 1px;
-            transition: all 0.3s ease;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
             display: inline-block;
             margin: 4px;
             cursor: pointer;
         }
         .tag:hover {
             background: var(--accent);
-            color: #000;
+            color: var(--accent-ink);
             border-color: var(--accent);
-            box-shadow: 0 0 20px rgba(200, 255, 0, 0.3);
+            box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.3);
             transform: translateY(-2px);
         }
 
@@ -1571,6 +1793,7 @@
                 display: flex;
                 flex-direction: column;
                 position: relative;
+                z-index: 1;
             }
 
             /* Hide the separate bulky sticky dashboard on mobile viewports */
@@ -1578,13 +1801,14 @@
                 display: none !important;
             }
 
-            /* Sleek, ultra-compact sticky project jumper bar (only 36px tall, stays flush with navbar) */
+            /* Sleek, ultra-compact sticky project jumper bar */
             .mobile-project-bar {
                 display: block;
                 position: sticky;
-                top: 48px;
-                z-index: 60;
-                background: rgba(10, 10, 10, 0.94);
+                top: 62px;
+                z-index: 950;
+                isolation: isolate;
+                background: rgba(10, 10, 10, 0.96);
                 backdrop-filter: blur(16px);
                 border-bottom: 1px solid var(--border);
                 padding: 10px 0;
@@ -1603,39 +1827,42 @@
             }
             .mob-bar-label {
                 font-family: var(--font-mono);
-                font-size: 0.65rem;
+                font-size: 0.58rem;
                 color: var(--muted);
-                letter-spacing: 1.5px;
+                letter-spacing: 1px;
                 text-transform: uppercase;
+                white-space: nowrap;
+                flex-shrink: 0;
             }
             .mob-bar-pills {
                 display: flex;
                 gap: 6px;
+                flex: 1;
+                min-width: 0;
+                overflow-x: auto;
+                scrollbar-width: none;
+                max-width: 100%;
             }
+            .mob-bar-pills::-webkit-scrollbar { display: none; }
             .mob-pill {
                 font-family: var(--font-mono);
                 font-size: 0.65rem;
                 padding: 4px 10px;
                 border: 1px solid var(--border);
-                background: rgba(255, 255, 255, 0.04);
+                background: var(--surface-soft);
                 color: var(--muted);
                 border-radius: 3px;
                 cursor: pointer;
-                transition: all 0.2s ease;
+                transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
                 letter-spacing: 0.5px;
                 white-space: nowrap;
             }
             .mob-pill.active {
-                color: #000 !important;
+                color: var(--accent-ink) !important;
                 background: var(--accent) !important;
                 border-color: var(--accent) !important;
                 font-weight: 600;
                 box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.35);
-            }
-            [data-theme="light"] .mob-pill.active {
-                color: #f5f0e8 !important;
-                background: var(--accent) !important;
-                border-color: var(--accent) !important;
             }
 
             /* Dedicated, beautifully proportioned mobile visualization module inside each card */
@@ -1801,6 +2028,7 @@
             }
             .edu-year { font-size: 0.75rem; }
             .edu-school { grid-column: 1 / -1; margin-top: -5px; }
+            .certs-grid { grid-template-columns: repeat(2, 1fr); }
 
             .project-desc-inner {
                 grid-template-columns: 1fr;
@@ -1817,16 +2045,27 @@
 
         @media (max-width: 600px) {
             section { padding: 60px 20px; }
-            nav { padding: 18px 20px; font-size: 0.65rem; }
-            nav.nav-scrolled { padding: 12px 20px; }
-            .nav-right { gap: 10px; }
+            nav { padding: 12px 16px; font-size: 0.65rem; gap: 10px; }
+            nav.nav-scrolled { padding: 10px 16px; }
+            .nav-left { white-space: nowrap; flex-shrink: 0; font-size: 0.72rem; }
+            .nav-right { gap: 8px; min-width: 0; }
+            .nav-right span { max-width: 165px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.58rem; }
             
             .section-header { margin-bottom: 40px; }
             .hero-tagline-row { flex-direction: column; align-items: flex-start; gap: 12px; }
             
             .mobile-project-bar {
+                top: 60px;
                 margin: 0 -20px 20px -20px;
-                padding: 8px 16px;
+                padding: 8px 14px;
+            }
+            .project-top-row {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .project-num-tag, .view-link-muted {
+                font-size: 0.62rem;
+                white-space: nowrap;
             }
             .mob-pill {
                 font-size: 0.58rem;
@@ -1874,6 +2113,8 @@
             .contact-main { gap: 20px; font-size: 0.9rem; }
             .cta-btn { padding: 12px 24px; font-size: 0.8rem; }
             .contact-info, .contact-links { gap: 12px; font-size: 0.7rem; }
+            .certs-grid { grid-template-columns: 1fr; }
+            .cert-chip { white-space: normal; }
             
             footer { padding: 30px 20px; flex-direction: column; gap: 20px; text-align: center; }
 
@@ -1886,11 +2127,60 @@
             .stat-num { font-size: 50px; }
             .bio-text { font-size: 1.15rem; }
         }
+
+        /* Floating Back-to-Top Pill */
+        #back-to-top {
+            position: fixed;
+            right: 28px;
+            bottom: 28px;
+            z-index: 980;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 8px 14px;
+            background: var(--surface-glass-scrolled);
+            color: var(--ink);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            opacity: 0;
+            pointer-events: none;
+            transform: translate3d(0, 12px, 0);
+            transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.25s ease, color 0.25s ease;
+            cursor: pointer;
+        }
+        #back-to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate3d(0, 0, 0);
+        }
+        #back-to-top:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        @media (max-width: 600px) {
+            #back-to-top { right: 16px; bottom: 18px; padding: 6px 11px; font-size: 0.62rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            html.js .reveal-item,
+            html.js .reveal-stagger > * {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <canvas id="canvas-particles"></canvas>
+    <canvas id="canvas-particles" aria-hidden="true"></canvas>
     <div id="scroll-progress"></div>
     <div id="cursor"></div>
 
@@ -1900,20 +2190,28 @@
     </div>
 
     <nav id="navbar">
-        <div class="nav-left">AMOL SINGHAL</div>
+        <a href="#hero" class="nav-left">AMOL SINGHAL</a>
+        <div class="nav-links" aria-label="Section navigation">
+            <a href="#about" class="nav-anchor" data-section="about">About</a>
+            <a href="#skills" class="nav-anchor" data-section="skills">Skills</a>
+            <a href="#experience" class="nav-anchor" data-section="experience">Experience</a>
+            <a href="#projects" class="nav-anchor" data-section="projects">Work</a>
+            <a href="#contact" class="nav-anchor" data-section="contact">Contact</a>
+        </div>
         <div class="nav-right">
-            <span>[ DATA ANALYST — OPEN TO WORK ]</span>
+            <span>[ DATA ANALYST INTERN @ IKAAI INDIA ]</span>
             <button id="theme-toggle" aria-label="Toggle theme">[ LIGHT MODE ]</button>
             <div class="dot"></div>
         </div>
     </nav>
+    <button id="back-to-top" aria-label="Scroll back to top">[ ↑ TOP ]</button>
 
     <!-- HERO -->
     <section id="hero">
-        <canvas id="canvas-grid"></canvas>
+        <canvas id="canvas-grid" aria-hidden="true"></canvas>
         <div class="hero-top reveal-item">
             <div>[01]</div>
-            <div>[GZB · INDIA]</div>
+            <div>[GZB · DELHI NCR]</div>
         </div>
         <div class="hero-main" id="hero-main">
             <h1 class="hero-headline">
@@ -1926,7 +2224,7 @@
         <div class="hero-bottom reveal-item">
             <div class="hero-divider"></div>
             <div class="hero-tagline-row">
-                <div style="font-family:var(--font-mono);font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;">Power BI · SQL · Python · Excel</div>
+                <div style="font-family:var(--font-mono);font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;">Power BI · SQL · Python · Excel · KoboToolbox</div>
                 <div id="scroll-down-btn" style="font-family:var(--font-mono);font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;cursor:pointer;">[SCROLL ↓]</div>
             </div>
         </div>
@@ -1934,7 +2232,7 @@
 
     <div class="marquee-divider"></div>
     <div class="marquee-container accent-bg tilt-left reverse" data-base-tilt="rotate(-2.5deg) scale(1.05)">
-        <div class="marquee-content" style="color: #000;"><span>POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; DATA MODELING &nbsp;✦&nbsp; AVAILABLE FOR HIRE &nbsp;✦&nbsp; OPEN TO WORK &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; DATA MODELING &nbsp;✦&nbsp; AVAILABLE FOR HIRE &nbsp;✦&nbsp; OPEN TO WORK &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; DATA MODELING &nbsp;✦&nbsp; AVAILABLE FOR HIRE &nbsp;✦&nbsp; OPEN TO WORK &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; </span><span>POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; DATA MODELING &nbsp;✦&nbsp; AVAILABLE FOR HIRE &nbsp;✦&nbsp; OPEN TO WORK &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; DATA MODELING &nbsp;✦&nbsp; AVAILABLE FOR HIRE &nbsp;✦&nbsp; OPEN TO WORK &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; DATA MODELING &nbsp;✦&nbsp; AVAILABLE FOR HIRE &nbsp;✦&nbsp; OPEN TO WORK &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; </span></div>
+        <div class="marquee-content" style="color: var(--accent-ink);"><span>POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; SURVEY ANALYTICS &nbsp;✦&nbsp; AUTOMATION &nbsp;✦&nbsp; MIS &amp; BI &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; SURVEY ANALYTICS &nbsp;✦&nbsp; AUTOMATION &nbsp;✦&nbsp; MIS &amp; BI &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; SURVEY ANALYTICS &nbsp;✦&nbsp; AUTOMATION &nbsp;✦&nbsp; MIS &amp; BI &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; </span><span>POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; SURVEY ANALYTICS &nbsp;✦&nbsp; AUTOMATION &nbsp;✦&nbsp; MIS &amp; BI &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; SURVEY ANALYTICS &nbsp;✦&nbsp; AUTOMATION &nbsp;✦&nbsp; MIS &amp; BI &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; SURVEY ANALYTICS &nbsp;✦&nbsp; AUTOMATION &nbsp;✦&nbsp; MIS &amp; BI &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; </span></div>
     </div>
     <div class="marquee-divider"></div>
 
@@ -1948,11 +2246,11 @@
             <div class="stats-row reveal-stagger">
                 <div class="stats-col">
                     <div class="stat-block">
-                        <span class="stat-num" data-target="3">0</span>
+                        <span class="stat-num" data-target="4">0</span>
                         <span class="stat-label">Internships</span>
                     </div>
                     <div class="stat-block">
-                        <span class="stat-num" data-target="20">0</span>
+                        <span class="stat-num" data-target="25">0</span>
                         <span class="stat-label">% Time Saved</span>
                     </div>
                     <div class="stat-block">
@@ -1962,12 +2260,12 @@
                 </div>
                 <div class="stats-col stats-col-right">
                     <div class="stat-block">
-                        <span class="stat-num" data-target="15">0</span>
+                        <span class="stat-num" data-target="18">0</span>
                         <span class="stat-label">Tools Mastered</span>
                     </div>
                     <div class="stat-block">
-                        <span class="stat-num" data-target="1">0</span>
-                        <span class="stat-label">Live Govt Dashboard</span>
+                        <span class="stat-num" data-target="6">0</span>
+                        <span class="stat-label">Live Platforms &amp; BI</span>
                     </div>
                 </div>
             </div>
@@ -1977,23 +2275,23 @@
                 [EXE_PROFILE]
             </div>
             <p class="bio-text">
-                Data Analyst pursuing an MBA in Business Analytics, and a B.Tech Computer Science (Data Science) graduate from ABESIT, Ghaziabad.
+                Data Analyst Intern at Ikaai India Research, pursuing an MBA in Business Analytics, and a B.Tech Computer Science (Data Science) graduate.
             </p>
 
             <p class="bio-sub">
-                Most analysts hand over a report. I hand over a system. At NCRTC, I designed and deployed 4 Power BI MIS dashboards with advanced DAX to track real-time operations across the PM-eBus Sewa national fleet program, cutting dashboard generation time by 20-25%. Beyond BI, I build full-stack data products: from FundScope, a full-stack mutual fund analytics platform with a Python scoring engine and a Next.js 15 frontend, to a real-time national AQI tracker powered by Gemini AI across 511 stations. Three internships, two live projects, one focus: turning raw data into decisions.
+                Most analysts hand over a report. I hand over a system. At Ikaai India, I built TenderScope (monitoring 1,567+ tender opportunities across 57 portals), Tender Tracker for bid pipeline &amp; deadline ownership, an executive Wi-Fi biometric Attendance Portal, plus KoboToolbox/SPSS survey pipelines and Power BI client dashboards. Earlier at NCRTC, I deployed 4 Power BI MIS dashboards for the PM-eBus Sewa national fleet program, cutting reporting time by 20–25%. Beyond BI, I ship full-stack data products like FundScope and a 511-station Gemini AI AQI tracker.
             </p>
 
             <div class="fact-list">
                 <div class="fact-item"><span class="arrow">→</span><span>B.Tech CSE (Data Science) · ABESIT · 2022–2026 · MBA (Business Analytics), NMIMS CDOE · 2026–Present</span></div>
-                <div class="fact-item"><span class="arrow">→</span><span>Stack: Power BI · SQL · Python · DAX · Excel</span></div>
-                <div class="fact-item"><span class="arrow">→</span><span>Certified: Google GenAI · IBM Cloud · UX Design · Excel Analytics</span></div>
-                <div class="fact-item"><span class="arrow">→</span><span>Based in Ghaziabad · Open to remote and hybrid roles</span></div>
+                <div class="fact-item"><span class="arrow">→</span><span>Stack: Power BI · SQL · Python · DAX · Excel · SPSS · KoboToolbox</span></div>
+                <div class="fact-item"><span class="arrow">→</span><span>Certified: Google GenAI · IBM Cloud · Excel Data Analysis · UX Design</span></div>
+                <div class="fact-item"><span class="arrow">→</span><span>Delhi NCR (Ghaziabad) · Data Analyst, MIS &amp; BI Reporting</span></div>
             </div>
 
             <div class="pipeline-wrap reveal-item" style="margin: 24px auto 0 auto; max-width: 390px; display: flex; justify-content: center; align-items: center;">
                 <div class="pipeline-shimmer"></div>
-                <svg viewBox="0 0 400 300" style="position:relative; width:100%; height:100%; padding:4px;" overflow="visible">
+                <svg viewBox="0 0 400 300" aria-hidden="true" style="position:relative; width:100%; height:100%; padding:4px;" overflow="visible">
                     <defs>
                         <filter id="neon-glow-about" x="-50%" y="-50%" width="200%" height="200%">
                             <feGaussianBlur stdDeviation="3" result="blur"/>
@@ -2124,33 +2422,33 @@
                 </div>
                 <div class="skill-row">
                     <div class="packet-host"></div>
+                    <div class="skill-cat">Data &amp; Research</div>
+                    <div class="skill-list">DATA CLEANING &amp; VALIDATION · EDA · SPSS · KOBOTOOLBOX · XLSFORM · STATISTICAL ANALYSIS</div>
+                </div>
+                <div class="skill-row">
+                    <div class="packet-host"></div>
                     <div class="skill-cat">Visualization</div>
                     <div class="skill-list">POWER BI · TABLEAU · DAX · RECHARTS · LEAFLET</div>
                 </div>
                 <div class="skill-row">
                     <div class="packet-host"></div>
-                    <div class="skill-cat">Programming</div>
-                    <div class="skill-list">PYTHON · SQL · MYSQL</div>
+                    <div class="skill-cat">Spreadsheets</div>
+                    <div class="skill-list">ADVANCED EXCEL (XLOOKUP, INDEX-MATCH) · PIVOT TABLES · POWER QUERY · VBA MACROS</div>
                 </div>
                 <div class="skill-row">
                     <div class="packet-host"></div>
-                    <div class="skill-cat">Spreadsheets</div>
-                    <div class="skill-list">EXCEL · POWER QUERY · VBA</div>
+                    <div class="skill-cat">Code &amp; Web</div>
+                    <div class="skill-list">PYTHON · SQL · MYSQL · NEXT.JS 15 · REACT 19 · TYPESCRIPT · SQLITE · REST API</div>
+                </div>
+                <div class="skill-row">
+                    <div class="packet-host"></div>
+                    <div class="skill-cat">AI &amp; Cloud</div>
+                    <div class="skill-list">GEMINI AI · CLAUDE AI · MICROSOFT COPILOT · IBM CLOUD · GEN AI</div>
                 </div>
                 <div class="skill-row">
                     <div class="packet-host"></div>
                     <div class="skill-cat">Design</div>
-                    <div class="skill-list">FIGMA · PHOTOSHOP · AE · ILLUSTRATOR · CANVA</div>
-                </div>
-                <div class="skill-row">
-                    <div class="packet-host"></div>
-                    <div class="skill-cat">Analytics</div>
-                    <div class="skill-list">DATA MODELING · STATISTICAL ANALYSIS · REST API · REAL-TIME ANALYTICS</div>
-                </div>
-                <div class="skill-row">
-                    <div class="packet-host"></div>
-                    <div class="skill-cat">AI & Cloud</div>
-                    <div class="skill-list">GEMINI AI · CLAUDE AI · IBM CLOUD · GEN AI · MICROSOFT COPILOT</div>
+                    <div class="skill-list">FIGMA · PHOTOSHOP · AFTER EFFECTS · ILLUSTRATOR · CANVA</div>
                 </div>
             </div>
         </div>
@@ -2172,6 +2470,37 @@
             <div class="exp-row">
                 <div class="exp-header">
                     <div class="exp-id">01</div>
+                    <div class="exp-company">IKAAI INDIA</div>
+                    <div>
+                        <div class="exp-role">DATA ANALYST INTERN</div>
+                        <div class="exp-date">OCT 2026–PRESENT · DELHI</div>
+                    </div>
+                </div>
+                <div class="exp-toggle-hint"></div>
+                <div class="exp-content">
+                    <ul class="exp-bullets">
+                        <li>Built <strong>TenderScope</strong> (monitoring <strong>1,567 active opportunities across 57 Central, state &amp; private portals</strong> with AI relevance scoring, PDF scope extraction, and .xlsx/CSV exports) alongside <strong>Tender Tracker</strong> to manage UN/NGO/Govt bid pipelines, pre-bid dates, and team workload.</li>
+                        <li>Built the <strong>IKAAI Attendance Portal</strong>, replacing manual pendrive biometric transfers with direct Wi-Fi extraction, executive KPIs (82.1% attendance, 856.0 logged hours), daily status calendars (P / WFH / CL / P/2), and one-click monthly Excel/PDF reports.</li>
+                        <li>Cleaned multi-round survey datasets, produced <strong>SPSS frequency tables</strong>, and contributed to the 6-page <strong>AKRSP Goat Rearing</strong> interactive dashboard and <strong>Child Fund India (CFI) Power BI</strong> dashboard while coordinating respondent backchecks and surveyor error reports.</li>
+                        <li>Revised bilingual Hindi/English <strong>XLSForm / KoboToolbox</strong> household surveys from field feedback, deployed a private Mumbai KoboToolbox server, automated DDA multi-ID Excel extraction scripts, and formatted <strong>40 bilingual field tools</strong> across 4 states.</li>
+                    </ul>
+                    <div class="exp-quote">
+                        <strong>[ACTIVE] · Ikaai India Research Pvt. Ltd. · Data &amp; Research Analytics</strong>
+                        End-to-end ownership across KoboToolbox/SPSS research pipelines, Power BI client reporting, internal web portals, and automated tender intelligence.
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tag">Power BI</span>
+                        <span class="tag">SPSS</span>
+                        <span class="tag">KoboToolbox</span>
+                        <span class="tag">XLSForm</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Automation</span>
+                    </div>
+                </div>
+            </div>
+            <div class="exp-row">
+                <div class="exp-header">
+                    <div class="exp-id">02</div>
                     <div class="exp-company">NCRTC</div>
                     <div>
                         <div class="exp-role">IT INTERN — DATA ANALYTICS</div>
@@ -2203,7 +2532,7 @@
             </div>
             <div class="exp-row">
                 <div class="exp-header">
-                    <div class="exp-id">02</div>
+                    <div class="exp-id">03</div>
                     <div class="exp-company">INTERNSHIP STUDIO</div>
                     <div>
                         <div class="exp-role">WEB DESIGN INTERN</div>
@@ -2228,7 +2557,7 @@
             </div>
             <div class="exp-row">
                 <div class="exp-header">
-                    <div class="exp-id">03</div>
+                    <div class="exp-id">04</div>
                     <div class="exp-company">ZIDIO</div>
                     <div>
                         <div class="exp-role">UI/UX INTERN</div>
@@ -2270,31 +2599,151 @@
             <div class="mob-bar-inner">
                 <span class="mob-bar-label">[ SELECTED WORK ]</span>
                 <div class="mob-bar-pills">
-                    <button class="mob-pill active" data-index="0" aria-label="Jump to PM-eBus">01 EBUS</button>
-                    <button class="mob-pill" data-index="1" aria-label="Jump to India AQI">02 AQI</button>
-                    <button class="mob-pill" data-index="2" aria-label="Jump to FundScope">03 FUNDS</button>
+                    <button class="mob-pill active" data-index="0" aria-label="Jump to TenderScope">01 SCOPE</button>
+                    <button class="mob-pill" data-index="1" aria-label="Jump to Attendance Portal">02 PORTAL</button>
+                    <button class="mob-pill" data-index="2" aria-label="Jump to Tender Tracker">03 TRACKER</button>
+                    <button class="mob-pill" data-index="3" aria-label="Jump to PM-eBus">04 EBUS</button>
+                    <button class="mob-pill" data-index="4" aria-label="Jump to India AQI">05 AQI</button>
+                    <button class="mob-pill" data-index="5" aria-label="Jump to FundScope">06 FUNDS</button>
                 </div>
             </div>
         </div>
         <div class="projects-wrapper">
             <div class="projects-list reveal-stagger">
-                <div class="project-row" data-index="0" data-bg="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&q=80&w=1000">
+                <div class="project-row" data-index="0">
                     <div class="project-codestream"></div>
                     <div class="project-top-row">
-                        <span class="project-num-tag">[ PROJECT 01 / 03 ]</span>
+                        <span class="project-num-tag">[ PROJECT 01 / 06 ]</span>
+                        <div class="project-top-right">
+                            <span class="project-year">2026</span>
+                            <span class="view-link-muted">[ INTERNAL BUILD · PREVIEW ]</span>
+                        </div>
+                    </div>
+                    <div class="project-main">
+                        <h2 class="project-name">TENDERSCOPE</h2>
+                    </div>
+                    <div class="project-impact-pill">
+                        <span class="pill-icon">✦</span>
+                        <span>Monitors 1,567 active opportunities across 57 portals &amp; 32 locations</span>
+                    </div>
+                    <div class="project-mobile-viz" id="mob-viz-0"></div>
+                    <p class="project-summary-text">
+                        AI tender intelligence platform for Ikaai India crawling 57 Central, state, and private portals—classifying Aligned Study matches (19 high-match, 144 borderline, 157 advisory-scope), parsing PDFs, and exporting filtered Excel/CSV feeds.
+                    </p>
+                    <div class="project-tags-row">
+                        <span class="tag">Python</span>
+                        <span class="tag">AI Relevance Scoring</span>
+                        <span class="tag">PDF Parsing</span>
+                        <span class="tag">57 Portals</span>
+                        <span class="tag">XLSX / CSV Export</span>
+                    </div>
+                    <div class="project-toggle-hint"></div>
+                    <div class="project-desc">
+                        <div class="project-desc-inner">
+                            <div class="project-story">
+                                <span><span class="story-label">BEFORE</span>Manual tender hunting across CPPP, GeM, and state portals with a 95-tender manual coverage tracker</span>
+                                <span><span class="story-label">PROBLEM</span>Duplicate listings, unrelated construction bids, and dense PDFs hid core M&amp;E, SIA, CSR, and survey RFPs</span>
+                                <span><span class="story-label">FIX</span>Built TenderScope with 57 automated portal crawlers, AI relevance classification, PDF scope/deadline extraction, Captcha assist, and workspace filters across 32 locations</span>
+                                <span><span class="story-label">RESULT</span>1,567 active opportunities organized in one searchable feed (157 advisory-relevant, 19 high-match, 144 borderline) with 1-click .xlsx and CSV exports</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-row" data-index="1">
+                    <div class="project-codestream"></div>
+                    <div class="project-top-row">
+                        <span class="project-num-tag">[ PROJECT 02 / 06 ]</span>
+                        <div class="project-top-right">
+                            <span class="project-year">2026</span>
+                            <span class="view-link-muted">[ INTERNAL BUILD · PREVIEW ]</span>
+                        </div>
+                    </div>
+                    <div class="project-main">
+                        <h2 class="project-name">IKAAI ATTENDANCE PORTAL</h2>
+                    </div>
+                    <div class="project-impact-pill">
+                        <span class="pill-icon">✦</span>
+                        <span>Executive biometric MIS tracking 856.0 logged hours &amp; 90% attendance target</span>
+                    </div>
+                    <div class="project-mobile-viz" id="mob-viz-1"></div>
+                    <p class="project-summary-text">
+                        Executive and staff attendance portal syncing biometric logs over office Wi-Fi—tracking monthly attendance (82.1%), grace-adjusted late arrivals, half-days (P/2), WFH, CL/HL/WO daily calendars, and role-based Excel/PDF reports.
+                    </p>
+                    <div class="project-tags-row">
+                        <span class="tag">Python</span>
+                        <span class="tag">Wi-Fi Biometric Sync</span>
+                        <span class="tag">Google Sign-In</span>
+                        <span class="tag">Calendar Matrix</span>
+                        <span class="tag">Excel / PDF Export</span>
+                    </div>
+                    <div class="project-toggle-hint"></div>
+                    <div class="project-desc">
+                        <div class="project-desc-inner">
+                            <div class="project-story">
+                                <span><span class="story-label">BEFORE</span>Office attendance was pulled manually from the biometric device via pendrive and compiled in spreadsheets</span>
+                                <span><span class="story-label">PROBLEM</span>No live executive view of attendance vs 90% target, grace-period late arrivals, WFH, or employee CL/ML balances</span>
+                                <span><span class="story-label">FIX</span>Built direct Wi-Fi biometric ingestion, position filters (Research Associate / Interns), 30-day per-employee P/WFH/CL/P2 calendars, and Google SSO self-service views</span>
+                                <span><span class="story-label">RESULT</span>Tracks 856.0 monthly logged hours (8.1 hrs/day avg, 16 WFH days) with automated grace/half-day rules and 1-click Excel/PDF exports</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-row" data-index="2">
+                    <div class="project-codestream"></div>
+                    <div class="project-top-row">
+                        <span class="project-num-tag">[ PROJECT 03 / 06 ]</span>
+                        <div class="project-top-right">
+                            <span class="project-year">2026</span>
+                            <span class="view-link-muted">[ INTERNAL BUILD · PREVIEW ]</span>
+                        </div>
+                    </div>
+                    <div class="project-main">
+                        <h2 class="project-name">TENDER TRACKER</h2>
+                    </div>
+                    <div class="project-impact-pill">
+                        <span class="pill-icon">✦</span>
+                        <span>Manages UN/NGO/Govt bid pipelines, pre-bid dates &amp; proposal ownership</span>
+                    </div>
+                    <div class="project-mobile-viz" id="mob-viz-2"></div>
+                    <p class="project-summary-text">
+                        Proposal operations and bid-pipeline app for Ikaai India—tracking identified RFPs, pre-bid &amp; submission countdowns, owner assignments, team workload, and stage transitions across Tracker Table and Stage Board views.
+                    </p>
+                    <div class="project-tags-row">
+                        <span class="tag">Bid Pipeline</span>
+                        <span class="tag">Stage Board</span>
+                        <span class="tag">Team Workload</span>
+                        <span class="tag">Deadline Tracking</span>
+                        <span class="tag">Document Links</span>
+                    </div>
+                    <div class="project-toggle-hint"></div>
+                    <div class="project-desc">
+                        <div class="project-desc-inner">
+                            <div class="project-story">
+                                <span><span class="story-label">BEFORE</span>Shortlisted tenders, pre-bid dates, and proposal owners were tracked across ad-hoc sheets and messages</span>
+                                <span><span class="story-label">PROBLEM</span>Easy to miss tight pre-bid meetings or lose visibility on who owns active UN, NGO, and government RFPs</span>
+                                <span><span class="story-label">FIX</span>Built Tender Tracker with Bid Pipeline, Team Workload, and Deadlines &amp; Meetings views, dual Tracker Table / Stage Board modes, and live status counters</span>
+                                <span><span class="story-label">RESULT</span>Centralized tracking for active bids (DAY-NRLM, AKRSP(I), UN Women) with deadline countdowns, owner assignment, and attached RFP documents</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-row" data-index="3">
+                    <div class="project-codestream"></div>
+                    <div class="project-top-row">
+                        <span class="project-num-tag">[ PROJECT 04 / 06 ]</span>
                         <div class="project-top-right">
                             <span class="project-year">2025</span>
                             <a href="https://pm-ebus-sewa.mohua.gov.in/" target="_blank" class="view-link" onclick="event.stopPropagation()">[ VIEW ↗ ]</a>
                         </div>
                     </div>
                     <div class="project-main">
-                        <h3 class="project-name">PM-EBUS KPI DASHBOARD</h3>
+                        <h2 class="project-name">PM-EBUS KPI DASHBOARD</h2>
                     </div>
                     <div class="project-impact-pill">
                         <span class="pill-icon">✦</span>
                         <span>Cut reporting time by 20–25% across a national fleet program</span>
                     </div>
-                    <div class="project-mobile-viz" id="mob-viz-0"></div>
+                    <div class="project-mobile-viz" id="mob-viz-3"></div>
                     <p class="project-summary-text">
                         Automated MIS reporting pipeline across NCRTC's national PM-eBus Sewa fleet operations with custom DAX measures and Power Query ETL, delivering biweekly intelligence to ministry stakeholders.
                     </p>
@@ -2317,23 +2766,23 @@
                         </div>
                     </div>
                 </div>
-                <div class="project-row" data-index="1" data-bg="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?auto=format&fit=crop&q=80&w=1000">
+                <div class="project-row" data-index="4">
                     <div class="project-codestream"></div>
                     <div class="project-top-row">
-                        <span class="project-num-tag">[ PROJECT 02 / 03 ]</span>
+                        <span class="project-num-tag">[ PROJECT 05 / 06 ]</span>
                         <div class="project-top-right">
                             <span class="project-year">2026</span>
                             <a href="https://amol257.github.io/aqi-dashboard/" target="_blank" class="view-link" onclick="event.stopPropagation()">[ VIEW ↗ ]</a>
                         </div>
                     </div>
                     <div class="project-main">
-                        <h3 class="project-name">INDIA AQI DASHBOARD</h3>
+                        <h2 class="project-name">INDIA AQI DASHBOARD</h2>
                     </div>
                     <div class="project-impact-pill">
                         <span class="pill-icon">✦</span>
                         <span>Real-time AQI intelligence across 511 stations in 28 states</span>
                     </div>
-                    <div class="project-mobile-viz" id="mob-viz-1"></div>
+                    <div class="project-mobile-viz" id="mob-viz-4"></div>
                     <p class="project-summary-text">
                         Full-stack air quality intelligence platform tracking real-time pollution across 511 stations nationwide, featuring CPCB 6-tier medical health advisories and Gemini AI-generated contextual risk alerts.
                     </p>
@@ -2357,23 +2806,23 @@
                         </div>
                     </div>
                 </div>
-                <div class="project-row" data-index="2" data-bg="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=1000">
+                <div class="project-row" data-index="5">
                     <div class="project-codestream"></div>
                     <div class="project-top-row">
-                        <span class="project-num-tag">[ PROJECT 03 / 03 ]</span>
+                        <span class="project-num-tag">[ PROJECT 06 / 06 ]</span>
                         <div class="project-top-right">
                             <span class="project-year">2026</span>
                             <a href="https://amol257.github.io/fundscope/" target="_blank" class="view-link" onclick="event.stopPropagation()">[ VIEW ↗ ]</a>
                         </div>
                     </div>
                     <div class="project-main">
-                        <h3 class="project-name">FUNDSCOPE</h3>
+                        <h2 class="project-name">FUNDSCOPE</h2>
                     </div>
                     <div class="project-impact-pill">
                         <span class="pill-icon">✦</span>
                         <span>Ranks 32 Indian mutual funds on a single, defensible composite score</span>
                     </div>
-                    <div class="project-mobile-viz" id="mob-viz-2"></div>
+                    <div class="project-mobile-viz" id="mob-viz-5"></div>
                     <p class="project-summary-text">
                         Quantitative mutual fund evaluation platform normalizing CAGR, Sharpe Ratio, and Jensen's Alpha across 32 funds via AMFI and yfinance APIs, paired with FundBot AI for natural-language portfolio analysis.
                     </p>
@@ -2400,7 +2849,7 @@
 
                 <div class="projects-end-indicator">
                     <div class="end-line"></div>
-                    <div class="end-label">[ END OF SELECTED ARCHIVE — 03 / 03 ]</div>
+                    <div class="end-label">[ END OF SELECTED ARCHIVE — 06 / 06 ]</div>
                 </div>
 
             </div>
@@ -2417,9 +2866,12 @@
                     </div>
                     <div class="db-header-right">
                         <div class="mobile-project-tabs">
-                            <button class="mobile-proj-pill active" data-index="0" aria-label="View Project 01 PM-eBus">01 EBUS</button>
-                            <button class="mobile-proj-pill" data-index="1" aria-label="View Project 02 AQI">02 AQI</button>
-                            <button class="mobile-proj-pill" data-index="2" aria-label="View Project 03 FundScope">03 FUNDS</button>
+                            <button class="mobile-proj-pill active" data-index="0" aria-label="View Project 01 TenderScope">01 SCOPE</button>
+                            <button class="mobile-proj-pill" data-index="1" aria-label="View Project 02 Attendance Portal">02 PORTAL</button>
+                            <button class="mobile-proj-pill" data-index="2" aria-label="View Project 03 Tender Tracker">03 TRACKER</button>
+                            <button class="mobile-proj-pill" data-index="3" aria-label="View Project 04 PM-eBus">04 EBUS</button>
+                            <button class="mobile-proj-pill" data-index="4" aria-label="View Project 05 AQI">05 AQI</button>
+                            <button class="mobile-proj-pill" data-index="5" aria-label="View Project 06 FundScope">06 FUNDS</button>
                         </div>
                         <div class="dashboard-status status-badge"><span class="status-dot"></span> LIVE</div>
                     </div>
@@ -2461,7 +2913,6 @@
                 </div>
             </div>
         </div>
-        <div class="project-bg" id="project-bg"></div>
     </section>
 
     <div class="marquee-divider"></div>
@@ -2526,7 +2977,7 @@
 
     <div class="marquee-divider"></div>
     <div class="marquee-container accent-bg tilt-right reverse" data-base-tilt="rotate(2deg) scale(1.05)">
-        <div class="marquee-content" style="color: #000;"><span>MACHINE LEARNING &nbsp;✦&nbsp; ETL PIPELINES &nbsp;✦&nbsp; PREDICTIVE MODELING &nbsp;✦&nbsp; BUSINESS INTELLIGENCE &nbsp;✦&nbsp; DATA ARCHITECTURE &nbsp;✦&nbsp; MACHINE LEARNING &nbsp;✦&nbsp; ETL PIPELINES &nbsp;✦&nbsp; PREDICTIVE MODELING &nbsp;✦&nbsp; BUSINESS INTELLIGENCE &nbsp;✦&nbsp; DATA ARCHITECTURE &nbsp;✦&nbsp; MACHINE LEARNING &nbsp;✦&nbsp; ETL PIPELINES &nbsp;✦&nbsp; PREDICTIVE MODELING &nbsp;✦&nbsp; BUSINESS INTELLIGENCE &nbsp;✦&nbsp; DATA ARCHITECTURE &nbsp;✦&nbsp; </span><span>MACHINE LEARNING &nbsp;✦&nbsp; ETL PIPELINES &nbsp;✦&nbsp; PREDICTIVE MODELING &nbsp;✦&nbsp; BUSINESS INTELLIGENCE &nbsp;✦&nbsp; DATA ARCHITECTURE &nbsp;✦&nbsp; MACHINE LEARNING &nbsp;✦&nbsp; ETL PIPELINES &nbsp;✦&nbsp; PREDICTIVE MODELING &nbsp;✦&nbsp; BUSINESS INTELLIGENCE &nbsp;✦&nbsp; DATA ARCHITECTURE &nbsp;✦&nbsp; MACHINE LEARNING &nbsp;✦&nbsp; ETL PIPELINES &nbsp;✦&nbsp; PREDICTIVE MODELING &nbsp;✦&nbsp; BUSINESS INTELLIGENCE &nbsp;✦&nbsp; DATA ARCHITECTURE &nbsp;✦&nbsp; </span></div>
+        <div class="marquee-content" style="color: var(--accent-ink);"><span>MACHINE LEARNING &nbsp;✦&nbsp; ETL PIPELINES &nbsp;✦&nbsp; PREDICTIVE MODELING &nbsp;✦&nbsp; BUSINESS INTELLIGENCE &nbsp;✦&nbsp; DATA ARCHITECTURE &nbsp;✦&nbsp; MACHINE LEARNING &nbsp;✦&nbsp; ETL PIPELINES &nbsp;✦&nbsp; PREDICTIVE MODELING &nbsp;✦&nbsp; BUSINESS INTELLIGENCE &nbsp;✦&nbsp; DATA ARCHITECTURE &nbsp;✦&nbsp; MACHINE LEARNING &nbsp;✦&nbsp; ETL PIPELINES &nbsp;✦&nbsp; PREDICTIVE MODELING &nbsp;✦&nbsp; BUSINESS INTELLIGENCE &nbsp;✦&nbsp; DATA ARCHITECTURE &nbsp;✦&nbsp; </span><span>MACHINE LEARNING &nbsp;✦&nbsp; ETL PIPELINES &nbsp;✦&nbsp; PREDICTIVE MODELING &nbsp;✦&nbsp; BUSINESS INTELLIGENCE &nbsp;✦&nbsp; DATA ARCHITECTURE &nbsp;✦&nbsp; MACHINE LEARNING &nbsp;✦&nbsp; ETL PIPELINES &nbsp;✦&nbsp; PREDICTIVE MODELING &nbsp;✦&nbsp; BUSINESS INTELLIGENCE &nbsp;✦&nbsp; DATA ARCHITECTURE &nbsp;✦&nbsp; MACHINE LEARNING &nbsp;✦&nbsp; ETL PIPELINES &nbsp;✦&nbsp; PREDICTIVE MODELING &nbsp;✦&nbsp; BUSINESS INTELLIGENCE &nbsp;✦&nbsp; DATA ARCHITECTURE &nbsp;✦&nbsp; </span></div>
     </div>
     <div class="marquee-divider"></div>
 
@@ -2569,34 +3020,63 @@
         const $ = s => document.querySelector(s);
         const $$ = s => document.querySelectorAll(s);
 
-        // ── 1. ULTRA-SMOOTH LENIS CONFIGURATION (Apple-Grade Physics) ───────
+        // ── 1. ULTRA-SMOOTH LENIS CONFIGURATION (Zero-Jank 60/120fps) ───────
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const lenis = new Lenis({
-            lerp: 0.08,             // Buttery smooth fluid interpolation without sluggish delay
-            wheelMultiplier: 0.95,  // Precise, controlled 1:1 wheel response
-            touchMultiplier: 1.2,
-            smoothWheel: true,
+            lerp: prefersReducedMotion ? 1 : 0.1,
+            wheelMultiplier: 1.0,
+            touchMultiplier: 1.15,
+            smoothWheel: !prefersReducedMotion,
             syncTouch: false,
             infinite: false
         });
 
-        // Track scroll velocity for kinetic animations
+        // Keep Lenis dimensions synced if dynamic sections resize
+        if (typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(() => lenis.resize()).observe(document.body);
+        }
+
+        // Smooth anchor navigation for navbar links + back-to-top
+        $$('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const targetId = link.getAttribute('href');
+                if (!targetId || targetId === '#') return;
+                const targetEl = $(targetId);
+                if (!targetEl) return;
+                e.preventDefault();
+                lenis.scrollTo(targetEl, { offset: targetId === '#hero' ? 0 : -64, duration: 1.1 });
+            });
+        });
+
+        const backToTopBtn = $('#back-to-top');
+        if (backToTopBtn) {
+            backToTopBtn.addEventListener('click', () => {
+                lenis.scrollTo(0, { duration: 1.15 });
+            });
+        }
+
+        // Track scroll velocity for kinetic marquee skew (cached nodes, idle-skipped)
+        const cachedMarquees = Array.from($$('.marquee-container'));
         let currentVelocity = 0;
         let targetVelocity = 0;
+        let marqueeSettled = true;
 
-        // Unified RequestAnimationFrame loop
         function raf(time) {
             lenis.raf(time);
-            
-            // Velocity smoothing
-            currentVelocity += (targetVelocity - currentVelocity) * 0.12;
-            targetVelocity *= 0.9;
 
-            // Reactive velocity skew on marquees (Awwwards / Apple kinetic feel)
-            const skewVal = Math.max(-4, Math.min(4, currentVelocity * 0.05));
-            document.querySelectorAll('.marquee-container').forEach(m => {
-                const baseTilt = m.dataset.baseTilt || '';
-                m.style.transform = `${baseTilt} skewX(${skewVal}deg)`;
-            });
+            if (!prefersReducedMotion && (!marqueeSettled || Math.abs(targetVelocity) > 0.02)) {
+                currentVelocity += (targetVelocity - currentVelocity) * 0.12;
+                targetVelocity *= 0.88;
+                const skewVal = Math.max(-3.5, Math.min(3.5, currentVelocity * 0.045));
+                const isIdle = Math.abs(currentVelocity) < 0.015 && Math.abs(targetVelocity) < 0.015;
+                const appliedSkew = isIdle ? 0 : skewVal;
+                for (let i = 0; i < cachedMarquees.length; i++) {
+                    const m = cachedMarquees[i];
+                    const baseTilt = m.dataset.baseTilt || '';
+                    m.style.transform = appliedSkew === 0 ? baseTilt : `${baseTilt} skewX(${appliedSkew.toFixed(2)}deg)`;
+                }
+                marqueeSettled = isIdle;
+            }
 
             requestAnimationFrame(raf);
         }
@@ -2608,41 +3088,44 @@
         const heroMain = $('#hero-main');
         const heroSpans = $$('.hero-headline span');
         let heroFinishedIntro = false;
+        let projectScrollQueued = false;
 
         lenis.on('scroll', (e) => {
             targetVelocity = e.velocity || 0;
+            if (Math.abs(targetVelocity) > 0.02) marqueeSettled = false;
             const scrollY = e.scroll;
             const progress = e.progress;
 
-            // Scroll progress bar
+            // GPU-accelerated scroll progress bar (no width reflow)
             if (progressEl) {
-                progressEl.style.width = (progress * 100) + '%';
+                progressEl.style.transform = `scaleX(${progress})`;
             }
 
-            // Sleek navbar background transition on scroll
+            // Sleek navbar background & back-to-top visibility
             if (navbar) {
-                if (scrollY > 50) {
-                    navbar.classList.add('nav-scrolled');
-                } else {
-                    navbar.classList.remove('nav-scrolled');
-                }
+                navbar.classList.toggle('nav-scrolled', scrollY > 50);
+            }
+            if (backToTopBtn) {
+                backToTopBtn.classList.toggle('visible', scrollY > 520);
             }
 
-            // Hero subtle 3D exit parallax (Only after intro animation is done)
-            if (heroFinishedIntro && scrollY < window.innerHeight * 1.2) {
+            // Hero subtle exit fade without overlapping hero-bottom
+            if (heroFinishedIntro && !prefersReducedMotion && scrollY < window.innerHeight * 1.2) {
                 const p = scrollY / window.innerHeight;
                 if (heroMain) {
-                    heroMain.style.transform = `translate3d(0, ${scrollY * 0.22}px, 0)`;
+                    heroMain.style.transform = `translate3d(0, ${-scrollY * 0.08}px, 0)`;
                     heroMain.style.opacity = Math.max(0, 1 - p * 1.25);
                 }
-                heroSpans.forEach((span, i) => {
-                    const depthSpeed = (i % 2 === 0) ? 0.06 : 0.12;
-                    span.style.transform = `translate3d(0, ${scrollY * depthSpeed}px, 0)`;
-                });
             }
 
-            // Hysteresis-guarded focal plane tracking with generous gap between projects
-            updateActiveProjectOnScroll();
+            // RAF-throttled focal plane tracking for Selected Work
+            if (!projectScrollQueued) {
+                projectScrollQueued = true;
+                requestAnimationFrame(() => {
+                    projectScrollQueued = false;
+                    updateActiveProjectOnScroll();
+                });
+            }
         });
 
         // Scroll Down button action using Lenis scrollTo
@@ -2660,7 +3143,7 @@
                     entry.target.classList.add('revealed');
                 }
             });
-        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
 
         $$('.reveal-item, .reveal-stagger, .marquee-divider').forEach(el => revealObserver.observe(el));
 
@@ -2893,25 +3376,34 @@
             initSkillsVisuals();
         }, 120);
 
-        // Cursor
+        // Cursor (GPU translate3d only — zero offsetWidth/offsetHeight layout thrashing)
         const cursor = $('#cursor');
-        let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
-        window.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
-        (function lerpCursor() {
-            cursorX += (mouseX - cursorX) * 0.15;
-            cursorY += (mouseY - cursorY) * 0.15;
-            cursor.style.left = `${cursorX - cursor.offsetWidth / 2}px`;
-            cursor.style.top = `${cursorY - cursor.offsetHeight / 2}px`;
-            requestAnimationFrame(lerpCursor);
-        })();
+        if (cursor && !window.matchMedia('(hover: none)').matches && !prefersReducedMotion) {
+            let mouseX = -100, mouseY = -100, cursorX = -100, cursorY = -100;
+            let cursorScale = 1, targetScale = 1;
+            window.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; }, { passive: true });
+            (function lerpCursor() {
+                if (!document.hidden) {
+                    cursorX += (mouseX - cursorX) * 0.16;
+                    cursorY += (mouseY - cursorY) * 0.16;
+                    cursorScale += (targetScale - cursorScale) * 0.18;
+                    cursor.style.transform = `translate3d(${cursorX - 5}px, ${cursorY - 5}px, 0) scale(${cursorScale.toFixed(3)})`;
+                }
+                requestAnimationFrame(lerpCursor);
+            })();
 
-        $$('a, button, .exp-row, .project-row, .skill-row').forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                cursor.classList.add('expand');
-                if (el.classList.contains('project-row') || el.classList.contains('exp-row')) cursor.classList.add('accent');
+            $$('a, button, .exp-row, .project-row, .skill-row').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.classList.add('expand');
+                    targetScale = 4.2;
+                    if (el.classList.contains('project-row') || el.classList.contains('exp-row')) cursor.classList.add('accent');
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.classList.remove('expand', 'accent');
+                    targetScale = 1;
+                });
             });
-            el.addEventListener('mouseleave', () => cursor.classList.remove('expand', 'accent'));
-        });
+        }
 
         // ── 6. STATS COUNTER WITH EASED REQUEST-ANIMATION-FRAME ──────────────
         const statsObs = new IntersectionObserver(entries => {
@@ -2938,24 +3430,274 @@
         }, { threshold: 0.35 });
         $$('.stat-num').forEach(n => statsObs.observe(n));
 
-        // Experience accordion + Lenis dimension recalculation
+        // Experience accordion + keyboard support + Lenis dimension recalculation
         $$('.exp-row').forEach(row => {
-            row.addEventListener('click', () => {
+            row.setAttribute('tabindex', '0');
+            row.setAttribute('role', 'button');
+            row.setAttribute('aria-expanded', 'false');
+            const toggleExp = () => {
                 const active = row.classList.contains('active');
-                $$('.exp-row').forEach(r => r.classList.remove('active'));
-                if (!active) row.classList.add('active');
+                $$('.exp-row').forEach(r => {
+                    r.classList.remove('active');
+                    r.setAttribute('aria-expanded', 'false');
+                });
+                if (!active) {
+                    row.classList.add('active');
+                    row.setAttribute('aria-expanded', 'true');
+                }
                 setTimeout(() => lenis.resize(), 650);
+            };
+            row.addEventListener('click', toggleExp);
+            row.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleExp();
+                }
             });
         });
 
-        // Project click expand + hover bg
-        const projectBg = $('#project-bg');
+        // Project click expand
         const isTouchDevice = () => window.matchMedia('(hover: none)').matches;
 
         // Constants for Dashboard
         const INDIA_PATH = `m 215.2163,738.62564 -4,-2.84704 -5.08396,-4.77739 -5.08397,-4.77738 -2.58571,-4.16224 -2.58571,-4.16225 -2.73664,-11.17108 -2.73662,-11.1711 -4.80426,-12.66666 -4.80425,-12.66667 -3.9362,-8 -3.9362,-8 -5.01572,-6.66667 -5.01572,-6.66666 -4.17085,-10.95699 -4.17086,-10.95699 v -3.31493 -3.31493 l -3.95422,-12.19948 -3.95423,-12.19949 -6.04578,-10.31244 -6.04577,-10.31246 v -0.87925 -0.87925 l -3.817,-8.3369 -3.81701,-8.33689 -1.48505,-4 -1.48505,-4 -1.42982,-12 -1.42982,-12 -4.14814,-15.92888 -4.14815,-15.92888 1.54669,-0.51557 1.54668,-0.51556 v -3.36487 -3.36488 l -1.81762,0.6975 -1.81763,0.69748 -0.85927,-10.30346 -0.85928,-10.30345 2.77715,-8.4596 2.77715,-8.45961 -2.95944,-9.20386 -2.95943,-9.20386 2.85918,-3.86726 2.85919,-3.86725 v -0.62793 -0.62792 l -2.82757,-0.42607 -2.82757,-0.42607 -0.53124,-5.97786 -0.53125,-5.97787 -1.83309,-1.83308 -1.83308,-1.83309 -1.47477,6.87658 -1.47476,6.87658 -0.005,2.93437 -0.005,2.93437 -2.693839,4.41843 -2.69383,4.41844 -8.35049,3.90767 -8.350489,3.90766 -7.55505,1.39663 -7.55505,1.39663 -5.28474,-3.33611 -5.28474,-3.33612 -5.1109,-6.26743 -5.1109,-6.26744 -6.29777,-7.09401 -6.29777,-7.09403 -3.58171,-5.41234 -3.58172,-5.41234 1.39566,-1.39566 1.39566,-1.39566 0.89585,1.44951 0.89584,1.44951 5.58798,-0.008 5.58798,-0.008 4.83022,-1.3417 4.83022,-1.34169 6.2277,-5.48184 6.2277,-5.48184 -0.50394,-0.50394 -0.50394,-0.50394 -8.78786,2.16862 -8.78785,2.16862 -4.48755,-0.84186 -4.48755,-0.84187 -7.54448,-4.71911 -7.54448,-4.7191 -2.06743,-4.14426 -2.06753,-4.14313 v -1.6418 -1.6418 l 3.44902,-2.25988 3.44902,-2.25989 -0.72543,-0.72542 -0.72542,-0.72542 -4.79981,2.83196 -4.79981,2.83196 h -0.67902 -0.67901 l 0.42189,-3.66667 0.4219,-3.66667 4.97993,-0.41262 4.97994,-0.41263 1.96682,-2.80804 1.96683,-2.80804 5.71991,0.17657 5.71991,0.17656 7.64598,0.83928 7.64599,0.83928 6.69897,-1.71689 6.69897,-1.71689 1.58837,1.58838 1.58838,1.58838 h 3.15432 3.15433 l 2.49487,-1.33522 2.49488,-1.33522 -0.75993,-4.99811 -0.75994,-4.99812 -3.15593,-9.83685 -3.15593,-9.83687 v -1.8406 -1.8406 l -5.34549,-2.13884 -5.34548,-2.13884 -0.80513,-3.20788 -0.80512,-3.20787 0.91322,-7.30916 0.91322,-7.30916 h -2.82883 -2.82882 l -3.91447,-2.02425 -3.91447,-2.02425 -0.80629,-3.2125 -0.80628,-3.2125 1.1203,-1.95513 1.12031,-1.95512 9.50149,-10.14146 9.5015,-10.14145 h 2.74199 2.74198 l 0.80815,2.54625 0.80816,2.54627 1.67494,1.39008 1.67494,1.39008 9.94009,-1.78487 9.940089,-1.78486 2,-0.90115 1.999999,-0.90113 5.33334,-6.7847 5.33333,-6.78468 3.72072,-3.46565 3.72071,-3.46564 5.93016,-5.83483 5.93016,-5.83481 3.55728,-7.27084 3.55729,-7.27083 3.45851,-2.1405 3.45851,-2.14051 3,-2.65292 3,-2.65293 v -1.91003 -1.91004 l 5.45108,-6.85755 5.45108,-6.85754 1.66944,-0.94715 1.66942,-0.94716 -0.31645,-9.05284 -0.31645,-9.05285 2.02382,-2.28313 2.02384,-2.28315 4.83878,-1.55729 4.83877,-1.5573 1.66667,-1.32282 1.66666,-1.32283 v -1.85407 -1.85406 l -5.76484,-2.80079 -5.76485,-2.80077 -1.45267,-3.84856 -1.45253,-3.84856 h -2.59459 -2.5946 l -7.85456,-3.95934 -7.85456,-3.95934 -1.57907,-17.70733 -1.57908,-17.707325 7.47046,-6.786157 7.47045,-6.786156 -0.89811,-2.340429 -0.8981,-2.34043 -2.58502,-0.675996 -2.58501,-0.675996 -0.40827,-2.858883 -0.40825,-2.858883 -4.66667,-2.194372 -4.66667,-2.194372 -2.53998,-2.810829 -2.53999,-2.810829 h -3.74643 -3.74644 l -1.45411,-2.717031 -1.45411,-2.717029 0.74048,-2.333039 0.74048,-2.333038 6.72316,-6.616599 6.72317,-6.616597 h 6.94355 6.94356 l -0.45187,-2.594964 -0.45185,-2.594964 1.85544,1.53988 1.85544,1.539881 3.92975,-2.097217 3.92976,-2.097217 9.73397,-0.217171 9.73397,-0.217172 9.06994,8.702805 9.06993,8.702805 4.40104,3.271139 4.40103,3.27114 2.6031,4.411929 2.60311,4.411929 5.85861,1.475219 5.85863,1.475217 v 2.50838 2.50838 h 5.14564 5.14564 l 7.58808,-4.049225 7.58808,-4.049227 6.13351,-0.62063 6.13351,-0.620631 1.70365,-1.413913 1.70367,-1.413914 4.02957,2.083771 4.02956,2.083769 h 1.96391 1.96392 l 4.10229,3.451859 4.10231,3.451857 v 2.339408 2.339408 l -2.56184,7.446105 -2.56183,7.446105 -5.03233,4.746637 -5.03234,4.746639 -1.40582,4.287074 -1.40584,4.287069 -4.66667,0.0623 -4.66667,0.0622 v 4.21767 4.21768 l -1,1.00455 -1,1.00454 v 3.13269 3.13268 l 4.66667,2.22538 4.66667,2.22537 0.0472,2.75305 0.0472,2.75305 1.9055,3.33334 1.90551,3.33333 0.0472,1.70851 0.0472,1.70852 -2.33333,0.822 -2.33334,0.82198 -4.34937,3.21626 -4.34939,3.21625 -2.31728,-4.07167 -2.31729,-4.07165 -1.50341,-0.008 -1.5034,-0.008 -1.7146,2.06597 -1.7146,2.06596 2.99361,7.22264 2.99361,7.22263 0.96058,7.07852 0.96057,7.07852 0.99231,1.60557 0.99229,1.60558 2.63773,-1.63936 2.63774,-1.63936 3.2599,4.15804 3.2599,4.15804 7.57764,3.58784 7.57762,3.58784 2.6316,3.34553 2.6316,3.34553 7.03387,3.11071 7.03388,3.11071 -6.91036,7.13454 -6.91036,7.13455 -3.14015,10.57763 -3.14014,10.57762 3.84796,3.07908 3.84794,3.07909 1.20044,0.007 1.20044,0.007 7.46623,3.5886 7.46623,3.58858 2.99262,2.88888 2.99262,2.88888 5.67405,2.7075 5.67404,2.70749 4.66667,1.63416 4.66667,1.63417 3.70365,0.67096 3.70365,0.67096 1.31255,2.45254 1.31256,2.45252 4.50292,0.84476 4.50292,0.84474 9.8142,-1.55618 9.81421,-1.5562 4.80499,2.03856 4.80499,2.03857 2.21452,3.37977 2.2145,3.37976 5.26072,2.68383 5.26071,2.68381 h 3.88987 3.88985 l 1.52101,1.83271 1.52102,1.83271 6.97557,0.99337 6.97559,0.99336 6.96587,0.25089 6.96585,0.25091 0.92303,0.92303 0.92302,0.92302 8.11112,-0.0204 8.11111,-0.0204 1.61844,-1.02846 1.61844,-1.02846 0.10853,-15.95112 0.10854,-15.95112 0.086,-2.91381 0.086,-2.91381 5.38509,-2.15468 5.38509,-2.15468 1.40227,1.40226 1.40228,1.40228 0.38401,9.5432 0.384,9.54319 2.03242,3.10187 2.03241,3.10185 3.6498,1.00557 3.6498,1.00559 8.66667,-0.20035 8.66666,-0.20033 6,-0.20389 6,-0.2039 15.04815,-2.13725 15.04815,-2.13727 -0.88471,-6.10958 -0.88469,-6.10959 -0.65955,-1.13604 -0.65954,-1.13605 -4.50391,-1.88184 -4.50389,-1.88186 v -2.73862 -2.73863 l 2.82554,0.8968 2.82555,0.89679 3.50779,-1.61398 3.50778,-1.61398 4.54252,-2.18224 4.54254,-2.18226 0.58048,-2.21973 0.58046,-2.21975 5.21034,-4.18713 5.21033,-4.18715 v -1.98454 -1.98455 l 5.89897,-2.5286 5.89896,-2.52858 7.78179,-8.17726 7.78177,-8.17725 3.98592,2.07835 3.98592,2.07834 4.25224,0.008 4.25224,0.008 6.0931,-5.27353 6.09309,-5.27353 3.07748,2.9402 3.0775,2.9402 -1.0895,1.26666 -1.08948,1.26667 v 2.56325 2.56327 l 2.14428,-1.7796 2.1443,-1.7796 1.8557,2.53785 1.85572,2.53784 -0.0472,1.41183 -0.0472,1.41183 -1.9055,3.33333 -1.90551,3.33333 -0.0472,1.05771 -0.0472,1.05771 4.33333,-0.2973 4.33334,-0.2973 4.96926,0.23958 4.96926,0.2396 2.23409,3.40966 2.23409,3.40965 -2.88893,3.59034 -2.88893,3.59035 -1.49258,2.92128 -1.49257,2.92127 2.79985,4.7454 2.79986,4.74538 h -1.03354 -1.03352 l -2.58817,-1.9576 -2.58817,-1.95758 -2.79936,-0.0424 -2.79936,-0.0424 -5.38843,3.66666 -5.38843,3.66667 -8.81221,8.28771 -8.81222,8.28769 v 11.11993 11.11992 l -3.43397,4.59238 -3.43397,4.59237 0.71976,5.33333 0.71976,5.33334 -4.21271,12 -4.21271,12 -1.25398,0.85716 -1.25398,0.85715 -7.77806,-0.70529 -7.77807,-0.70529 1.29229,4.506 1.29231,4.506 v 8.19948 8.19948 l -2,0.76748 -2,0.76746 v 13.12035 13.12033 l -1.66667,2.13243 -1.66666,2.13241 -2.92642,-1.14072 -2.92641,-1.14073 -0.87372,-5.07019 -0.87371,-5.07018 -3.11882,-12 -3.11883,-12 -1.75353,-5.33334 -1.75352,-5.33333 h -1.97623 -1.97621 l -1.8764,3.91499 -1.87642,3.91498 -0.65174,5.7823 -0.65175,5.78229 -1.35809,0.83935 -1.35811,0.83936 -2.58125,-3.54351 -2.58127,-3.54349 -1.04625,0.64662 -1.04626,0.64662 -2.29006,-5.99647 -2.29008,-5.99647 1.78588,-5.56113 1.78586,-5.56113 3.87506,-1.02258 3.87505,-1.02257 4.39667,-4.26142 4.39668,-4.26142 0.97984,-4.13149 0.97984,-4.13149 -0.31002,-1.66667 -0.31001,-1.66667 h 1.55504 1.55504 l -1.65985,-2 -1.65986,-2 -22.83673,-0.13293 -22.83675,-0.13293 -3.33333,-0.92696 -3.33334,-0.92698 -0.96818,-7.94012 -0.96818,-7.94013 -1.51006,-3.33333 -1.51006,-3.33334 -1.99806,2.9704 -1.99807,2.97039 -2.85703,-1.47487 -2.85702,-1.47486 -3.08122,-3.49554 -3.08121,-3.49552 -0.69656,1.66667 -0.69657,1.66667 -2.22222,-0.0424 -2.22222,-0.0424 -2.58818,-1.95759 -2.58817,-1.9576 h -1.15719 -1.15717 l 0.76739,1.24165 0.76738,1.24167 -3.35537,4.9444 -3.35536,4.9444 v 1.26105 1.26106 l 4.33333,3.81332 4.33334,3.8133 4.56388,3.07291 4.56386,3.07291 0.54724,1.66666 0.54724,1.66667 h -2.80757 -2.80757 l -5.9702,5.50315 -5.97022,5.50314 v 2.429 2.429 l 4.45919,3.40119 4.45919,3.40118 h 2.18208 2.18208 l 0.80509,3.20775 0.80509,3.20775 -2.24342,3.42389 -2.24342,3.42389 2.79706,4.52574 2.79706,4.52574 v 2.30078 2.30078 l 2.56204,0.66999 2.56206,0.66999 -0.61258,4.20518 -0.61256,4.20519 2.58803,10.56085 2.58804,10.56087 -0.68017,1.77247 -0.68016,1.77248 h -3.23759 -3.2376 l -3.35488,2.1982 -3.35488,2.19821 -1.13545,-1.19821 -1.13546,-1.1982 -0.46276,-2.56956 -0.46274,-2.56956 -3.48502,5.23622 -3.48501,5.23623 -6.83025,2.38175 -6.83026,2.38174 -3.61598,3.11035 -3.61599,3.11033 1.49424,6.50792 1.49424,6.50791 -1.89632,2.10499 -1.89632,2.10498 v 2.18391 2.18389 l -4.56725,4.56726 -4.56726,4.56725 -7.35017,3.4772 -7.35019,3.47718 h -1.97145 -1.97146 l -0.52441,-1.57321 -0.5244,-1.57321 -2.26491,0.86912 -2.2649,0.86913 -1.63688,3.70409 -1.63688,3.70408 -9.53804,12.66667 -9.53804,12.66667 -7.60648,6.51918 -7.60648,6.51918 -3.89774,5.38068 -3.89774,5.38068 -6.30932,3.63956 -6.30934,3.63956 -3,2.84585 -3,2.84585 v 5.219 5.219 l -6.33333,2.95159 -6.33334,2.95157 -5.25897,0.1108 -5.25899,0.1108 -4.07434,5.47402 -4.07436,5.47401 -1.70722,2.52599 -1.70721,2.52598 -0.73723,-1.66666 -0.73724,-1.66667 h -3.59221 -3.59221 l -2.98119,2.08811 -2.9812,2.0881 -2.69829,5.28912 -2.69831,5.28911 0.63792,13.66356 0.63793,13.66356 1.41156,3.71268 1.41156,3.71269 v 1.24653 1.24654 h -2 -2 v 1.28642 1.28642 l 2.83419,1.51681 2.8342,1.51681 -0.86745,7.3807 -0.86747,7.38068 -1.74589,3.48274 -1.7459,3.48275 -3.76314,7.23493 -3.76316,7.23495 0.23496,16.76505 0.23496,16.76507 0.71644,2.28892 0.71644,2.28892 -3.07576,0.6788 -3.07575,0.67881 -3.91979,0.3656 -3.91977,0.36561 -3.0138,5.33334 -3.01379,5.33333 -2.34532,4.40032 -2.34532,4.40032 1.50588,2.41131 1.5059,2.4113 -6.91764,1.5481 -6.91763,1.54809 -4.21623,2.56405 -4.21624,2.56404 -0.86989,5.80086 -0.86988,5.80085 -6.41975,3.60871 -6.41975,3.60872 -3.80349,-0.0423 -3.80349,-0.0423 -4,-2.84704 z`;
 
         const dashboardData = [
+            {
+                title: "TenderScope — IKAAI India Tender Intelligence",
+                panelLabel: "Tenders Feed · Live Workspace Mirror",
+                terminal: "> Crawling 57 portals · 1,567 active opportunities · 19 highly matched [OK]",
+                viz: `<div class="ts-mock">
+                        <div class="ts-topbar">
+                            <div class="ts-brand">
+                                <span>TenderScope</span>
+                                <span class="ts-brand-sub">IKAAI India</span>
+                            </div>
+                            <div class="ts-nav-pills">
+                                <span class="ts-nav-pill active">Tenders feed</span>
+                                <span class="ts-nav-pill">Portals (57)</span>
+                                <span class="ts-nav-pill">Captcha assist</span>
+                            </div>
+                        </div>
+                        <div class="ts-kpi-strip">
+                            <div class="ts-kpi-box active">
+                                <div class="ts-kpi-title">Active opps</div>
+                                <div class="ts-kpi-num">1,567</div>
+                                <div class="ts-kpi-sub">157 advisory fit</div>
+                            </div>
+                            <div class="ts-kpi-box">
+                                <div class="ts-kpi-title">Highly matched</div>
+                                <div class="ts-kpi-num">19</div>
+                                <div class="ts-kpi-sub">Core M&amp;E / CSR</div>
+                            </div>
+                            <div class="ts-kpi-box">
+                                <div class="ts-kpi-title">Borderline</div>
+                                <div class="ts-kpi-num">144</div>
+                                <div class="ts-kpi-sub">Analyst review</div>
+                            </div>
+                            <div class="ts-kpi-box">
+                                <div class="ts-kpi-title">Portals</div>
+                                <div class="ts-kpi-num">57</div>
+                                <div class="ts-kpi-sub">32 locations</div>
+                            </div>
+                        </div>
+                        <div class="ts-filter-row">
+                            <div class="ts-filter-pills" data-ts-filters>
+                                <button type="button" class="ts-filter-pill active" data-ts-filter="all">All (1,567)</button>
+                                <button type="button" class="ts-filter-pill" data-ts-filter="high">High match (19)</button>
+                                <button type="button" class="ts-filter-pill" data-ts-filter="borderline">Borderline (144)</button>
+                            </div>
+                        </div>
+                        <div class="ts-toolbar">
+                            <span>Search title, scope, agency, ID...</span>
+                            <div class="ts-toolbar-tools">
+                                <span class="ts-tool-btn">All loc (32)</span>
+                                <span class="ts-tool-btn">.xlsx</span>
+                                <span class="ts-tool-btn">CSV</span>
+                            </div>
+                        </div>
+                        <div class="ts-feed" data-ts-feed>
+                            <div class="ts-row-card" data-ts-cat="high">
+                                <div class="ts-row-head">
+                                    <div class="ts-row-title">CSR Project Monitoring, Evaluation &amp; Impact Assessment</div>
+                                    <span class="ts-aligned-badge">Aligned Study</span>
+                                </div>
+                                <div class="ts-row-meta">
+                                    <span>GEM/2026/B/8168398 · Central / All India</span>
+                                    <span class="ts-tag-chip">GEM PORTAL · 13d left</span>
+                                </div>
+                            </div>
+                            <div class="ts-row-card" data-ts-cat="high">
+                                <div class="ts-row-head">
+                                    <div class="ts-row-title">Empanelment of Survey Agencies — Reserve Bank of India (RBI)</div>
+                                    <span class="ts-aligned-badge">Aligned Study</span>
+                                </div>
+                                <div class="ts-row-meta">
+                                    <span>2026_RBI_296859_1 · Central / All India</span>
+                                    <span class="ts-tag-chip">ETENDERS · 13d left</span>
+                                </div>
+                            </div>
+                            <div class="ts-row-card" data-ts-cat="borderline" style="display:none;">
+                                <div class="ts-row-head">
+                                    <div class="ts-row-title">District Skill Gap &amp; Livelihood Baseline Assessment</div>
+                                    <span class="ts-aligned-badge" style="border-color:var(--status-warn);color:var(--status-warn);">Borderline</span>
+                                </div>
+                                <div class="ts-row-meta">
+                                    <span>STATE_RFP_2026_412 · State Portal</span>
+                                    <span class="ts-tag-chip">ANALYST REVIEW · 9d left</span>
+                                </div>
+                            </div>
+                        </div>
+                      </div>`,
+                overlay: ``,
+                kpis: [
+                    { label: "Advisory Scope", value: "157 / 1,567", percent: 78 },
+                    { label: "Highly Matched", value: "19 Core", percent: 92 }
+                ],
+                table: {
+                    label: "Tenders Feed — Aligned Studies",
+                    headers: ["Opportunity", "Source", "Deadline"],
+                    rows: [
+                        ["CSR Impact Eval", "GeM Portal", "13d left"],
+                        ["RBI Survey Empanel", "eTenders", "13d left"],
+                        ["Borderline Queue", "State Portals", "144 bids"],
+                        ["Crawler Coverage", "Central+Pvt", "57 portals"],
+                        ["Export Formats", "32 Locations", ".xlsx / CSV"]
+                    ]
+                }
+            },
+            {
+                title: "Attendance Portal — Executive & Calendar MIS",
+                panelLabel: "Nov 2026 · Staff Calendar Matrix",
+                terminal: "> Syncing Wi-Fi biometric logs · 856.0 hrs logged (3/7 >= 90%)... [OK]",
+                viz: `<div class="aqi-gauge-container">
+                        <div class="aqi-top-label">NOVEMBER 2026 · TARGET 90%</div>
+                        <div class="aqi-main-status">82.1% ATTENDANCE · 856.0 HRS</div>
+                        <svg viewBox="0 0 550 205" class="svg-viz" style="margin-top: 2px; max-height: 132px;">
+                            <g font-family="var(--font-mono)" font-size="11" text-anchor="middle">
+                                <rect x="40"  y="12" width="60" height="36" rx="4" fill="rgba(var(--accent-rgb),0.12)" stroke="var(--accent)" stroke-width="0.7"/><text x="70" y="34" fill="#fff">1 WO</text>
+                                <rect x="108" y="12" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="138" y="34" fill="var(--status-good)">2 P</text>
+                                <rect x="176" y="12" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-danger)" stroke-width="0.8"/><text x="206" y="34" fill="#fff">3 P*</text>
+                                <rect x="244" y="12" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="274" y="34" fill="var(--status-good)">4 P</text>
+                                <rect x="312" y="12" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="342" y="34" fill="var(--status-good)">5 P</text>
+                                <rect x="380" y="12" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-danger)" stroke-width="0.8"/><text x="410" y="34" fill="#fff">6 P*</text>
+                                <rect x="448" y="12" width="60" height="36" rx="4" fill="rgba(129,140,248,0.18)" stroke="#818cf8" stroke-width="0.8"/><text x="478" y="34" fill="#818cf8">7 HL</text>
+
+                                <rect x="40"  y="56" width="60" height="36" rx="4" fill="rgba(255,255,255,0.04)" stroke="var(--border)"/><text x="70" y="78" fill="var(--muted)">11 WFH</text>
+                                <rect x="108" y="56" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="138" y="78" fill="var(--status-good)">12 P</text>
+                                <rect x="176" y="56" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="206" y="78" fill="var(--status-good)">13 P</text>
+                                <rect x="244" y="56" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="274" y="78" fill="var(--status-good)">14 P</text>
+                                <rect x="312" y="56" width="60" height="36" rx="4" fill="rgba(var(--accent-rgb),0.12)" stroke="var(--accent)" stroke-width="0.7"/><text x="342" y="78" fill="#fff">15 WO</text>
+                                <rect x="380" y="56" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="410" y="78" fill="var(--status-good)">16 P</text>
+                                <rect x="448" y="56" width="60" height="36" rx="4" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="0.8"/><text x="478" y="78" fill="#38bdf8">21 WFH</text>
+
+                                <rect x="40"  y="100" width="60" height="36" rx="4" fill="rgba(192,132,252,0.18)" stroke="#c084fc" stroke-width="0.8"/><text x="70" y="122" fill="#c084fc">23 CL</text>
+                                <rect x="108" y="100" width="60" height="36" rx="4" fill="rgba(192,132,252,0.18)" stroke="#c084fc" stroke-width="0.8"/><text x="138" y="122" fill="#c084fc">24 CL</text>
+                                <rect x="176" y="100" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="206" y="122" fill="var(--status-good)">25 P</text>
+                                <rect x="244" y="100" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="274" y="122" fill="var(--status-good)">26 P</text>
+                                <rect x="312" y="100" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="342" y="122" fill="var(--status-good)">27 P</text>
+                                <rect x="380" y="100" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="410" y="122" fill="var(--status-good)">28 P</text>
+                                <rect x="448" y="100" width="60" height="36" rx="4" fill="rgba(251,191,36,0.18)" stroke="var(--status-warn)" stroke-width="0.8"/><text x="478" y="122" fill="var(--status-warn)">30 P/2</text>
+
+                                <text x="275" y="162" fill="var(--muted)" font-size="10">09:30 + 10M GRACE · P (PRESENT) · WFH · CL · HL · WO · P/2 (HALF)</text>
+                            </g>
+                        </svg>
+                        <div class="aqi-footer-stats">
+                            <div class="aqi-f-item">
+                                <div class="aqi-f-label">LOGGED HOURS</div>
+                                <div class="aqi-f-val" style="color:var(--accent)">856.0h</div>
+                                <div class="aqi-f-sub">8.1 hrs / day</div>
+                            </div>
+                            <div class="aqi-f-item">
+                                <div class="aqi-f-label">WFH / OT</div>
+                                <div class="aqi-f-val">16d / 9h</div>
+                                <div class="aqi-f-sub">Nov 2026</div>
+                            </div>
+                            <div class="aqi-f-item">
+                                <div class="aqi-f-label">EXPORTS</div>
+                                <div class="aqi-f-val">1-CLICK</div>
+                                <div class="aqi-f-sub">Excel &amp; PDF</div>
+                            </div>
+                        </div>
+                      </div>`,
+                overlay: ``,
+                kpis: [
+                    { label: "Monthly Attendance", value: "82.1%", percent: 82 },
+                    { label: "Target >= 90%", value: "3 / 7 Staff", percent: 43 }
+                ],
+                table: {
+                    label: "Executive Portal — Nov 2026",
+                    headers: ["Metric", "Rule", "Value"],
+                    rows: [
+                        ["Absent Days", "0.5 x P/2", "27.5"],
+                        ["Late Arrivals", "After 09:40", "48"],
+                        ["Half Days", "P/2 Records", "7"],
+                        ["Work From Home", "Staff WFH", "16 Days"],
+                        ["Avg Daily Hrs", "856.0 Total", "8.1 hrs"]
+                    ]
+                }
+            },
+            {
+                title: "Tender Tracker — Bid Pipeline & Stage Board",
+                panelLabel: "Pipeline Stages & Deadline Urgency",
+                terminal: "> Tracking 4 active UN/NGO/Govt RFPs · Next deadline in 3 days... [OK]",
+                viz: `<div class="aqi-gauge-container">
+                        <div class="aqi-top-label">PROPOSAL PIPELINE · TABLE &amp; STAGE BOARD</div>
+                        <div class="aqi-main-status">4 ACTIVE BIDS TRACKED</div>
+                        <svg viewBox="0 0 550 220" class="svg-viz" style="margin-top: 2px; max-height: 135px;">
+                            <g font-family="var(--font-mono)" font-size="13" fill="var(--muted)">
+                                <rect x="155" y="18" width="290" height="28" fill="rgba(var(--accent-rgb), 0.2)" stroke="var(--accent)" stroke-width="1"/>
+                                <text x="142" y="37" text-anchor="end" fill="#fff">DAY-NRLM</text>
+                                <text x="455" y="37" fill="var(--status-danger)">3d left</text>
+
+                                <rect x="155" y="64" width="260" height="28" fill="rgba(var(--accent-rgb), 0.16)" />
+                                <text x="142" y="83" text-anchor="end" fill="#fff">AKRSP(I)</text>
+                                <text x="425" y="83" fill="var(--status-warn)">4d left</text>
+
+                                <rect x="155" y="110" width="180" height="28" fill="rgba(var(--accent-rgb), 0.12)" />
+                                <text x="142" y="129" text-anchor="end" fill="#fff">UN Women</text>
+                                <text x="345" y="129" fill="var(--status-good)">13d left</text>
+
+                                <rect x="155" y="156" width="140" height="28" fill="rgba(var(--accent-rgb), 0.08)" />
+                                <text x="142" y="175" text-anchor="end" fill="#fff">Stage Board</text>
+                                <text x="305" y="175" fill="#fff">LIVE</text>
+                            </g>
+                        </svg>
+                        <div class="aqi-footer-stats">
+                            <div class="aqi-f-item">
+                                <div class="aqi-f-label">ACTIVE BIDS</div>
+                                <div class="aqi-f-val" style="color:var(--accent)">4</div>
+                                <div class="aqi-f-sub">Identified</div>
+                            </div>
+                            <div class="aqi-f-item">
+                                <div class="aqi-f-label">VIEWS</div>
+                                <div class="aqi-f-val">3 MODES</div>
+                                <div class="aqi-f-sub">Pipeline/Team/Dates</div>
+                            </div>
+                            <div class="aqi-f-item">
+                                <div class="aqi-f-label">BOARD</div>
+                                <div class="aqi-f-val">2-WAY</div>
+                                <div class="aqi-f-sub">Table &amp; Stage</div>
+                            </div>
+                        </div>
+                      </div>`,
+                overlay: ``,
+                kpis: [
+                    { label: "Urgent (< 5 Days)", value: "2 / 4 Bids", percent: 50 },
+                    { label: "RFP Docs Linked", value: "100%", percent: 100 }
+                ],
+                table: {
+                    label: "Tracker Table — Active RFPs",
+                    headers: ["Tender", "ID", "Deadline"],
+                    rows: [
+                        ["DAY-NRLM Study", "TT-008", "4 Dec (3d)"],
+                        ["AKRSP(I) Module", "TT-006", "5 Dec (4d)"],
+                        ["UN Women Safety", "TT-007", "14 Dec (13d)"],
+                        ["Team Workload", "Owners", "ASSIGNED"],
+                        ["Pre-Bid Dates", "Calendar", "TRACKED"]
+                    ]
+                }
+            },
             {
                 title: "PM-eBus Sewa — BTM Fund Monitor v2.4",
                 panelLabel: "Depot Coverage — State Distribution",
@@ -2986,7 +3728,7 @@
                             <div style="text-align:right">
                                 <div class="stat-label">ACTIVE</div>
                                 <div class="stat-label">STATES</div>
-                                <div class="stat-val-small" style="color:#fff; font-size:18px; margin-top:5px;">14 STATES</div>
+                                <div class="stat-val-small" style="color:var(--ink); font-size:18px; margin-top:5px;">14 STATES</div>
                             </div>
                           </div>`,
                 kpis: [
@@ -3015,7 +3757,7 @@
                         <svg viewBox="0 0 550 290" class="svg-viz" style="margin-top: 2px; max-height: 140px;">
                             <defs>
                                 <linearGradient id="gauge-grad" x1="0" y1="0" x2="1" y2="0">
-                                    <stop offset="0%" stop-color="#c8ff00" />
+                                    <stop offset="0%" stop-color="var(--accent)" />
                                     <stop offset="50%" stop-color="#ffd900" />
                                     <stop offset="100%" stop-color="#ff6a00" />
                                 </linearGradient>
@@ -3032,12 +3774,12 @@
                         <div class="aqi-footer-stats">
                             <div class="aqi-f-item">
                                 <div class="aqi-f-label">LAST 24H PEAK</div>
-                                <div class="aqi-f-val" style="color:#f87171">341</div>
+                                <div class="aqi-f-val" style="color:var(--status-danger)">341</div>
                                 <div class="aqi-f-sub">Khora</div>
                             </div>
                             <div class="aqi-f-item">
                                 <div class="aqi-f-label">CLEANEST AREA</div>
-                                <div class="aqi-f-val" style="color:#4ade80">10</div>
+                                <div class="aqi-f-val" style="color:var(--status-good)">10</div>
                                 <div class="aqi-f-sub">Samastipur</div>
                             </div>
                             <div class="aqi-f-item">
@@ -3072,27 +3814,27 @@
                         <div class="aqi-top-label">TOP COMPOSITE SCORE</div>
                         <div class="aqi-main-status">HDFC TOP 100 — 100.0</div>
                         <svg viewBox="0 0 550 250" class="svg-viz" style="margin-top: 2px; max-height: 140px;">
-                            <g font-family="var(--font-mono)" font-size="11" fill="var(--muted)">
-                                <rect x="110" y="16" width="370" height="26" fill="rgba(var(--accent-rgb), 0.18)" />
-                                <rect x="110" y="16" width="370" height="26" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <text x="100" y="33" text-anchor="end" fill="#fff">Large Cap</text>
-                                <text x="490" y="33" fill="#fff">100.0</text>
+                            <g font-family="var(--font-mono)" font-size="13" fill="var(--muted)">
+                                <rect x="148" y="16" width="320" height="26" fill="rgba(var(--accent-rgb), 0.18)" />
+                                <rect x="148" y="16" width="320" height="26" fill="none" stroke="var(--accent)" stroke-width="1"/>
+                                <text x="134" y="34" text-anchor="end" fill="#fff">Large Cap</text>
+                                <text x="478" y="34" fill="#fff">100.0</text>
 
-                                <rect x="110" y="58" width="362" height="26" fill="rgba(var(--accent-rgb), 0.16)" />
-                                <text x="100" y="75" text-anchor="end" fill="#fff">ELSS Tax Saver</text>
-                                <text x="482" y="75" fill="#fff">98.1</text>
+                                <rect x="148" y="58" width="314" height="26" fill="rgba(var(--accent-rgb), 0.16)" />
+                                <text x="134" y="76" text-anchor="end" fill="#fff">ELSS Saver</text>
+                                <text x="472" y="76" fill="#fff">98.1</text>
 
-                                <rect x="110" y="100" width="273" height="26" fill="rgba(var(--accent-rgb), 0.13)" />
-                                <text x="100" y="117" text-anchor="end" fill="#fff">Small Cap</text>
-                                <text x="393" y="117" fill="#fff">74.0</text>
+                                <rect x="148" y="100" width="236" height="26" fill="rgba(var(--accent-rgb), 0.13)" />
+                                <text x="134" y="118" text-anchor="end" fill="#fff">Small Cap</text>
+                                <text x="394" y="118" fill="#fff">74.0</text>
 
-                                <rect x="110" y="142" width="237" height="26" fill="rgba(var(--accent-rgb), 0.11)" />
-                                <text x="100" y="159" text-anchor="end" fill="#fff">Mid Cap</text>
-                                <text x="357" y="159" fill="#fff">64.2</text>
+                                <rect x="148" y="142" width="205" height="26" fill="rgba(var(--accent-rgb), 0.11)" />
+                                <text x="134" y="160" text-anchor="end" fill="#fff">Mid Cap</text>
+                                <text x="363" y="160" fill="#fff">64.2</text>
 
-                                <rect x="110" y="184" width="172" height="26" fill="rgba(var(--accent-rgb), 0.08)" />
-                                <text x="100" y="201" text-anchor="end" fill="#fff">Index Funds</text>
-                                <text x="292" y="201" fill="#fff">46.7</text>
+                                <rect x="148" y="184" width="149" height="26" fill="rgba(var(--accent-rgb), 0.08)" />
+                                <text x="134" y="202" text-anchor="end" fill="#fff">Index Funds</text>
+                                <text x="307" y="202" fill="#fff">46.7</text>
                             </g>
                         </svg>
                         <div class="aqi-footer-stats">
@@ -3103,7 +3845,7 @@
                             </div>
                             <div class="aqi-f-item">
                                 <div class="aqi-f-label">TOP 5Y ALPHA</div>
-                                <div class="aqi-f-val" style="color:#4ade80">+10.29%</div>
+                                <div class="aqi-f-val" style="color:var(--status-good)">+10.29%</div>
                                 <div class="aqi-f-sub">quant Small Cap</div>
                             </div>
                             <div class="aqi-f-item">
@@ -3175,6 +3917,33 @@
                 dbMainViz.innerHTML = `<div class="scan-overlay"></div>${data.viz}`;
                 dbMapStats.innerHTML = data.overlay;
 
+                // Wire interactive TenderScope filter pills when rendered
+                const tsFilterWrap = dbMainViz.querySelector('[data-ts-filters]');
+                if (tsFilterWrap) {
+                    const pills = tsFilterWrap.querySelectorAll('[data-ts-filter]');
+                    const cards = dbMainViz.querySelectorAll('[data-ts-feed] [data-ts-cat]');
+                    pills.forEach(p => {
+                        p.addEventListener('click', (ev) => {
+                            ev.stopPropagation();
+                            const mode = p.dataset.tsFilter;
+                            pills.forEach(b => b.classList.toggle('active', b === p));
+                            cards.forEach(c => {
+                                const cat = c.dataset.tsCat;
+                                const show = mode === 'all' ? (cat === 'high') : (cat === mode);
+                                c.style.display = show ? 'flex' : 'none';
+                            });
+                            if (dbTerminal) {
+                                const msg = mode === 'borderline'
+                                    ? '> Filtered Borderline queue · 144 adjacent bids for analyst review [OK]'
+                                    : mode === 'high'
+                                    ? '> Filtered High match · 19 core M&E, SIA, CSR & survey studies [OK]'
+                                    : '> Crawling 57 portals · 1,567 active opportunities · 19 highly matched [OK]';
+                                dbTerminal.innerHTML = `${msg} <span class="terminal-cursor"></span>`;
+                            }
+                        });
+                    });
+                }
+
                 dbKpiGrid.innerHTML = data.kpis.map(kpi => `
                     <div class="kpi-mini-card">
                         <div class="kpi-mini-row">
@@ -3204,10 +3973,208 @@
             const mob0 = document.getElementById('mob-viz-0');
             const mob1 = document.getElementById('mob-viz-1');
             const mob2 = document.getElementById('mob-viz-2');
-            if (!mob0 || !mob1 || !mob2) return;
+            const mob3 = document.getElementById('mob-viz-3');
+            const mob4 = document.getElementById('mob-viz-4');
+            const mob5 = document.getElementById('mob-viz-5');
+            if (!mob0 || !mob1 || !mob2 || !mob3 || !mob4 || !mob5) return;
 
-            // Project 0: PM-eBus Map & BTM stats
+            // Project 0: TenderScope
             mob0.innerHTML = `
+                <div class="mob-viz-header">
+                    <span class="mob-viz-title">Tenders Feed · Live Workspace</span>
+                    <span class="dashboard-status status-badge"><span class="status-dot"></span> INTERNAL</span>
+                </div>
+                <div class="mob-viz-body">
+                    <div class="ts-mock">
+                        <div class="ts-kpi-strip">
+                            <div class="ts-kpi-box active">
+                                <div class="ts-kpi-title">Active opps</div>
+                                <div class="ts-kpi-num">1,567</div>
+                                <div class="ts-kpi-sub">157 advisory fit</div>
+                            </div>
+                            <div class="ts-kpi-box">
+                                <div class="ts-kpi-title">Highly matched</div>
+                                <div class="ts-kpi-num">19</div>
+                                <div class="ts-kpi-sub">Core M&amp;E / CSR</div>
+                            </div>
+                            <div class="ts-kpi-box">
+                                <div class="ts-kpi-title">Borderline</div>
+                                <div class="ts-kpi-num">144</div>
+                                <div class="ts-kpi-sub">Analyst review</div>
+                            </div>
+                            <div class="ts-kpi-box">
+                                <div class="ts-kpi-title">Portals</div>
+                                <div class="ts-kpi-num">57</div>
+                                <div class="ts-kpi-sub">32 locations</div>
+                            </div>
+                        </div>
+                        <div class="ts-filter-row">
+                            <div class="ts-filter-pills">
+                                <span class="ts-filter-pill active">All (1,567)</span>
+                                <span class="ts-filter-pill">High match (19)</span>
+                                <span class="ts-filter-pill">Borderline (144)</span>
+                            </div>
+                        </div>
+                        <div class="ts-feed">
+                            <div class="ts-row-card">
+                                <div class="ts-row-head">
+                                    <div class="ts-row-title">CSR Project Monitoring, Evaluation &amp; Impact Assessment</div>
+                                    <span class="ts-aligned-badge">Aligned Study</span>
+                                </div>
+                                <div class="ts-row-meta">
+                                    <span>GEM/2026/B/8168398</span>
+                                    <span class="ts-tag-chip">GEM PORTAL · 13d left</span>
+                                </div>
+                            </div>
+                            <div class="ts-row-card">
+                                <div class="ts-row-head">
+                                    <div class="ts-row-title">Empanelment of Survey Agencies — RBI</div>
+                                    <span class="ts-aligned-badge">Aligned Study</span>
+                                </div>
+                                <div class="ts-row-meta">
+                                    <span>2026_RBI_296859_1</span>
+                                    <span class="ts-tag-chip">ETENDERS · 13d left</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mob-kpi-row">
+                    <div class="mob-kpi-item">
+                        <div class="mob-kpi-top"><span>Advisory Scope</span><span>157 / 1,567</span></div>
+                        <div class="kpi-mini-bar-bg"><div class="kpi-mini-bar-fill" style="width: 78%"></div></div>
+                    </div>
+                    <div class="mob-kpi-item">
+                        <div class="mob-kpi-top"><span>Highly Matched</span><span>19 Core</span></div>
+                        <div class="kpi-mini-bar-bg"><div class="kpi-mini-bar-fill" style="width: 92%"></div></div>
+                    </div>
+                </div>
+            `;
+
+            // Project 1: IKAAI Attendance Portal
+            mob1.innerHTML = `
+                <div class="mob-viz-header">
+                    <span class="mob-viz-title">Executive MIS · Staff Calendar</span>
+                    <span class="dashboard-status status-badge"><span class="status-dot"></span> INTERNAL</span>
+                </div>
+                <div class="mob-viz-body">
+                    <div style="text-align:center; padding-top:4px;">
+                        <div style="font-family:var(--font-mono); font-size:0.6rem; color:var(--accent); letter-spacing:1.5px; margin-bottom:2px;">NOVEMBER 2026 · TARGET 90%</div>
+                        <div style="font-family:var(--font-display); font-size:1.15rem; color:var(--ink); letter-spacing:1px; margin-bottom:4px;">82.1% ATTENDANCE · 856.0 HRS</div>
+                    </div>
+                    <svg viewBox="0 0 520 175" class="svg-viz" style="width: 100%; height: auto; max-height: 165px; margin-top: 6px;">
+                        <g font-family="var(--font-mono)" font-size="11" text-anchor="middle">
+                            <rect x="26"  y="10" width="60" height="36" rx="4" fill="rgba(var(--accent-rgb),0.12)" stroke="var(--accent)" stroke-width="0.7"/><text x="56" y="32" fill="var(--ink)">1 WO</text>
+                            <rect x="94"  y="10" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="124" y="32" fill="var(--status-good)">2 P</text>
+                            <rect x="162" y="10" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-danger)" stroke-width="0.8"/><text x="192" y="32" fill="var(--ink)">3 P*</text>
+                            <rect x="230" y="10" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="260" y="32" fill="var(--status-good)">4 P</text>
+                            <rect x="298" y="10" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="328" y="32" fill="var(--status-good)">5 P</text>
+                            <rect x="366" y="10" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-danger)" stroke-width="0.8"/><text x="396" y="32" fill="var(--ink)">6 P*</text>
+                            <rect x="434" y="10" width="60" height="36" rx="4" fill="rgba(129,140,248,0.18)" stroke="#818cf8" stroke-width="0.8"/><text x="464" y="32" fill="#818cf8">7 HL</text>
+
+                            <rect x="26"  y="56" width="60" height="36" rx="4" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="0.8"/><text x="56" y="78" fill="#38bdf8">11 WFH</text>
+                            <rect x="94"  y="56" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="124" y="78" fill="var(--status-good)">12 P</text>
+                            <rect x="162" y="56" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="192" y="78" fill="var(--status-good)">13 P</text>
+                            <rect x="230" y="56" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="260" y="78" fill="var(--status-good)">14 P</text>
+                            <rect x="298" y="56" width="60" height="36" rx="4" fill="rgba(192,132,252,0.18)" stroke="#c084fc" stroke-width="0.8"/><text x="328" y="78" fill="#c084fc">23 CL</text>
+                            <rect x="366" y="56" width="60" height="36" rx="4" fill="rgba(192,132,252,0.18)" stroke="#c084fc" stroke-width="0.8"/><text x="396" y="78" fill="#c084fc">24 CL</text>
+                            <rect x="434" y="56" width="60" height="36" rx="4" fill="rgba(251,191,36,0.18)" stroke="var(--status-warn)" stroke-width="0.8"/><text x="464" y="78" fill="var(--status-warn)">30 P/2</text>
+
+                            <text x="260" y="124" fill="var(--muted)" font-size="10">WI-FI SYNC · P / WFH / CL / HL / WO / P/2 · 09:30 + 10M GRACE</text>
+                        </g>
+                    </svg>
+                </div>
+                <div class="mob-stats-row">
+                    <div>
+                        <span class="mob-stat-lbl">AVG DAILY</span>
+                        <div class="mob-stat-val">8.1h</div>
+                        <span class="mob-stat-sub">856.0h Total</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <span class="mob-stat-lbl">WFH / OT</span>
+                        <div class="mob-stat-val" style="color:var(--ink)">16d / 9h</div>
+                        <span class="mob-stat-sub">Nov 2026</span>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="mob-stat-lbl">ABSENT / HALF</span>
+                        <div class="mob-stat-val" style="color:var(--status-warn)">27.5 / 7</div>
+                        <span class="mob-stat-sub">48 Late</span>
+                    </div>
+                </div>
+                <div class="mob-kpi-row">
+                    <div class="mob-kpi-item">
+                        <div class="mob-kpi-top"><span>Monthly Attendance</span><span>82.1%</span></div>
+                        <div class="kpi-mini-bar-bg"><div class="kpi-mini-bar-fill" style="width: 82%"></div></div>
+                    </div>
+                    <div class="mob-kpi-item">
+                        <div class="mob-kpi-top"><span>Staff >= 90% Target</span><span>3 / 7</span></div>
+                        <div class="kpi-mini-bar-bg"><div class="kpi-mini-bar-fill" style="width: 43%"></div></div>
+                    </div>
+                </div>
+            `;
+
+            // Project 2: Tender Tracker
+            mob2.innerHTML = `
+                <div class="mob-viz-header">
+                    <span class="mob-viz-title">Bid Pipeline &amp; Stage Board</span>
+                    <span class="dashboard-status status-badge"><span class="status-dot"></span> INTERNAL</span>
+                </div>
+                <div class="mob-viz-body">
+                    <div style="text-align:center; padding-top:4px;">
+                        <div style="font-family:var(--font-mono); font-size:0.6rem; color:var(--accent); letter-spacing:1.5px; margin-bottom:2px;">UN / NGO / GOVT RFPS</div>
+                        <div style="font-family:var(--font-display); font-size:1.15rem; color:var(--ink); letter-spacing:1px; margin-bottom:4px;">4 ACTIVE BIDS TRACKED</div>
+                    </div>
+                    <svg viewBox="0 0 520 185" class="svg-viz" style="width: 100%; height: auto; max-height: 170px; margin-top: 6px;">
+                        <g font-family="var(--font-mono)" font-size="12" fill="var(--muted)">
+                            <text x="125" y="28" text-anchor="end" fill="var(--ink)">DAY-NRLM</text>
+                            <rect x="135" y="12" width="290" height="24" rx="2" fill="rgba(var(--accent-rgb), 0.2)" stroke="var(--accent)" stroke-width="1"/>
+                            <text x="435" y="28" fill="var(--status-danger)" font-weight="600">3d left</text>
+
+                            <text x="125" y="68" text-anchor="end" fill="var(--ink)">AKRSP(I)</text>
+                            <rect x="135" y="52" width="260" height="24" rx="2" fill="rgba(var(--accent-rgb), 0.16)"/>
+                            <text x="405" y="68" fill="var(--status-warn)">4d left</text>
+
+                            <text x="125" y="108" text-anchor="end" fill="var(--ink)">UN Women</text>
+                            <rect x="135" y="92" width="180" height="24" rx="2" fill="rgba(var(--accent-rgb), 0.13)"/>
+                            <text x="325" y="108" fill="var(--status-good)">13d left</text>
+
+                            <text x="125" y="148" text-anchor="end" fill="var(--ink)">Stage Board</text>
+                            <rect x="135" y="132" width="140" height="24" rx="2" fill="rgba(var(--accent-rgb), 0.1)"/>
+                            <text x="285" y="148" fill="var(--ink)">LIVE</text>
+                        </g>
+                    </svg>
+                </div>
+                <div class="mob-stats-row">
+                    <div>
+                        <span class="mob-stat-lbl">ACTIVE BIDS</span>
+                        <div class="mob-stat-val">4</div>
+                        <span class="mob-stat-sub">Identified</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <span class="mob-stat-lbl">VIEWS</span>
+                        <div class="mob-stat-val" style="color:var(--ink)">3 MODES</div>
+                        <span class="mob-stat-sub">Pipeline/Team/Dates</span>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="mob-stat-lbl">NEXT DUE</span>
+                        <div class="mob-stat-val" style="color:var(--status-danger)">3 DAYS</div>
+                        <span class="mob-stat-sub">DAY-NRLM</span>
+                    </div>
+                </div>
+                <div class="mob-kpi-row">
+                    <div class="mob-kpi-item">
+                        <div class="mob-kpi-top"><span>Urgent (&lt; 5 Days)</span><span>2 / 4 Bids</span></div>
+                        <div class="kpi-mini-bar-bg"><div class="kpi-mini-bar-fill" style="width: 50%"></div></div>
+                    </div>
+                    <div class="mob-kpi-item">
+                        <div class="mob-kpi-top"><span>RFP Docs Linked</span><span>100%</span></div>
+                        <div class="kpi-mini-bar-bg"><div class="kpi-mini-bar-fill" style="width: 100%"></div></div>
+                    </div>
+                </div>
+            `;
+
+            // Project 3: PM-eBus Map & BTM stats
+            mob3.innerHTML = `
                 <div class="mob-viz-header">
                     <span class="mob-viz-title">Depot Coverage — State Distribution</span>
                     <span class="dashboard-status status-badge"><span class="status-dot"></span> LIVE</span>
@@ -3252,8 +4219,8 @@
                 </div>
             `;
 
-            // Project 1: India AQI Gauge & Stations
-            mob1.innerHTML = `
+            // Project 4: India AQI Gauge & Stations
+            mob4.innerHTML = `
                 <div class="mob-viz-header">
                     <span class="mob-viz-title">National AQI Overview</span>
                     <span class="dashboard-status status-badge"><span class="status-dot"></span> LIVE</span>
@@ -3275,12 +4242,12 @@
                 <div class="mob-stats-row">
                     <div>
                         <span class="mob-stat-lbl">24H PEAK</span>
-                        <div class="mob-stat-val" style="color:#f87171">341</div>
+                        <div class="mob-stat-val" style="color:var(--status-danger)">341</div>
                         <span class="mob-stat-sub">Khora</span>
                     </div>
                     <div style="text-align: center;">
                         <span class="mob-stat-lbl">CLEANEST</span>
-                        <div class="mob-stat-val" style="color:#4ade80">10</div>
+                        <div class="mob-stat-val" style="color:var(--status-good)">10</div>
                         <span class="mob-stat-sub">Samastipur</span>
                     </div>
                     <div style="text-align: right;">
@@ -3301,8 +4268,8 @@
                 </div>
             `;
 
-            // Project 2: FundScope Category Bars & Alpha
-            mob2.innerHTML = `
+            // Project 5: FundScope Category Bars & Alpha
+            mob5.innerHTML = `
                 <div class="mob-viz-header">
                     <span class="mob-viz-title">Composite Score by Category</span>
                     <span class="dashboard-status status-badge"><span class="status-dot"></span> LIVE</span>
@@ -3344,7 +4311,7 @@
                     </div>
                     <div style="text-align: center;">
                         <span class="mob-stat-lbl">TOP 5Y ALPHA</span>
-                        <div class="mob-stat-val" style="color:#4ade80">+10.29%</div>
+                        <div class="mob-stat-val" style="color:var(--status-good)">+10.29%</div>
                         <span class="mob-stat-sub">quant Small Cap</span>
                     </div>
                     <div style="text-align: right;">
@@ -3368,16 +4335,32 @@
 
         const projectCards = $$('.project-row');
         projectCards.forEach((row, idx) => {
-            row.addEventListener('click', () => {
+            row.setAttribute('tabindex', '0');
+            row.setAttribute('role', 'button');
+            row.setAttribute('aria-expanded', 'false');
+            const toggleProject = () => {
                 currentActiveIdx = idx;
                 projectCards.forEach((r, i) => r.classList.toggle('active-scroll', i === idx));
                 document.querySelectorAll('.mob-pill').forEach((p, i) => p.classList.toggle('active', i === idx));
                 document.querySelectorAll('.mobile-proj-pill').forEach((p, i) => p.classList.toggle('active', i === idx));
                 updateDashboard(idx);
                 const isOpen = row.classList.contains('open');
-                projectCards.forEach(r => r.classList.remove('open'));
-                if (!isOpen) row.classList.add('open');
+                projectCards.forEach(r => {
+                    r.classList.remove('open');
+                    r.setAttribute('aria-expanded', 'false');
+                });
+                if (!isOpen) {
+                    row.classList.add('open');
+                    row.setAttribute('aria-expanded', 'true');
+                }
                 setTimeout(() => lenis.resize(), 600);
+            };
+            row.addEventListener('click', toggleProject);
+            row.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleProject();
+                }
             });
 
             row.addEventListener('mouseenter', () => {
@@ -3388,16 +4371,11 @@
                 document.querySelectorAll('.mob-pill').forEach((p, i) => p.classList.toggle('active', i === idx));
                 document.querySelectorAll('.mobile-proj-pill').forEach((p, i) => p.classList.toggle('active', i === idx));
                 updateDashboard(idx);
-                if (projectBg) {
-                    projectBg.style.backgroundImage = `url(${row.dataset.bg})`;
-                    projectBg.style.opacity = '1';
-                }
             });
 
             row.addEventListener('mouseleave', () => {
                 if (isTouchDevice()) return;
                 isUserHovering = false;
-                if (projectBg) projectBg.style.opacity = '0';
             });
         });
 
@@ -3417,11 +4395,18 @@
                 });
 
                 projectCards.forEach((r, i) => r.classList.toggle('active-scroll', i === idx));
+                document.querySelector('.projects-list')?.classList.add('revealed');
                 updateDashboard(idx);
 
                 const targetRow = projectCards[idx];
                 if (targetRow) {
-                    lenis.scrollTo(targetRow, { offset: -95, duration: 0.85 });
+                    lenis.resize();
+                    if (window.innerWidth <= 1024) {
+                        const targetTop = targetRow.getBoundingClientRect().top + window.scrollY - 125;
+                        window.scrollTo({ top: targetTop, behavior: 'smooth' });
+                    } else {
+                        lenis.scrollTo(targetRow, { offset: -125, duration: 0.85 });
+                    }
                 }
             });
         });
@@ -3458,19 +4443,21 @@
         updateDashboard(0);
         initMobileProjectVisuals();
 
-        // Section number highlight on scroll
+        // Section number & navbar anchor highlight on scroll
         const sections = $$('section[id]');
         const sectionNums = $$('.section-num');
+        const navAnchors = $$('.nav-anchor');
         const sectionObserver = new IntersectionObserver(entries => {
             entries.forEach(entry => {
                 if (!entry.isIntersecting) return;
+                const id = entry.target.id;
+                navAnchors.forEach(a => a.classList.toggle('active', a.dataset.section === id));
+                const num = entry.target.querySelector('.section-num');
+                if (!num) return;
                 sectionNums.forEach(n => n.classList.remove('active'));
-                const idx = Array.from(sections).indexOf(entry.target);
-                if (idx >= 0 && sectionNums[idx]) {
-                    sectionNums[idx].classList.add('active');
-                }
+                num.classList.add('active');
             });
-        }, { threshold: 0.3, rootMargin: '-20% 0px -60% 0px' });
+        }, { threshold: 0.25, rootMargin: '-20% 0px -55% 0px' });
         sections.forEach(s => sectionObserver.observe(s));
 
         // Email copy
@@ -3479,7 +4466,7 @@
                 const btn = $('#email-btn');
                 btn.textContent = 'COPIED ✓';
                 btn.style.background = 'var(--accent)';
-                btn.style.color = '#000';
+                btn.style.color = 'var(--accent-ink)';
                 btn.style.borderColor = 'var(--accent)';
                 setTimeout(() => {
                     btn.textContent = '[ COPY EMAIL → ]';
@@ -3560,6 +4547,10 @@
             let currentRGB = { r: 240, g: 236, b: 228 };
 
             function draw() {
+                if (document.hidden || prefersReducedMotion) {
+                    requestAnimationFrame(draw);
+                    return;
+                }
                 const mobile = isMobile();
                 const scrollY = lenis.scroll || 0;
                 const inHero = mobile && (scrollY < heroH);
@@ -3649,6 +4640,10 @@
             }
 
             function draw() {
+                if (document.hidden || prefersReducedMotion || (lenis.scroll || window.scrollY) > window.innerHeight * 1.15) {
+                    requestAnimationFrame(draw);
+                    return;
+                }
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
 
                 const mobile = isMobile();
