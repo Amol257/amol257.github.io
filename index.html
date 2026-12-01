@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AMOL SINGHAL | DATA ANALYST</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23c8ff00' font-family='monospace' font-size='18' font-weight='bold'>AS</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
@@ -18,8 +19,8 @@
             --accent: #c8ff00;
             --accent-rgb: 200, 255, 0;
             --dim: #141414;
-            --muted: #404040;
-            --border: rgba(240, 236, 228, 0.08);
+            --muted: #8e8e8e;
+            --border: rgba(240, 236, 228, 0.1);
             --font-display: 'Bebas Neue', sans-serif;
             --font-mono: 'DM Mono', monospace;
             --font-serif: 'Fraunces', serif;
@@ -86,7 +87,8 @@
         [data-theme="light"] .db-sessions-value { color: var(--ink) !important; }
         [data-theme="light"] .funnel-label { fill: var(--bg) !important; }
         [data-theme="light"] .gauge-track { stroke: rgba(138, 90, 0, 0.15) !important; }
-        [data-theme="light"] .gauge-value { fill: var(--ink) !important; }
+        [data-theme="light"] .gauge-value,
+        [data-theme="light"] .dashboard-pane svg text[fill="#fff"] { fill: var(--ink) !important; }
 
         /* CONTACT HEADLINE GLOW */
         [data-theme="light"] .contact-headline { text-shadow: 0 0 30px rgba(138, 90, 0, 0.3) !important; }
@@ -132,7 +134,7 @@
             background-color: var(--bg);
             color: var(--ink);
             font-family: var(--font-serif);
-            overflow-x: hidden;
+            overflow-x: clip;
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
             background-image: radial-gradient(circle at 50% 50%, #0a0a0a 0%, #000000 100%);
@@ -169,15 +171,16 @@
         /* Cursor */
         #cursor {
             position: fixed;
+            top: -100px; left: -100px;
             width: 10px; height: 10px;
             background: var(--ink);
             border-radius: 50%;
             pointer-events: none;
             z-index: 9999;
-            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            transition: width 0.25s, height 0.25s, background-color 0.25s, border-color 0.25s;
         }
-        #cursor.expand { width: 56px; height: 56px; mix-blend-mode: difference; background: #fff; }
-        #cursor.accent { background-color: var(--accent); }
+        #cursor.expand { width: 44px; height: 44px; background: rgba(var(--accent-rgb), 0.1); border: 1.5px solid var(--accent); mix-blend-mode: normal; }
+        #cursor.accent { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.14); }
 
         @media (max-width: 768px) { 
             #cursor { display: none; } 
@@ -324,8 +327,9 @@
             #theme-toggle { 
                 font-size: 0 !important; 
                 padding: 0 !important;
-                width: 42px;
-                height: 42px;
+                width: 32px;
+                height: 32px;
+                margin-top: 4px;
                 border: 1.5px solid var(--accent);
                 border-radius: 50%;
                 display: flex;
@@ -334,12 +338,13 @@
                 background: rgba(var(--accent-rgb), 0.12);
                 position: relative;
                 letter-spacing: 0 !important;
+                flex-shrink: 0;
             }
             #theme-toggle::before {
                 content: "THEME";
-                font-size: 0.5rem;
+                font-size: 0.45rem;
                 position: absolute;
-                top: -14px;
+                top: -10px;
                 left: 50%;
                 transform: translateX(-50%);
                 color: var(--accent);
@@ -348,7 +353,7 @@
             }
             #theme-toggle::after { 
                 content: "◑"; 
-                font-size: 1.3rem; 
+                font-size: 1.05rem; 
                 color: var(--accent);
                 display: block;
                 line-height: 1;
@@ -403,34 +408,34 @@
 
         /* Hero */
         #hero {
-            min-height: 100vh; padding: 0 50px;
+            min-height: 100svh; padding: 0 50px;
             display: flex; flex-direction: column; justify-content: space-between;
-            padding-top: 80px; padding-bottom: 60px;
+            padding-top: 96px; padding-bottom: 24px;
             will-change: transform, opacity;
         }
         .hero-top {
             display: flex; justify-content: space-between; align-items: flex-start;
             font-family: var(--font-mono); font-size: 0.8rem;
-            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 40px;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
         }
         .hero-main { 
             flex-grow: 1; 
             display: flex;
             flex-direction: column;
             justify-content: center;
-            margin: 60px 0;
+            margin: 8px 0;
             will-change: transform, opacity;
         }
         .hero-headline {
             font-family: var(--font-display);
-            font-size: clamp(3rem, 10vw, 8.2rem);
-            line-height: 0.85;
+            font-size: clamp(2.6rem, min(7.6vw, 12.8vh), 6.8rem);
+            line-height: 0.94;
             text-transform: uppercase;
             letter-spacing: -0.02em;
             font-weight: 400;
-            margin-bottom: 60px;
+            margin-bottom: 12px;
         }
-        .hero-headline div { overflow: hidden; display: block; padding-bottom: 2px; }
+        .hero-headline div { overflow: hidden; display: block; padding: 0.04em 0 0.08em; }
         .hero-headline span {
             display: inline-block; transform: translateY(110%);
             transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -543,16 +548,17 @@
         .mobile-project-tabs {
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
             flex-shrink: 0;
-            flex-wrap: nowrap;
+            flex-wrap: wrap;
+            justify-content: flex-end;
         }
 
         .mobile-proj-pill {
             font-family: var(--font-mono);
-            font-size: 0.58rem;
-            letter-spacing: 0.5px;
-            padding: 2.5px 7px;
+            font-size: 0.54rem;
+            letter-spacing: 0.4px;
+            padding: 2.5px 6px;
             background: rgba(255, 255, 255, 0.04);
             color: var(--muted);
             border: 1px solid var(--border);
@@ -881,7 +887,7 @@
             padding: 2px 0;
         }
         .aqi-top-label { font-size: 7.5px; font-family: var(--font-mono); color: var(--accent); letter-spacing: 2px; margin-bottom: 2px; }
-        .aqi-main-status { font-size: 20px; font-family: var(--font-display); color: #fff; margin-bottom: 2px; }
+        .aqi-main-status { font-size: 20px; font-family: var(--font-display); color: var(--ink); margin-bottom: 2px; }
         .aqi-footer-stats {
             width: 100%;
             display: grid;
@@ -894,7 +900,7 @@
         }
         .aqi-f-item { display: flex; flex-direction: column; gap: 2px; text-align: center; }
         .aqi-f-label { font-size: 7px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; }
-        .aqi-f-val { font-size: 15px; font-family: var(--font-display); color: #fff; line-height: 1; }
+        .aqi-f-val { font-size: 15px; font-family: var(--font-display); color: var(--ink); line-height: 1; }
         .aqi-f-sub { font-size: 8px; color: var(--muted); margin-top: 1px; }
 
         .dashboard-footer {
@@ -927,8 +933,8 @@
         /* india map special colors */
         .india-fill { transition: all 0.5s ease; }
         .scanning .india-fill { filter: brightness(1.2); }
-        .hero-bottom { padding-top: 40px; }
-        .hero-divider { height: 1px; background: var(--ink); width: 100%; margin-bottom: 28px; }
+        .hero-bottom { padding-top: 20px; }
+        .hero-divider { height: 1px; background: var(--ink); width: 100%; margin-bottom: 20px; }
         .hero-tagline-row {
             display: flex; justify-content: space-between; align-items: center;
             font-family: var(--font-mono); font-size: 0.85rem;
@@ -1130,7 +1136,7 @@
             transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
         }
         .exp-row.active .exp-content {
-            max-height: 700px; padding: 36px 60px;
+            max-height: 980px; padding: 36px 60px;
             transition: max-height 0.6s ease-in-out;
         }
         .exp-bullets { margin-bottom: 28px; display: flex; flex-direction: column; gap: 10px; }
@@ -1171,7 +1177,7 @@
             align-items: center;
             gap: 16px;
             padding-top: 16px;
-            opacity: 0.35;
+            opacity: 0.72;
             font-family: var(--font-mono);
             font-size: 0.68rem;
             color: var(--muted);
@@ -1248,6 +1254,12 @@
             color: var(--accent);
             transition: color 0.25s;
             font-weight: 500;
+        }
+        .view-link-muted {
+            color: var(--muted);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.8px;
         }
         .project-row:hover .view-link {
             color: var(--ink);
@@ -1426,8 +1438,8 @@
         .edu-year { text-align: right; color: var(--muted); font-size: 0.88rem; }
         .certs-container { margin-top: 55px; }
         .certs-title { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 36px; border-bottom: 2px solid var(--ink); display: inline-block; padding-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
-        .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-        .cert-chip { border: 1px solid var(--border); padding: 16px; font-family: var(--font-mono); font-size: 0.76rem; transition: all 0.25s; text-transform: uppercase; letter-spacing: 0.5px; display: block; color: var(--ink); text-decoration: none; }
+        .certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .cert-chip { border: 1px solid var(--border); padding: 16px; font-family: var(--font-mono); font-size: 0.76rem; transition: all 0.25s; text-transform: uppercase; letter-spacing: 0.5px; display: block; color: var(--ink); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .cert-chip:hover { border-color: var(--accent); background: rgba(200, 255, 0, 0.04); }
         .cert-link:hover { color: var(--accent); }
 
@@ -1530,7 +1542,7 @@
 
         /* Global Section Padding Uniformity */
         section { padding-top: 100px !important; padding-bottom: 100px !important; }
-        #hero { padding-top: 80px !important; padding-bottom: 60px !important; }
+        #hero { padding-top: 96px !important; padding-bottom: 24px !important; }
         #contact { min-height: 80vh !important; }
 
         /* Final Polish Components */
@@ -1571,6 +1583,7 @@
                 display: flex;
                 flex-direction: column;
                 position: relative;
+                z-index: 1;
             }
 
             /* Hide the separate bulky sticky dashboard on mobile viewports */
@@ -1578,13 +1591,14 @@
                 display: none !important;
             }
 
-            /* Sleek, ultra-compact sticky project jumper bar (only 36px tall, stays flush with navbar) */
+            /* Sleek, ultra-compact sticky project jumper bar */
             .mobile-project-bar {
                 display: block;
                 position: sticky;
-                top: 48px;
-                z-index: 60;
-                background: rgba(10, 10, 10, 0.94);
+                top: 62px;
+                z-index: 950;
+                isolation: isolate;
+                background: rgba(10, 10, 10, 0.96);
                 backdrop-filter: blur(16px);
                 border-bottom: 1px solid var(--border);
                 padding: 10px 0;
@@ -1603,15 +1617,23 @@
             }
             .mob-bar-label {
                 font-family: var(--font-mono);
-                font-size: 0.65rem;
+                font-size: 0.58rem;
                 color: var(--muted);
-                letter-spacing: 1.5px;
+                letter-spacing: 1px;
                 text-transform: uppercase;
+                white-space: nowrap;
+                flex-shrink: 0;
             }
             .mob-bar-pills {
                 display: flex;
                 gap: 6px;
+                flex: 1;
+                min-width: 0;
+                overflow-x: auto;
+                scrollbar-width: none;
+                max-width: 100%;
             }
+            .mob-bar-pills::-webkit-scrollbar { display: none; }
             .mob-pill {
                 font-family: var(--font-mono);
                 font-size: 0.65rem;
@@ -1801,6 +1823,7 @@
             }
             .edu-year { font-size: 0.75rem; }
             .edu-school { grid-column: 1 / -1; margin-top: -5px; }
+            .certs-grid { grid-template-columns: repeat(2, 1fr); }
 
             .project-desc-inner {
                 grid-template-columns: 1fr;
@@ -1817,16 +1840,27 @@
 
         @media (max-width: 600px) {
             section { padding: 60px 20px; }
-            nav { padding: 18px 20px; font-size: 0.65rem; }
-            nav.nav-scrolled { padding: 12px 20px; }
-            .nav-right { gap: 10px; }
+            nav { padding: 12px 16px; font-size: 0.65rem; gap: 10px; }
+            nav.nav-scrolled { padding: 10px 16px; }
+            .nav-left { white-space: nowrap; flex-shrink: 0; font-size: 0.72rem; }
+            .nav-right { gap: 8px; min-width: 0; }
+            .nav-right span { max-width: 165px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.58rem; }
             
             .section-header { margin-bottom: 40px; }
             .hero-tagline-row { flex-direction: column; align-items: flex-start; gap: 12px; }
             
             .mobile-project-bar {
+                top: 60px;
                 margin: 0 -20px 20px -20px;
-                padding: 8px 16px;
+                padding: 8px 14px;
+            }
+            .project-top-row {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .project-num-tag, .view-link-muted {
+                font-size: 0.62rem;
+                white-space: nowrap;
             }
             .mob-pill {
                 font-size: 0.58rem;
@@ -1874,6 +1908,8 @@
             .contact-main { gap: 20px; font-size: 0.9rem; }
             .cta-btn { padding: 12px 24px; font-size: 0.8rem; }
             .contact-info, .contact-links { gap: 12px; font-size: 0.7rem; }
+            .certs-grid { grid-template-columns: 1fr; }
+            .cert-chip { white-space: normal; }
             
             footer { padding: 30px 20px; flex-direction: column; gap: 20px; text-align: center; }
 
@@ -1902,7 +1938,7 @@
     <nav id="navbar">
         <div class="nav-left">AMOL SINGHAL</div>
         <div class="nav-right">
-            <span>[ DATA ANALYST — OPEN TO WORK ]</span>
+            <span>[ DATA ANALYST INTERN @ IKAAI INDIA ]</span>
             <button id="theme-toggle" aria-label="Toggle theme">[ LIGHT MODE ]</button>
             <div class="dot"></div>
         </div>
@@ -1913,7 +1949,7 @@
         <canvas id="canvas-grid"></canvas>
         <div class="hero-top reveal-item">
             <div>[01]</div>
-            <div>[GZB · INDIA]</div>
+            <div>[GZB · DELHI NCR]</div>
         </div>
         <div class="hero-main" id="hero-main">
             <h1 class="hero-headline">
@@ -1926,7 +1962,7 @@
         <div class="hero-bottom reveal-item">
             <div class="hero-divider"></div>
             <div class="hero-tagline-row">
-                <div style="font-family:var(--font-mono);font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;">Power BI · SQL · Python · Excel</div>
+                <div style="font-family:var(--font-mono);font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;">Power BI · SQL · Python · Excel · KoboToolbox</div>
                 <div id="scroll-down-btn" style="font-family:var(--font-mono);font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;cursor:pointer;">[SCROLL ↓]</div>
             </div>
         </div>
@@ -1934,7 +1970,7 @@
 
     <div class="marquee-divider"></div>
     <div class="marquee-container accent-bg tilt-left reverse" data-base-tilt="rotate(-2.5deg) scale(1.05)">
-        <div class="marquee-content" style="color: #000;"><span>POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; DATA MODELING &nbsp;✦&nbsp; AVAILABLE FOR HIRE &nbsp;✦&nbsp; OPEN TO WORK &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; DATA MODELING &nbsp;✦&nbsp; AVAILABLE FOR HIRE &nbsp;✦&nbsp; OPEN TO WORK &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; DATA MODELING &nbsp;✦&nbsp; AVAILABLE FOR HIRE &nbsp;✦&nbsp; OPEN TO WORK &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; </span><span>POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; DATA MODELING &nbsp;✦&nbsp; AVAILABLE FOR HIRE &nbsp;✦&nbsp; OPEN TO WORK &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; DATA MODELING &nbsp;✦&nbsp; AVAILABLE FOR HIRE &nbsp;✦&nbsp; OPEN TO WORK &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; DATA MODELING &nbsp;✦&nbsp; AVAILABLE FOR HIRE &nbsp;✦&nbsp; OPEN TO WORK &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; </span></div>
+        <div class="marquee-content" style="color: #000;"><span>POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; SURVEY ANALYTICS &nbsp;✦&nbsp; AUTOMATION &nbsp;✦&nbsp; MIS &amp; BI &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; SURVEY ANALYTICS &nbsp;✦&nbsp; AUTOMATION &nbsp;✦&nbsp; MIS &amp; BI &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; SURVEY ANALYTICS &nbsp;✦&nbsp; AUTOMATION &nbsp;✦&nbsp; MIS &amp; BI &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; </span><span>POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; SURVEY ANALYTICS &nbsp;✦&nbsp; AUTOMATION &nbsp;✦&nbsp; MIS &amp; BI &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; SURVEY ANALYTICS &nbsp;✦&nbsp; AUTOMATION &nbsp;✦&nbsp; MIS &amp; BI &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; POWER BI &nbsp;✦&nbsp; SQL &nbsp;✦&nbsp; PYTHON &nbsp;✦&nbsp; DAX &nbsp;✦&nbsp; EXCEL &nbsp;✦&nbsp; SURVEY ANALYTICS &nbsp;✦&nbsp; AUTOMATION &nbsp;✦&nbsp; MIS &amp; BI &nbsp;✦&nbsp; DATA ANALYST &nbsp;✦&nbsp; </span></div>
     </div>
     <div class="marquee-divider"></div>
 
@@ -1948,11 +1984,11 @@
             <div class="stats-row reveal-stagger">
                 <div class="stats-col">
                     <div class="stat-block">
-                        <span class="stat-num" data-target="3">0</span>
+                        <span class="stat-num" data-target="4">0</span>
                         <span class="stat-label">Internships</span>
                     </div>
                     <div class="stat-block">
-                        <span class="stat-num" data-target="20">0</span>
+                        <span class="stat-num" data-target="25">0</span>
                         <span class="stat-label">% Time Saved</span>
                     </div>
                     <div class="stat-block">
@@ -1962,12 +1998,12 @@
                 </div>
                 <div class="stats-col stats-col-right">
                     <div class="stat-block">
-                        <span class="stat-num" data-target="15">0</span>
+                        <span class="stat-num" data-target="18">0</span>
                         <span class="stat-label">Tools Mastered</span>
                     </div>
                     <div class="stat-block">
-                        <span class="stat-num" data-target="1">0</span>
-                        <span class="stat-label">Live Govt Dashboard</span>
+                        <span class="stat-num" data-target="5">0</span>
+                        <span class="stat-label">Live Platforms &amp; BI</span>
                     </div>
                 </div>
             </div>
@@ -1977,18 +2013,18 @@
                 [EXE_PROFILE]
             </div>
             <p class="bio-text">
-                Data Analyst pursuing an MBA in Business Analytics, and a B.Tech Computer Science (Data Science) graduate from ABESIT, Ghaziabad.
+                Data Analyst Intern at Ikaai India Research, pursuing an MBA in Business Analytics, and a B.Tech Computer Science (Data Science) graduate.
             </p>
 
             <p class="bio-sub">
-                Most analysts hand over a report. I hand over a system. At NCRTC, I designed and deployed 4 Power BI MIS dashboards with advanced DAX to track real-time operations across the PM-eBus Sewa national fleet program, cutting dashboard generation time by 20-25%. Beyond BI, I build full-stack data products: from FundScope, a full-stack mutual fund analytics platform with a Python scoring engine and a Next.js 15 frontend, to a real-time national AQI tracker powered by Gemini AI across 511 stations. Three internships, two live projects, one focus: turning raw data into decisions.
+                Most analysts hand over a report. I hand over a system. At Ikaai India, I build automated tender intelligence (TenderScope across 330+ tenders), live biometric attendance portals, KoboToolbox/XLSForm survey pipelines, SPSS frequency analyses, and Power BI client dashboards. Earlier at NCRTC, I deployed 4 Power BI MIS dashboards for the PM-eBus Sewa national fleet program, cutting reporting time by 20–25%. Beyond BI, I ship full-stack data products like FundScope and a 511-station Gemini AI AQI tracker.
             </p>
 
             <div class="fact-list">
                 <div class="fact-item"><span class="arrow">→</span><span>B.Tech CSE (Data Science) · ABESIT · 2022–2026 · MBA (Business Analytics), NMIMS CDOE · 2026–Present</span></div>
-                <div class="fact-item"><span class="arrow">→</span><span>Stack: Power BI · SQL · Python · DAX · Excel</span></div>
-                <div class="fact-item"><span class="arrow">→</span><span>Certified: Google GenAI · IBM Cloud · UX Design · Excel Analytics</span></div>
-                <div class="fact-item"><span class="arrow">→</span><span>Based in Ghaziabad · Open to remote and hybrid roles</span></div>
+                <div class="fact-item"><span class="arrow">→</span><span>Stack: Power BI · SQL · Python · DAX · Excel · SPSS · KoboToolbox</span></div>
+                <div class="fact-item"><span class="arrow">→</span><span>Certified: Google GenAI · IBM Cloud · Excel Data Analysis · UX Design</span></div>
+                <div class="fact-item"><span class="arrow">→</span><span>Delhi NCR (Ghaziabad) · Data Analyst, MIS &amp; BI Reporting</span></div>
             </div>
 
             <div class="pipeline-wrap reveal-item" style="margin: 24px auto 0 auto; max-width: 390px; display: flex; justify-content: center; align-items: center;">
@@ -2124,33 +2160,33 @@
                 </div>
                 <div class="skill-row">
                     <div class="packet-host"></div>
+                    <div class="skill-cat">Data &amp; Research</div>
+                    <div class="skill-list">DATA CLEANING &amp; VALIDATION · EDA · SPSS · KOBOTOOLBOX · XLSFORM · STATISTICAL ANALYSIS</div>
+                </div>
+                <div class="skill-row">
+                    <div class="packet-host"></div>
                     <div class="skill-cat">Visualization</div>
                     <div class="skill-list">POWER BI · TABLEAU · DAX · RECHARTS · LEAFLET</div>
                 </div>
                 <div class="skill-row">
                     <div class="packet-host"></div>
-                    <div class="skill-cat">Programming</div>
-                    <div class="skill-list">PYTHON · SQL · MYSQL</div>
+                    <div class="skill-cat">Spreadsheets</div>
+                    <div class="skill-list">ADVANCED EXCEL (XLOOKUP, INDEX-MATCH) · PIVOT TABLES · POWER QUERY · VBA MACROS</div>
                 </div>
                 <div class="skill-row">
                     <div class="packet-host"></div>
-                    <div class="skill-cat">Spreadsheets</div>
-                    <div class="skill-list">EXCEL · POWER QUERY · VBA</div>
+                    <div class="skill-cat">Code &amp; Web</div>
+                    <div class="skill-list">PYTHON · SQL · MYSQL · NEXT.JS 15 · REACT 19 · TYPESCRIPT · SQLITE · REST API</div>
+                </div>
+                <div class="skill-row">
+                    <div class="packet-host"></div>
+                    <div class="skill-cat">AI &amp; Cloud</div>
+                    <div class="skill-list">GEMINI AI · CLAUDE AI · MICROSOFT COPILOT · IBM CLOUD · GEN AI</div>
                 </div>
                 <div class="skill-row">
                     <div class="packet-host"></div>
                     <div class="skill-cat">Design</div>
-                    <div class="skill-list">FIGMA · PHOTOSHOP · AE · ILLUSTRATOR · CANVA</div>
-                </div>
-                <div class="skill-row">
-                    <div class="packet-host"></div>
-                    <div class="skill-cat">Analytics</div>
-                    <div class="skill-list">DATA MODELING · STATISTICAL ANALYSIS · REST API · REAL-TIME ANALYTICS</div>
-                </div>
-                <div class="skill-row">
-                    <div class="packet-host"></div>
-                    <div class="skill-cat">AI & Cloud</div>
-                    <div class="skill-list">GEMINI AI · CLAUDE AI · IBM CLOUD · GEN AI · MICROSOFT COPILOT</div>
+                    <div class="skill-list">FIGMA · PHOTOSHOP · AFTER EFFECTS · ILLUSTRATOR · CANVA</div>
                 </div>
             </div>
         </div>
@@ -2172,6 +2208,37 @@
             <div class="exp-row">
                 <div class="exp-header">
                     <div class="exp-id">01</div>
+                    <div class="exp-company">IKAAI INDIA</div>
+                    <div>
+                        <div class="exp-role">DATA ANALYST INTERN</div>
+                        <div class="exp-date">OCT 2026–PRESENT · DELHI</div>
+                    </div>
+                </div>
+                <div class="exp-toggle-hint"></div>
+                <div class="exp-content">
+                    <ul class="exp-bullets">
+                        <li>Built <strong>TenderScope</strong>, an automated AI tender monitoring platform that scrapes, filters, and organizes <strong>330+ tenders</strong> across Central, GeM, and <strong>13+ state portals</strong> with automated PDF scope/eligibility extraction and duplicate grouping.</li>
+                        <li>Built the <strong>IKAAI Live Staff Attendance Portal</strong>, replacing manual pendrive biometric transfers with direct Wi-Fi extraction, Google sign-in self-service views, CL/ML leave tracking, and one-click monthly Excel/PDF reports.</li>
+                        <li>Cleaned multi-round survey datasets, produced <strong>SPSS frequency tables</strong>, and contributed to the 6-page <strong>AKRSP Goat Rearing</strong> interactive dashboard and <strong>Child Fund India (CFI) Power BI</strong> dashboard while coordinating respondent backchecks and surveyor error reports.</li>
+                        <li>Revised bilingual Hindi/English <strong>XLSForm / KoboToolbox</strong> household surveys from field feedback, deployed a private Mumbai KoboToolbox server, automated DDA multi-ID Excel extraction scripts, and formatted <strong>40 bilingual field tools</strong> across 4 states.</li>
+                    </ul>
+                    <div class="exp-quote">
+                        <strong>[ACTIVE] · Ikaai India Research Pvt. Ltd. · Data &amp; Research Analytics</strong>
+                        End-to-end ownership across KoboToolbox/SPSS research pipelines, Power BI client reporting, internal web portals, and automated tender intelligence.
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tag">Power BI</span>
+                        <span class="tag">SPSS</span>
+                        <span class="tag">KoboToolbox</span>
+                        <span class="tag">XLSForm</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Automation</span>
+                    </div>
+                </div>
+            </div>
+            <div class="exp-row">
+                <div class="exp-header">
+                    <div class="exp-id">02</div>
                     <div class="exp-company">NCRTC</div>
                     <div>
                         <div class="exp-role">IT INTERN — DATA ANALYTICS</div>
@@ -2203,7 +2270,7 @@
             </div>
             <div class="exp-row">
                 <div class="exp-header">
-                    <div class="exp-id">02</div>
+                    <div class="exp-id">03</div>
                     <div class="exp-company">INTERNSHIP STUDIO</div>
                     <div>
                         <div class="exp-role">WEB DESIGN INTERN</div>
@@ -2228,7 +2295,7 @@
             </div>
             <div class="exp-row">
                 <div class="exp-header">
-                    <div class="exp-id">03</div>
+                    <div class="exp-id">04</div>
                     <div class="exp-company">ZIDIO</div>
                     <div>
                         <div class="exp-role">UI/UX INTERN</div>
@@ -2270,18 +2337,98 @@
             <div class="mob-bar-inner">
                 <span class="mob-bar-label">[ SELECTED WORK ]</span>
                 <div class="mob-bar-pills">
-                    <button class="mob-pill active" data-index="0" aria-label="Jump to PM-eBus">01 EBUS</button>
-                    <button class="mob-pill" data-index="1" aria-label="Jump to India AQI">02 AQI</button>
-                    <button class="mob-pill" data-index="2" aria-label="Jump to FundScope">03 FUNDS</button>
+                    <button class="mob-pill active" data-index="0" aria-label="Jump to TenderScope">01 TENDERS</button>
+                    <button class="mob-pill" data-index="1" aria-label="Jump to Ikaai Portal">02 PORTAL</button>
+                    <button class="mob-pill" data-index="2" aria-label="Jump to PM-eBus">03 EBUS</button>
+                    <button class="mob-pill" data-index="3" aria-label="Jump to India AQI">04 AQI</button>
+                    <button class="mob-pill" data-index="4" aria-label="Jump to FundScope">05 FUNDS</button>
                 </div>
             </div>
         </div>
         <div class="projects-wrapper">
             <div class="projects-list reveal-stagger">
-                <div class="project-row" data-index="0" data-bg="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&q=80&w=1000">
+                <div class="project-row" data-index="0" data-bg="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000">
                     <div class="project-codestream"></div>
                     <div class="project-top-row">
-                        <span class="project-num-tag">[ PROJECT 01 / 03 ]</span>
+                        <span class="project-num-tag">[ PROJECT 01 / 05 ]</span>
+                        <div class="project-top-right">
+                            <span class="project-year">2026</span>
+                            <span class="view-link-muted">[ INTERNAL BUILD · PREVIEW ]</span>
+                        </div>
+                    </div>
+                    <div class="project-main">
+                        <h3 class="project-name">TENDERSCOPE</h3>
+                    </div>
+                    <div class="project-impact-pill">
+                        <span class="pill-icon">✦</span>
+                        <span>Organizes 330+ tenders across Central, GeM &amp; 13+ state portals</span>
+                    </div>
+                    <div class="project-mobile-viz" id="mob-viz-0"></div>
+                    <p class="project-summary-text">
+                        Automated government tender intelligence platform built at Ikaai India to discover, deduplicate, and extract scope and eligibility from tender PDFs across Central, GeM, and state procurement portals.
+                    </p>
+                    <div class="project-tags-row">
+                        <span class="tag">Python</span>
+                        <span class="tag">PDF Parsing</span>
+                        <span class="tag">Google Sign-In</span>
+                        <span class="tag">Deduplication</span>
+                        <span class="tag">Automation</span>
+                    </div>
+                    <div class="project-toggle-hint"></div>
+                    <div class="project-desc">
+                        <div class="project-desc-inner">
+                            <div class="project-story">
+                                <span><span class="story-label">BEFORE</span>Manual tender hunting across CPPP, GeM, and state portals with a 95-tender manual coverage tracker</span>
+                                <span><span class="story-label">PROBLEM</span>Duplicate listings, unrelated construction/machinery bids, and dense tender PDFs slowed bid evaluation</span>
+                                <span><span class="story-label">FIX</span>Built TenderScope with automated portal discovery, PDF scope &amp; eligibility extraction, duplicate grouping, noise filtering, Google sign-in, and backups</span>
+                                <span><span class="story-label">RESULT</span>330+ relevant tenders tracked in one searchable internal portal across Central, GeM, and 13+ state portals</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-row" data-index="1" data-bg="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80&w=1000">
+                    <div class="project-codestream"></div>
+                    <div class="project-top-row">
+                        <span class="project-num-tag">[ PROJECT 02 / 05 ]</span>
+                        <div class="project-top-right">
+                            <span class="project-year">2026</span>
+                            <span class="view-link-muted">[ INTERNAL BUILD · PREVIEW ]</span>
+                        </div>
+                    </div>
+                    <div class="project-main">
+                        <h3 class="project-name">IKAAI ATTENDANCE PORTAL</h3>
+                    </div>
+                    <div class="project-impact-pill">
+                        <span class="pill-icon">✦</span>
+                        <span>Replaced manual pendrive sync with live Wi-Fi biometric reporting</span>
+                    </div>
+                    <div class="project-mobile-viz" id="mob-viz-1"></div>
+                    <p class="project-summary-text">
+                        Internal staff attendance and leave portal syncing biometric machine logs directly over office Wi-Fi, featuring Google sign-in self-service views, CL/ML balances, and one-click monthly Excel &amp; PDF reports.
+                    </p>
+                    <div class="project-tags-row">
+                        <span class="tag">Python</span>
+                        <span class="tag">Wi-Fi Biometric Sync</span>
+                        <span class="tag">Google Sign-In</span>
+                        <span class="tag">Excel / PDF Export</span>
+                        <span class="tag">Role-Based Views</span>
+                    </div>
+                    <div class="project-toggle-hint"></div>
+                    <div class="project-desc">
+                        <div class="project-desc-inner">
+                            <div class="project-story">
+                                <span><span class="story-label">BEFORE</span>Office attendance was pulled manually from the biometric machine via pendrive and formatted by hand</span>
+                                <span><span class="story-label">PROBLEM</span>No self-service CL/ML balance views for staff and repetitive monthly spreadsheet compilation</span>
+                                <span><span class="story-label">FIX</span>Built direct Wi-Fi biometric extraction and a mobile-friendly portal with Google sign-in, auto-onboarding, pending-date logic, and 1-click Excel/PDF exports</span>
+                                <span><span class="story-label">RESULT</span>Eliminated manual pendrive transfers alongside automated DDA Excel scraping and a private Mumbai KoboToolbox server</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-row" data-index="2" data-bg="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&q=80&w=1000">
+                    <div class="project-codestream"></div>
+                    <div class="project-top-row">
+                        <span class="project-num-tag">[ PROJECT 03 / 05 ]</span>
                         <div class="project-top-right">
                             <span class="project-year">2025</span>
                             <a href="https://pm-ebus-sewa.mohua.gov.in/" target="_blank" class="view-link" onclick="event.stopPropagation()">[ VIEW ↗ ]</a>
@@ -2294,7 +2441,7 @@
                         <span class="pill-icon">✦</span>
                         <span>Cut reporting time by 20–25% across a national fleet program</span>
                     </div>
-                    <div class="project-mobile-viz" id="mob-viz-0"></div>
+                    <div class="project-mobile-viz" id="mob-viz-2"></div>
                     <p class="project-summary-text">
                         Automated MIS reporting pipeline across NCRTC's national PM-eBus Sewa fleet operations with custom DAX measures and Power Query ETL, delivering biweekly intelligence to ministry stakeholders.
                     </p>
@@ -2317,10 +2464,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="project-row" data-index="1" data-bg="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?auto=format&fit=crop&q=80&w=1000">
+                <div class="project-row" data-index="3" data-bg="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?auto=format&fit=crop&q=80&w=1000">
                     <div class="project-codestream"></div>
                     <div class="project-top-row">
-                        <span class="project-num-tag">[ PROJECT 02 / 03 ]</span>
+                        <span class="project-num-tag">[ PROJECT 04 / 05 ]</span>
                         <div class="project-top-right">
                             <span class="project-year">2026</span>
                             <a href="https://amol257.github.io/aqi-dashboard/" target="_blank" class="view-link" onclick="event.stopPropagation()">[ VIEW ↗ ]</a>
@@ -2333,7 +2480,7 @@
                         <span class="pill-icon">✦</span>
                         <span>Real-time AQI intelligence across 511 stations in 28 states</span>
                     </div>
-                    <div class="project-mobile-viz" id="mob-viz-1"></div>
+                    <div class="project-mobile-viz" id="mob-viz-3"></div>
                     <p class="project-summary-text">
                         Full-stack air quality intelligence platform tracking real-time pollution across 511 stations nationwide, featuring CPCB 6-tier medical health advisories and Gemini AI-generated contextual risk alerts.
                     </p>
@@ -2357,10 +2504,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="project-row" data-index="2" data-bg="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=1000">
+                <div class="project-row" data-index="4" data-bg="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=1000">
                     <div class="project-codestream"></div>
                     <div class="project-top-row">
-                        <span class="project-num-tag">[ PROJECT 03 / 03 ]</span>
+                        <span class="project-num-tag">[ PROJECT 05 / 05 ]</span>
                         <div class="project-top-right">
                             <span class="project-year">2026</span>
                             <a href="https://amol257.github.io/fundscope/" target="_blank" class="view-link" onclick="event.stopPropagation()">[ VIEW ↗ ]</a>
@@ -2373,7 +2520,7 @@
                         <span class="pill-icon">✦</span>
                         <span>Ranks 32 Indian mutual funds on a single, defensible composite score</span>
                     </div>
-                    <div class="project-mobile-viz" id="mob-viz-2"></div>
+                    <div class="project-mobile-viz" id="mob-viz-4"></div>
                     <p class="project-summary-text">
                         Quantitative mutual fund evaluation platform normalizing CAGR, Sharpe Ratio, and Jensen's Alpha across 32 funds via AMFI and yfinance APIs, paired with FundBot AI for natural-language portfolio analysis.
                     </p>
@@ -2400,7 +2547,7 @@
 
                 <div class="projects-end-indicator">
                     <div class="end-line"></div>
-                    <div class="end-label">[ END OF SELECTED ARCHIVE — 03 / 03 ]</div>
+                    <div class="end-label">[ END OF SELECTED ARCHIVE — 05 / 05 ]</div>
                 </div>
 
             </div>
@@ -2417,9 +2564,11 @@
                     </div>
                     <div class="db-header-right">
                         <div class="mobile-project-tabs">
-                            <button class="mobile-proj-pill active" data-index="0" aria-label="View Project 01 PM-eBus">01 EBUS</button>
-                            <button class="mobile-proj-pill" data-index="1" aria-label="View Project 02 AQI">02 AQI</button>
-                            <button class="mobile-proj-pill" data-index="2" aria-label="View Project 03 FundScope">03 FUNDS</button>
+                            <button class="mobile-proj-pill active" data-index="0" aria-label="View Project 01 TenderScope">01 TENDERS</button>
+                            <button class="mobile-proj-pill" data-index="1" aria-label="View Project 02 Attendance Portal">02 PORTAL</button>
+                            <button class="mobile-proj-pill" data-index="2" aria-label="View Project 03 PM-eBus">03 EBUS</button>
+                            <button class="mobile-proj-pill" data-index="3" aria-label="View Project 04 AQI">04 AQI</button>
+                            <button class="mobile-proj-pill" data-index="4" aria-label="View Project 05 FundScope">05 FUNDS</button>
                         </div>
                         <div class="dashboard-status status-badge"><span class="status-dot"></span> LIVE</div>
                     </div>
@@ -2628,17 +2777,13 @@
                 }
             }
 
-            // Hero subtle 3D exit parallax (Only after intro animation is done)
+            // Hero subtle exit fade without overlapping hero-bottom
             if (heroFinishedIntro && scrollY < window.innerHeight * 1.2) {
                 const p = scrollY / window.innerHeight;
                 if (heroMain) {
-                    heroMain.style.transform = `translate3d(0, ${scrollY * 0.22}px, 0)`;
+                    heroMain.style.transform = `translate3d(0, ${-scrollY * 0.08}px, 0)`;
                     heroMain.style.opacity = Math.max(0, 1 - p * 1.25);
                 }
-                heroSpans.forEach((span, i) => {
-                    const depthSpeed = (i % 2 === 0) ? 0.06 : 0.12;
-                    span.style.transform = `translate3d(0, ${scrollY * depthSpeed}px, 0)`;
-                });
             }
 
             // Hysteresis-guarded focal plane tracking with generous gap between projects
@@ -2660,7 +2805,7 @@
                     entry.target.classList.add('revealed');
                 }
             });
-        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
 
         $$('.reveal-item, .reveal-stagger, .marquee-divider').forEach(el => revealObserver.observe(el));
 
@@ -2895,7 +3040,7 @@
 
         // Cursor
         const cursor = $('#cursor');
-        let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
+        let mouseX = -100, mouseY = -100, cursorX = -100, cursorY = -100;
         window.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
         (function lerpCursor() {
             cursorX += (mouseX - cursorX) * 0.15;
@@ -2957,6 +3102,128 @@
 
         const dashboardData = [
             {
+                title: "TenderScope — AI Tender Intelligence v1.0",
+                panelLabel: "Portal Coverage & Filtering Funnel",
+                terminal: "> Parsing tender PDFs across Central, GeM & 13+ state portals... [OK]",
+                viz: `<div class="aqi-gauge-container">
+                        <div class="aqi-top-label">ACTIVE TENDER PIPELINE</div>
+                        <div class="aqi-main-status">330+ RELEVANT TENDERS</div>
+                        <svg viewBox="0 0 550 250" class="svg-viz" style="margin-top: 2px; max-height: 140px;">
+                            <g font-family="var(--font-mono)" font-size="13" fill="var(--muted)">
+                                <rect x="148" y="18" width="320" height="28" fill="rgba(var(--accent-rgb), 0.2)" stroke="var(--accent)" stroke-width="1"/>
+                                <text x="134" y="37" text-anchor="end" fill="#fff">Discovered</text>
+                                <text x="478" y="37" fill="#fff">378</text>
+
+                                <rect x="148" y="64" width="280" height="28" fill="rgba(var(--accent-rgb), 0.16)" />
+                                <text x="134" y="83" text-anchor="end" fill="#fff">Relevant Fit</text>
+                                <text x="438" y="83" fill="#fff">330+</text>
+
+                                <rect x="148" y="110" width="252" height="28" fill="rgba(var(--accent-rgb), 0.13)" />
+                                <text x="134" y="129" text-anchor="end" fill="#fff">PDF Parsed</text>
+                                <text x="410" y="129" fill="#fff">96%</text>
+
+                                <rect x="148" y="156" width="165" height="28" fill="rgba(var(--accent-rgb), 0.1)" />
+                                <text x="134" y="175" text-anchor="end" fill="#fff">Coverage Rpt</text>
+                                <text x="323" y="175" fill="#fff">95</text>
+                            </g>
+                        </svg>
+                        <div class="aqi-footer-stats">
+                            <div class="aqi-f-item">
+                                <div class="aqi-f-label">TENDERS TRACKED</div>
+                                <div class="aqi-f-val">330+</div>
+                                <div class="aqi-f-sub">Central &amp; State</div>
+                            </div>
+                            <div class="aqi-f-item">
+                                <div class="aqi-f-label">STATE PORTALS</div>
+                                <div class="aqi-f-val" style="color:var(--accent)">13+</div>
+                                <div class="aqi-f-sub">+ CPPP &amp; GeM</div>
+                            </div>
+                            <div class="aqi-f-item">
+                                <div class="aqi-f-label">DEDUP &amp; FILTER</div>
+                                <div class="aqi-f-val">AUTO</div>
+                                <div class="aqi-f-sub">PDF Scope Parse</div>
+                            </div>
+                        </div>
+                      </div>`,
+                overlay: ``,
+                kpis: [
+                    { label: "Noise Filtered", value: "84%", percent: 84 },
+                    { label: "PDF Parse Coverage", value: "96%", percent: 96 }
+                ],
+                table: {
+                    label: "Procurement Sources — Live Feed",
+                    headers: ["Source", "Scope", "Status"],
+                    rows: [
+                        ["GeM Portal", "Central", "118"],
+                        ["CPPP", "National", "94"],
+                        ["State Portals", "13+ States", "82"],
+                        ["RFP / ToR", "Research", "36"],
+                        ["Duplicates", "Merged", "-48"]
+                    ]
+                }
+            },
+            {
+                title: "IKAAI Ops — Biometric Attendance Portal v1.0",
+                panelLabel: "Wi-Fi Biometric Sync & Leave MIS",
+                terminal: "> Syncing biometric device logs over office Wi-Fi... [OK]",
+                viz: `<div class="aqi-gauge-container">
+                        <div class="aqi-top-label">LIVE OFFICE ATTENDANCE</div>
+                        <div class="aqi-main-status">WI-FI BIOMETRIC SYNC</div>
+                        <svg viewBox="0 0 550 250" class="svg-viz" style="margin-top: 2px; max-height: 140px;">
+                            <g font-family="var(--font-mono)" font-size="13" fill="var(--muted)">
+                                <rect x="148" y="18" width="310" height="28" fill="rgba(var(--accent-rgb), 0.2)" stroke="var(--accent)" stroke-width="1"/>
+                                <text x="134" y="37" text-anchor="end" fill="#fff">Wi-Fi Extract</text>
+                                <text x="468" y="37" fill="#fff">100%</text>
+
+                                <rect x="148" y="64" width="280" height="28" fill="rgba(var(--accent-rgb), 0.16)" />
+                                <text x="134" y="83" text-anchor="end" fill="#fff">CL / ML Track</text>
+                                <text x="438" y="83" fill="#fff">LIVE</text>
+
+                                <rect x="148" y="110" width="260" height="28" fill="rgba(var(--accent-rgb), 0.13)" />
+                                <text x="134" y="129" text-anchor="end" fill="#fff">Google SSO</text>
+                                <text x="418" y="129" fill="#fff">RBAC</text>
+
+                                <rect x="148" y="156" width="235" height="28" fill="rgba(var(--accent-rgb), 0.1)" />
+                                <text x="134" y="175" text-anchor="end" fill="#fff">Monthly Rpts</text>
+                                <text x="393" y="175" fill="#fff">XLS/PDF</text>
+                            </g>
+                        </svg>
+                        <div class="aqi-footer-stats">
+                            <div class="aqi-f-item">
+                                <div class="aqi-f-label">DEVICE SYNC</div>
+                                <div class="aqi-f-val" style="color:var(--accent)">WI-FI</div>
+                                <div class="aqi-f-sub">No Pendrive</div>
+                            </div>
+                            <div class="aqi-f-item">
+                                <div class="aqi-f-label">LEAVE ENGINE</div>
+                                <div class="aqi-f-val">CL/ML</div>
+                                <div class="aqi-f-sub">Auto Balances</div>
+                            </div>
+                            <div class="aqi-f-item">
+                                <div class="aqi-f-label">EXPORTS</div>
+                                <div class="aqi-f-val">1-CLICK</div>
+                                <div class="aqi-f-sub">Excel &amp; PDF</div>
+                            </div>
+                        </div>
+                      </div>`,
+                overlay: ``,
+                kpis: [
+                    { label: "Wi-Fi Sync Uptime", value: "99.4%", percent: 99 },
+                    { label: "Manual Effort Saved", value: "90%", percent: 90 }
+                ],
+                table: {
+                    label: "Internal Automation — Ikaai Ops",
+                    headers: ["Module", "Capability", "Mode"],
+                    rows: [
+                        ["Biometric", "Wi-Fi Import", "AUTO"],
+                        ["Auth", "Google SSO", "PRIVATE"],
+                        ["Leave", "CL / ML Rules", "LIVE"],
+                        ["DDA Script", "IDs 1-10, 26-34", "EXCEL"],
+                        ["Kobo Server", "Mumbai Cloud", "HOSTED"]
+                    ]
+                }
+            },
+            {
                 title: "PM-eBus Sewa — BTM Fund Monitor v2.4",
                 panelLabel: "Depot Coverage — State Distribution",
                 terminal: "> Fetching real-time BTM fund data... [OK]",
@@ -2986,7 +3253,7 @@
                             <div style="text-align:right">
                                 <div class="stat-label">ACTIVE</div>
                                 <div class="stat-label">STATES</div>
-                                <div class="stat-val-small" style="color:#fff; font-size:18px; margin-top:5px;">14 STATES</div>
+                                <div class="stat-val-small" style="color:var(--ink); font-size:18px; margin-top:5px;">14 STATES</div>
                             </div>
                           </div>`,
                 kpis: [
@@ -3072,27 +3339,27 @@
                         <div class="aqi-top-label">TOP COMPOSITE SCORE</div>
                         <div class="aqi-main-status">HDFC TOP 100 — 100.0</div>
                         <svg viewBox="0 0 550 250" class="svg-viz" style="margin-top: 2px; max-height: 140px;">
-                            <g font-family="var(--font-mono)" font-size="11" fill="var(--muted)">
-                                <rect x="110" y="16" width="370" height="26" fill="rgba(var(--accent-rgb), 0.18)" />
-                                <rect x="110" y="16" width="370" height="26" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <text x="100" y="33" text-anchor="end" fill="#fff">Large Cap</text>
-                                <text x="490" y="33" fill="#fff">100.0</text>
+                            <g font-family="var(--font-mono)" font-size="13" fill="var(--muted)">
+                                <rect x="148" y="16" width="320" height="26" fill="rgba(var(--accent-rgb), 0.18)" />
+                                <rect x="148" y="16" width="320" height="26" fill="none" stroke="var(--accent)" stroke-width="1"/>
+                                <text x="134" y="34" text-anchor="end" fill="#fff">Large Cap</text>
+                                <text x="478" y="34" fill="#fff">100.0</text>
 
-                                <rect x="110" y="58" width="362" height="26" fill="rgba(var(--accent-rgb), 0.16)" />
-                                <text x="100" y="75" text-anchor="end" fill="#fff">ELSS Tax Saver</text>
-                                <text x="482" y="75" fill="#fff">98.1</text>
+                                <rect x="148" y="58" width="314" height="26" fill="rgba(var(--accent-rgb), 0.16)" />
+                                <text x="134" y="76" text-anchor="end" fill="#fff">ELSS Saver</text>
+                                <text x="472" y="76" fill="#fff">98.1</text>
 
-                                <rect x="110" y="100" width="273" height="26" fill="rgba(var(--accent-rgb), 0.13)" />
-                                <text x="100" y="117" text-anchor="end" fill="#fff">Small Cap</text>
-                                <text x="393" y="117" fill="#fff">74.0</text>
+                                <rect x="148" y="100" width="236" height="26" fill="rgba(var(--accent-rgb), 0.13)" />
+                                <text x="134" y="118" text-anchor="end" fill="#fff">Small Cap</text>
+                                <text x="394" y="118" fill="#fff">74.0</text>
 
-                                <rect x="110" y="142" width="237" height="26" fill="rgba(var(--accent-rgb), 0.11)" />
-                                <text x="100" y="159" text-anchor="end" fill="#fff">Mid Cap</text>
-                                <text x="357" y="159" fill="#fff">64.2</text>
+                                <rect x="148" y="142" width="205" height="26" fill="rgba(var(--accent-rgb), 0.11)" />
+                                <text x="134" y="160" text-anchor="end" fill="#fff">Mid Cap</text>
+                                <text x="363" y="160" fill="#fff">64.2</text>
 
-                                <rect x="110" y="184" width="172" height="26" fill="rgba(var(--accent-rgb), 0.08)" />
-                                <text x="100" y="201" text-anchor="end" fill="#fff">Index Funds</text>
-                                <text x="292" y="201" fill="#fff">46.7</text>
+                                <rect x="148" y="184" width="149" height="26" fill="rgba(var(--accent-rgb), 0.08)" />
+                                <text x="134" y="202" text-anchor="end" fill="#fff">Index Funds</text>
+                                <text x="307" y="202" fill="#fff">46.7</text>
                             </g>
                         </svg>
                         <div class="aqi-footer-stats">
@@ -3204,10 +3471,132 @@
             const mob0 = document.getElementById('mob-viz-0');
             const mob1 = document.getElementById('mob-viz-1');
             const mob2 = document.getElementById('mob-viz-2');
-            if (!mob0 || !mob1 || !mob2) return;
+            const mob3 = document.getElementById('mob-viz-3');
+            const mob4 = document.getElementById('mob-viz-4');
+            if (!mob0 || !mob1 || !mob2 || !mob3 || !mob4) return;
 
-            // Project 0: PM-eBus Map & BTM stats
+            // Project 0: TenderScope
             mob0.innerHTML = `
+                <div class="mob-viz-header">
+                    <span class="mob-viz-title">Portal Coverage &amp; Filtering Funnel</span>
+                    <span class="dashboard-status status-badge"><span class="status-dot"></span> INTERNAL</span>
+                </div>
+                <div class="mob-viz-body">
+                    <div style="text-align:center; padding-top:4px;">
+                        <div style="font-family:var(--font-mono); font-size:0.6rem; color:var(--accent); letter-spacing:1.5px; margin-bottom:2px;">ACTIVE TENDER PIPELINE</div>
+                        <div style="font-family:var(--font-display); font-size:1.15rem; color:var(--ink); letter-spacing:1px; margin-bottom:4px;">330+ RELEVANT TENDERS</div>
+                    </div>
+                    <svg viewBox="0 0 520 185" class="svg-viz" style="width: 100%; height: auto; max-height: 170px; margin-top: 6px;">
+                        <g font-family="var(--font-mono)" font-size="11" fill="var(--muted)">
+                            <text x="115" y="28" text-anchor="end" fill="var(--ink)">Discovered</text>
+                            <rect x="125" y="12" width="320" height="24" rx="2" fill="rgba(var(--accent-rgb), 0.2)" stroke="var(--accent)" stroke-width="1"/>
+                            <text x="455" y="28" fill="var(--accent)" font-weight="600">378</text>
+
+                            <text x="115" y="68" text-anchor="end" fill="var(--ink)">Relevant Fit</text>
+                            <rect x="125" y="52" width="280" height="24" rx="2" fill="rgba(var(--accent-rgb), 0.16)"/>
+                            <text x="415" y="68" fill="var(--ink)">330+</text>
+
+                            <text x="115" y="108" text-anchor="end" fill="var(--ink)">PDF Parsed</text>
+                            <rect x="125" y="92" width="250" height="24" rx="2" fill="rgba(var(--accent-rgb), 0.13)"/>
+                            <text x="385" y="108" fill="var(--ink)">96%</text>
+
+                            <text x="115" y="148" text-anchor="end" fill="var(--ink)">Coverage Rpt</text>
+                            <rect x="125" y="132" width="160" height="24" rx="2" fill="rgba(var(--accent-rgb), 0.1)"/>
+                            <text x="295" y="148" fill="var(--ink)">95</text>
+                        </g>
+                    </svg>
+                </div>
+                <div class="mob-stats-row">
+                    <div>
+                        <span class="mob-stat-lbl">TENDERS</span>
+                        <div class="mob-stat-val">330+</div>
+                        <span class="mob-stat-sub">GeM &amp; CPPP</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <span class="mob-stat-lbl">STATE PORTALS</span>
+                        <div class="mob-stat-val" style="color:var(--ink)">13+</div>
+                        <span class="mob-stat-sub">All-India Scope</span>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="mob-stat-lbl">DEDUP</span>
+                        <div class="mob-stat-val" style="color:#4ade80">AUTO</div>
+                        <span class="mob-stat-sub">PDF Extraction</span>
+                    </div>
+                </div>
+                <div class="mob-kpi-row">
+                    <div class="mob-kpi-item">
+                        <div class="mob-kpi-top"><span>Noise Filtered</span><span>84%</span></div>
+                        <div class="kpi-mini-bar-bg"><div class="kpi-mini-bar-fill" style="width: 84%"></div></div>
+                    </div>
+                    <div class="mob-kpi-item">
+                        <div class="mob-kpi-top"><span>PDF Parse Coverage</span><span>96%</span></div>
+                        <div class="kpi-mini-bar-bg"><div class="kpi-mini-bar-fill" style="width: 96%"></div></div>
+                    </div>
+                </div>
+            `;
+
+            // Project 1: IKAAI Attendance Portal
+            mob1.innerHTML = `
+                <div class="mob-viz-header">
+                    <span class="mob-viz-title">Wi-Fi Biometric Sync &amp; Leave MIS</span>
+                    <span class="dashboard-status status-badge"><span class="status-dot"></span> INTERNAL</span>
+                </div>
+                <div class="mob-viz-body">
+                    <div style="text-align:center; padding-top:4px;">
+                        <div style="font-family:var(--font-mono); font-size:0.6rem; color:var(--accent); letter-spacing:1.5px; margin-bottom:2px;">LIVE OFFICE ATTENDANCE</div>
+                        <div style="font-family:var(--font-display); font-size:1.15rem; color:var(--ink); letter-spacing:1px; margin-bottom:4px;">WI-FI BIOMETRIC SYNC</div>
+                    </div>
+                    <svg viewBox="0 0 520 185" class="svg-viz" style="width: 100%; height: auto; max-height: 170px; margin-top: 6px;">
+                        <g font-family="var(--font-mono)" font-size="11" fill="var(--muted)">
+                            <text x="115" y="28" text-anchor="end" fill="var(--ink)">Wi-Fi Sync</text>
+                            <rect x="125" y="12" width="320" height="24" rx="2" fill="rgba(var(--accent-rgb), 0.2)" stroke="var(--accent)" stroke-width="1"/>
+                            <text x="455" y="28" fill="var(--accent)" font-weight="600">100%</text>
+
+                            <text x="115" y="68" text-anchor="end" fill="var(--ink)">CL / ML Track</text>
+                            <rect x="125" y="52" width="290" height="24" rx="2" fill="rgba(var(--accent-rgb), 0.16)"/>
+                            <text x="425" y="68" fill="var(--ink)">LIVE</text>
+
+                            <text x="115" y="108" text-anchor="end" fill="var(--ink)">Google SSO</text>
+                            <rect x="125" y="92" width="270" height="24" rx="2" fill="rgba(var(--accent-rgb), 0.13)"/>
+                            <text x="405" y="108" fill="var(--ink)">RBAC</text>
+
+                            <text x="115" y="148" text-anchor="end" fill="var(--ink)">Monthly Rpt</text>
+                            <rect x="125" y="132" width="245" height="24" rx="2" fill="rgba(var(--accent-rgb), 0.1)"/>
+                            <text x="380" y="148" fill="var(--ink)">XLS/PDF</text>
+                        </g>
+                    </svg>
+                </div>
+                <div class="mob-stats-row">
+                    <div>
+                        <span class="mob-stat-lbl">SYNC MODE</span>
+                        <div class="mob-stat-val">WI-FI</div>
+                        <span class="mob-stat-sub">No Pendrive</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <span class="mob-stat-lbl">LEAVE ENGINE</span>
+                        <div class="mob-stat-val" style="color:var(--ink)">CL/ML</div>
+                        <span class="mob-stat-sub">Auto Balances</span>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="mob-stat-lbl">EXPORTS</span>
+                        <div class="mob-stat-val" style="color:#4ade80">1-CLICK</div>
+                        <span class="mob-stat-sub">Excel &amp; PDF</span>
+                    </div>
+                </div>
+                <div class="mob-kpi-row">
+                    <div class="mob-kpi-item">
+                        <div class="mob-kpi-top"><span>Wi-Fi Sync Uptime</span><span>99.4%</span></div>
+                        <div class="kpi-mini-bar-bg"><div class="kpi-mini-bar-fill" style="width: 99%"></div></div>
+                    </div>
+                    <div class="mob-kpi-item">
+                        <div class="mob-kpi-top"><span>Manual Effort Saved</span><span>90%</span></div>
+                        <div class="kpi-mini-bar-bg"><div class="kpi-mini-bar-fill" style="width: 90%"></div></div>
+                    </div>
+                </div>
+            `;
+
+            // Project 2: PM-eBus Map & BTM stats
+            mob2.innerHTML = `
                 <div class="mob-viz-header">
                     <span class="mob-viz-title">Depot Coverage — State Distribution</span>
                     <span class="dashboard-status status-badge"><span class="status-dot"></span> LIVE</span>
@@ -3252,8 +3641,8 @@
                 </div>
             `;
 
-            // Project 1: India AQI Gauge & Stations
-            mob1.innerHTML = `
+            // Project 3: India AQI Gauge & Stations
+            mob3.innerHTML = `
                 <div class="mob-viz-header">
                     <span class="mob-viz-title">National AQI Overview</span>
                     <span class="dashboard-status status-badge"><span class="status-dot"></span> LIVE</span>
@@ -3301,8 +3690,8 @@
                 </div>
             `;
 
-            // Project 2: FundScope Category Bars & Alpha
-            mob2.innerHTML = `
+            // Project 4: FundScope Category Bars & Alpha
+            mob4.innerHTML = `
                 <div class="mob-viz-header">
                     <span class="mob-viz-title">Composite Score by Category</span>
                     <span class="dashboard-status status-badge"><span class="status-dot"></span> LIVE</span>
@@ -3417,11 +3806,18 @@
                 });
 
                 projectCards.forEach((r, i) => r.classList.toggle('active-scroll', i === idx));
+                document.querySelector('.projects-list')?.classList.add('revealed');
                 updateDashboard(idx);
 
                 const targetRow = projectCards[idx];
                 if (targetRow) {
-                    lenis.scrollTo(targetRow, { offset: -95, duration: 0.85 });
+                    lenis.resize();
+                    if (window.innerWidth <= 1024) {
+                        const targetTop = targetRow.getBoundingClientRect().top + window.scrollY - 125;
+                        window.scrollTo({ top: targetTop, behavior: 'smooth' });
+                    } else {
+                        lenis.scrollTo(targetRow, { offset: -125, duration: 0.85 });
+                    }
                 }
             });
         });
