@@ -1115,6 +1115,137 @@
             .ts-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
 
+        /* Tender Tracker Stage Board & Attendance Calendar Grid */
+        .tt-stage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 5px;
+            flex: 1;
+            min-height: 0;
+        }
+        .tt-stage-col {
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 4px 5px;
+            background: var(--surface-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-height: 0;
+        }
+        .tt-stage-head {
+            font-size: 6px;
+            color: var(--accent);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 3px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .tt-stage-item {
+            font-size: 6px;
+            line-height: 1.25;
+            padding: 3px 4px;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            color: var(--ink);
+            background: rgba(var(--accent-rgb), 0.05);
+        }
+        .tt-stage-empty {
+            font-size: 6px;
+            color: var(--muted);
+            padding: 8px 2px;
+            text-align: center;
+        }
+
+        /* Interactive Skill Filter Bar & Match Highlights */
+        .skill-filter-wrap {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .skill-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .skill-filter-label {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-right: 4px;
+        }
+        .skill-filter-pill {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 5px 11px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface-soft);
+            color: var(--ink);
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .skill-filter-pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .skill-filter-pill.active {
+            background: var(--accent);
+            color: var(--accent-ink);
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+        .skill-filter-status {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 8px 14px;
+            border: 1px solid var(--accent);
+            background: rgba(var(--accent-rgb), 0.08);
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ink);
+        }
+        .skill-filter-status.visible { display: flex; }
+        .skill-status-actions { display: flex; gap: 10px; align-items: center; }
+        .skill-status-btn {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            padding: 4px 10px;
+            border: 1px solid var(--accent);
+            border-radius: 3px;
+            background: transparent;
+            color: var(--accent);
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .skill-status-btn:hover {
+            background: var(--accent);
+            color: var(--accent-ink);
+        }
+        .exp-row.skill-match,
+        .project-row.skill-match {
+            border-color: var(--accent) !important;
+            box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.35);
+            background: rgba(var(--accent-rgb), 0.06);
+        }
+        .exp-row.skill-dim,
+        .project-row.skill-dim {
+            opacity: 0.32;
+        }
+
         .dashboard-footer {
             padding: 0;
             margin-top: 2px;
@@ -1220,24 +1351,33 @@
         .skills-grid { display: flex; flex-direction: column; width: 100%; }
         .skill-row {
             display: grid; grid-template-columns: 240px 1fr; gap: 40px;
-            padding: 32px 0; border-bottom: 1px solid var(--border);
-            transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), padding-left 0.25s cubic-bezier(0.16, 1, 0.3, 1), padding-right 0.25s cubic-bezier(0.16, 1, 0.3, 1); align-items: center;
+            padding: 28px 16px; border-bottom: 1px solid var(--border);
+            transition: background-color 0.22s ease, color 0.22s ease; align-items: center;
             position: relative; overflow: hidden;
+            border-radius: 3px;
         }
         .skill-row:hover {
             background-color: var(--accent); color: var(--accent-ink);
-            padding-left: 20px; padding-right: 20px;
-            margin-left: -20px; margin-right: -20px;
         }
-        .skill-cat { font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.5rem); text-transform: uppercase; letter-spacing: 1px; position: relative; z-index: 1; }
-        .skill-list { font-family: var(--font-mono); font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; position: relative; z-index: 1; }
+        .skill-cat { font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.5rem); text-transform: uppercase; letter-spacing: 1px; position: relative; z-index: 1; transition: transform 0.22s ease; }
+        .skill-list { font-family: var(--font-mono); font-size: 0.92rem; line-height: 1.65; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; position: relative; z-index: 1; transition: transform 0.22s ease; }
+        @media (hover: hover) {
+            .skill-row:hover .skill-cat,
+            .skill-row:hover .skill-list { transform: translate3d(8px, 0, 0); }
+        }
 
-        /* Skills Visuals */
-        #skills { position: relative; overflow: hidden; padding-bottom: 80px; }
+        /* Skills Visuals (lightweight, paused when off-screen) */
+        #skills { position: relative; overflow: hidden; padding-bottom: 80px; contain: layout paint; }
+        #skills:not(.in-view) .hex-tag,
+        #skills:not(.in-view) .via,
+        #skills:not(.in-view) .glitch-word,
+        #skills:not(.in-view) .packet,
+        #skills:not(.in-view) .encr-fill,
+        #skills:not(.in-view) .encr-item-header .load { animation-play-state: paused !important; }
         .skills-visual-host {
             position: absolute;
             top: 0; right: 0; width: 100%; height: 100%;
-            pointer-events: none; opacity: 0.22; z-index: 0;
+            pointer-events: none; opacity: 0.2; z-index: 0;
         }
         .skills-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; width: 100%; }
         @media (min-width: 1024px) {
@@ -1248,12 +1388,13 @@
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
             pointer-events: none; z-index: 0; overflow: hidden;
-            opacity: 0.4;
+            opacity: 0.35;
         }
         .packet {
-            position: absolute; left: 0; width: 12px; height: 1px; background: var(--accent);
-            box-shadow: 0 0 8px var(--accent); border-radius: 1px;
+            position: absolute; left: 0; width: 14px; height: 1px; background: var(--accent);
+            border-radius: 1px;
             animation: packet-move linear infinite; opacity: 0;
+            will-change: transform, opacity;
         }
         @keyframes packet-move {
             0% { transform: translateX(100vw); opacity: 0; }
@@ -1603,7 +1744,8 @@
             z-index: 1;
         }
 
-        .code-row-inner { display: inline-block; }
+        .code-row-inner { display: inline-block; animation-play-state: paused; }
+        .project-row:hover .code-row-inner { animation-play-state: running; }
         @keyframes code-scroll-left  { from{transform:translateX(0)}    to{transform:translateX(-25%)} }
         @keyframes code-scroll-right { from{transform:translateX(-25%)} to{transform:translateX(0)} }
 
@@ -2011,6 +2153,8 @@
             
             .hero-headline { font-size: clamp(2.8rem, 12vw, 6rem); margin-bottom: 40px; }
             .stat-num { font-size: clamp(45px, 12vw, 80px); }
+            .skill-row { grid-template-columns: 180px 1fr; gap: 24px; padding: 24px 12px; }
+            .skill-list { font-size: 0.84rem; }
             
             .exp-header {
                 grid-template-columns: 40px 1fr auto;
@@ -2045,13 +2189,19 @@
 
         @media (max-width: 600px) {
             section { padding: 60px 20px; }
+            #hero { padding: 84px 20px 28px; min-height: 100svh; }
             nav { padding: 12px 16px; font-size: 0.65rem; gap: 10px; }
             nav.nav-scrolled { padding: 10px 16px; }
             .nav-left { white-space: nowrap; flex-shrink: 0; font-size: 0.72rem; }
             .nav-right { gap: 8px; min-width: 0; }
-            .nav-right span { max-width: 165px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.58rem; }
+            .nav-right span { max-width: 155px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.56rem; }
             
-            .section-header { margin-bottom: 40px; }
+            .section-header { margin-bottom: 32px; gap: 12px; }
+            .encr-list { display: none; }
+            .skill-row { grid-template-columns: 1fr; gap: 8px; padding: 20px 10px; }
+            .skill-cat { font-size: 1.45rem; }
+            .skill-list { font-size: 0.76rem; line-height: 1.6; }
+            .skills-visual-host, .packet-host { display: none; }
             .hero-tagline-row { flex-direction: column; align-items: flex-start; gap: 12px; }
             
             .mobile-project-bar {
@@ -2102,15 +2252,21 @@
 
             
             .exp-header {
-                grid-template-columns: 1fr auto;
+                grid-template-columns: 1fr;
+                gap: 6px;
+                padding: 22px 0;
             }
             .exp-id { display: none; }
-            .exp-role { grid-column: 1 / -1; margin-top: -8px; }
-            .exp-content { padding: 0 30px; }
-            .exp-row.active .exp-content { padding: 28px 20px; }
+            .exp-date { text-align: left; font-size: 0.7rem; margin-top: 2px; }
+            .exp-toggle-hint { margin: -10px 0 14px 0; }
+            .exp-content { padding: 0 20px; }
+            .exp-row.active .exp-content { padding: 22px 16px; }
+            .project-story { font-size: 0.72rem; }
+            .project-story .story-label { min-width: 56px; }
             
             .contact-headline { font-size: 3.5rem; letter-spacing: 4px; text-indent: 4px; }
-            .contact-main { gap: 20px; font-size: 0.9rem; }
+            .contact-main { gap: 16px; font-size: 0.9rem; }
+            .contact-email { font-size: 0.92rem; word-break: break-all; }
             .cta-btn { padding: 12px 24px; font-size: 0.8rem; }
             .contact-info, .contact-links { gap: 12px; font-size: 0.7rem; }
             .certs-grid { grid-template-columns: 1fr; }
@@ -2410,6 +2566,28 @@
                 <div class="encr-item">
                     <div class="encr-item-header"><span>SEC_CRYPT_02</span><span class="load">ENCR</span></div>
                     <div class="encr-track"><div class="encr-fill" style="animation-duration:4s;"></div></div>
+                </div>
+            </div>
+        </div>
+        <div class="skill-filter-wrap reveal-item">
+            <div class="skill-filter-bar" role="group" aria-label="Filter experience and projects by skill">
+                <span class="skill-filter-label">[ FILTER WORK BY SKILL ]</span>
+                <button type="button" class="skill-filter-pill" data-skill="power bi">Power BI</button>
+                <button type="button" class="skill-filter-pill" data-skill="python">Python</button>
+                <button type="button" class="skill-filter-pill" data-skill="sql">SQL</button>
+                <button type="button" class="skill-filter-pill" data-skill="dax">DAX</button>
+                <button type="button" class="skill-filter-pill" data-skill="spss">SPSS</button>
+                <button type="button" class="skill-filter-pill" data-skill="kobotoolbox">KoboToolbox</button>
+                <button type="button" class="skill-filter-pill" data-skill="excel">Excel</button>
+                <button type="button" class="skill-filter-pill" data-skill="gemini ai">Gemini AI</button>
+                <button type="button" class="skill-filter-pill" data-skill="figma">Figma</button>
+            </div>
+            <div class="skill-filter-status" id="skill-filter-status" role="status" aria-live="polite">
+                <span id="skill-filter-summary"></span>
+                <div class="skill-status-actions">
+                    <button type="button" class="skill-status-btn" id="skill-jump-exp">[ Experience ↓ ]</button>
+                    <button type="button" class="skill-status-btn" id="skill-jump-work">[ Projects ↓ ]</button>
+                    <button type="button" class="skill-status-btn" id="skill-clear-btn">[ Clear × ]</button>
                 </div>
             </div>
         </div>
@@ -3303,69 +3481,54 @@
         }
 
         function initSkillsVisuals() {
+            const skillsSec = document.getElementById('skills');
+            if (skillsSec) {
+                new IntersectionObserver(entries => {
+                    entries.forEach(e => skillsSec.classList.toggle('in-view', e.isIntersecting));
+                }, { threshold: 0.01 }).observe(skillsSec);
+            }
+
+            if (window.innerWidth <= 768 || prefersReducedMotion) return;
+
             const hexHost = document.getElementById('hex-field');
             const packetHosts = document.querySelectorAll('.skill-row .packet-host');
 
             if (hexHost) {
-                for (let i = 0; i < 20; i++) {
+                for (let i = 0; i < 6; i++) {
                     const el = document.createElement('div');
                     el.className = 'hex-tag';
                     el.textContent = '0x' + Math.floor(Math.random() * 0xFFFF).toString(16).toUpperCase();
-                    el.style.left = (Math.random() * 90) + '%';
-                    el.style.top  = (Math.random() * 90) + '%';
-                    el.style.animationDelay = (i * 0.4) + 's';
+                    el.style.left = (8 + i * 15) + '%';
+                    el.style.top  = (12 + ((i * 29) % 72)) + '%';
+                    el.style.animationDelay = (i * 0.6) + 's';
                     hexHost.appendChild(el);
                 }
-                for (let i = 0; i < 20; i++) {
+                for (let i = 0; i < 4; i++) {
                     const el = document.createElement('div');
                     el.className = 'via';
-                    el.style.left = (Math.random() * 95) + '%';
-                    el.style.top  = (Math.random() * 95) + '%';
-                    el.style.animationDelay = (i * 0.3) + 's';
+                    el.style.left = (15 + i * 22) + '%';
+                    el.style.top  = (20 + ((i * 31) % 60)) + '%';
+                    el.style.animationDelay = (i * 0.7) + 's';
                     hexHost.appendChild(el);
                 }
-                for (let i = 0; i < 15; i++) {
-                    const el = document.createElement('div');
-                    el.className = 'blip';
-                    el.style.left = (Math.random() * 95) + '%';
-                    el.style.top  = (Math.random() * 95) + '%';
-                    el.style.animationDelay = (i * 0.5) + 's';
-                    hexHost.appendChild(el);
-                }
-                for (let i = 0; i < 10; i++) {
-                    const cluster = document.createElement('div');
-                    cluster.className = 'bin-cluster';
-                    cluster.style.left = (Math.random() * 90) + '%';
-                    cluster.style.top  = (Math.random() * 90) + '%';
-                    for (let j = 0; j < 5; j++) {
-                        const sp = document.createElement('span');
-                        sp.textContent = Math.round(Math.random());
-                        sp.style.animationDelay = (i * 0.4 + j * 0.2) + 's';
-                        cluster.appendChild(sp);
-                    }
-                    hexHost.appendChild(cluster);
-                }
-                ["ENCRYPT","ANALYSIS","KERNEL","DATABASE","NEURAL","BUFFER"].forEach((word, i) => {
+                ["ANALYSIS","KERNEL","DATABASE","NEURAL"].forEach((word, i) => {
                     const el = document.createElement('div');
                     el.className = 'glitch-word';
                     el.textContent = word;
-                    el.style.left = (Math.random() * 80) + '%';
-                    el.style.top  = (Math.random() * 90) + '%';
-                    el.style.animationDelay = (i * 2.5) + 's';
+                    el.style.left = (12 + i * 21) + '%';
+                    el.style.top  = (18 + ((i * 27) % 68)) + '%';
+                    el.style.animationDelay = (i * 2.2) + 's';
                     hexHost.appendChild(el);
                 });
             }
 
-            packetHosts.forEach(host => {
-                const count = 3 + Math.floor(Math.random() * 3);
-                for (let i = 0; i < count; i++) {
-                    const p = document.createElement('div');
-                    p.className = 'packet';
-                    p.style.top = (10 + Math.random() * 80) + '%';
-                    p.style.animationDelay = (Math.random() * 8) + 's';
-                    p.style.animationDuration = (Math.random() * 4 + 5) + 's';
-                    host.appendChild(p);
-                }
+            packetHosts.forEach((host, idx) => {
+                const p = document.createElement('div');
+                p.className = 'packet';
+                p.style.top = (25 + (idx * 11) % 55) + '%';
+                p.style.animationDelay = (idx * 1.1) + 's';
+                p.style.animationDuration = (6 + (idx % 3)) + 's';
+                host.appendChild(p);
             });
         }
 
@@ -3568,56 +3731,104 @@
             },
             {
                 title: "Attendance Portal — Executive & Calendar MIS",
-                panelLabel: "Nov 2026 · Staff Calendar Matrix",
+                panelLabel: "Nov 2026 · Executive & Calendar View",
                 terminal: "> Syncing Wi-Fi biometric logs · 856.0 hrs logged (3/7 >= 90%)... [OK]",
-                viz: `<div class="aqi-gauge-container">
-                        <div class="aqi-top-label">NOVEMBER 2026 · TARGET 90%</div>
-                        <div class="aqi-main-status">82.1% ATTENDANCE · 856.0 HRS</div>
-                        <svg viewBox="0 0 550 205" class="svg-viz" style="margin-top: 2px; max-height: 132px;">
-                            <g font-family="var(--font-mono)" font-size="11" text-anchor="middle">
-                                <rect x="40"  y="12" width="60" height="36" rx="4" fill="rgba(var(--accent-rgb),0.12)" stroke="var(--accent)" stroke-width="0.7"/><text x="70" y="34" fill="#fff">1 WO</text>
-                                <rect x="108" y="12" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="138" y="34" fill="var(--status-good)">2 P</text>
-                                <rect x="176" y="12" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-danger)" stroke-width="0.8"/><text x="206" y="34" fill="#fff">3 P*</text>
-                                <rect x="244" y="12" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="274" y="34" fill="var(--status-good)">4 P</text>
-                                <rect x="312" y="12" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="342" y="34" fill="var(--status-good)">5 P</text>
-                                <rect x="380" y="12" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-danger)" stroke-width="0.8"/><text x="410" y="34" fill="#fff">6 P*</text>
-                                <rect x="448" y="12" width="60" height="36" rx="4" fill="rgba(129,140,248,0.18)" stroke="#818cf8" stroke-width="0.8"/><text x="478" y="34" fill="#818cf8">7 HL</text>
-
-                                <rect x="40"  y="56" width="60" height="36" rx="4" fill="rgba(255,255,255,0.04)" stroke="var(--border)"/><text x="70" y="78" fill="var(--muted)">11 WFH</text>
-                                <rect x="108" y="56" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="138" y="78" fill="var(--status-good)">12 P</text>
-                                <rect x="176" y="56" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="206" y="78" fill="var(--status-good)">13 P</text>
-                                <rect x="244" y="56" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="274" y="78" fill="var(--status-good)">14 P</text>
-                                <rect x="312" y="56" width="60" height="36" rx="4" fill="rgba(var(--accent-rgb),0.12)" stroke="var(--accent)" stroke-width="0.7"/><text x="342" y="78" fill="#fff">15 WO</text>
-                                <rect x="380" y="56" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="410" y="78" fill="var(--status-good)">16 P</text>
-                                <rect x="448" y="56" width="60" height="36" rx="4" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="0.8"/><text x="478" y="78" fill="#38bdf8">21 WFH</text>
-
-                                <rect x="40"  y="100" width="60" height="36" rx="4" fill="rgba(192,132,252,0.18)" stroke="#c084fc" stroke-width="0.8"/><text x="70" y="122" fill="#c084fc">23 CL</text>
-                                <rect x="108" y="100" width="60" height="36" rx="4" fill="rgba(192,132,252,0.18)" stroke="#c084fc" stroke-width="0.8"/><text x="138" y="122" fill="#c084fc">24 CL</text>
-                                <rect x="176" y="100" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="206" y="122" fill="var(--status-good)">25 P</text>
-                                <rect x="244" y="100" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="274" y="122" fill="var(--status-good)">26 P</text>
-                                <rect x="312" y="100" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="342" y="122" fill="var(--status-good)">27 P</text>
-                                <rect x="380" y="100" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="410" y="122" fill="var(--status-good)">28 P</text>
-                                <rect x="448" y="100" width="60" height="36" rx="4" fill="rgba(251,191,36,0.18)" stroke="var(--status-warn)" stroke-width="0.8"/><text x="478" y="122" fill="var(--status-warn)">30 P/2</text>
-
-                                <text x="275" y="162" fill="var(--muted)" font-size="10">09:30 + 10M GRACE · P (PRESENT) · WFH · CL · HL · WO · P/2 (HALF)</text>
-                            </g>
-                        </svg>
-                        <div class="aqi-footer-stats">
-                            <div class="aqi-f-item">
-                                <div class="aqi-f-label">LOGGED HOURS</div>
-                                <div class="aqi-f-val" style="color:var(--accent)">856.0h</div>
-                                <div class="aqi-f-sub">8.1 hrs / day</div>
+                viz: `<div class="ts-mock">
+                        <div class="ts-topbar">
+                            <div class="ts-brand">
+                                <span>Attendance Portal</span>
+                                <span class="ts-brand-sub">Nov 2026 · Data up to 30 Nov</span>
                             </div>
-                            <div class="aqi-f-item">
-                                <div class="aqi-f-label">WFH / OT</div>
-                                <div class="aqi-f-val">16d / 9h</div>
-                                <div class="aqi-f-sub">Nov 2026</div>
+                            <div class="ts-nav-pills">
+                                <span class="ts-nav-pill active">Wi-Fi Sync</span>
+                                <span class="ts-nav-pill">Excel / PDF</span>
                             </div>
-                            <div class="aqi-f-item">
-                                <div class="aqi-f-label">EXPORTS</div>
-                                <div class="aqi-f-val">1-CLICK</div>
-                                <div class="aqi-f-sub">Excel &amp; PDF</div>
+                        </div>
+                        <div class="ts-filter-row">
+                            <div class="ts-filter-pills" data-att-filters>
+                                <button type="button" class="ts-filter-pill active" data-att-filter="all">All</button>
+                                <button type="button" class="ts-filter-pill" data-att-filter="ra">Research Assoc.</button>
+                                <button type="button" class="ts-filter-pill" data-att-filter="intern">Analyst Intern</button>
+                                <button type="button" class="ts-filter-pill" data-att-filter="calendar">Calendar (00027)</button>
                             </div>
+                        </div>
+                        <div data-att-view="summary" style="display:flex;flex-direction:column;gap:6px;flex:1;min-height:0;">
+                            <div class="ts-kpi-strip">
+                                <div class="ts-kpi-box active">
+                                    <div class="ts-kpi-title">Attendance</div>
+                                    <div class="ts-kpi-num" data-att-k1>82.1%</div>
+                                    <div class="ts-kpi-sub">Target 90%</div>
+                                </div>
+                                <div class="ts-kpi-box">
+                                    <div class="ts-kpi-title">Absent days</div>
+                                    <div class="ts-kpi-num" data-att-k2>27.5</div>
+                                    <div class="ts-kpi-sub">0.5 × P/2</div>
+                                </div>
+                                <div class="ts-kpi-box">
+                                    <div class="ts-kpi-title">Late arrivals</div>
+                                    <div class="ts-kpi-num" data-att-k3>48</div>
+                                    <div class="ts-kpi-sub">After 09:40</div>
+                                </div>
+                                <div class="ts-kpi-box">
+                                    <div class="ts-kpi-title">Half days</div>
+                                    <div class="ts-kpi-num" data-att-k4>7</div>
+                                    <div class="ts-kpi-sub">P/2 records</div>
+                                </div>
+                            </div>
+                            <div class="ts-toolbar" data-att-meta>
+                                <span>WFH: 16d · Avg: 8.1 hrs/day · Total: 856.0 hrs · OT: 9 hrs</span>
+                            </div>
+                            <div class="ts-feed">
+                                <div class="ts-row-card">
+                                    <div class="ts-row-head">
+                                        <div class="ts-row-title">Who was in each day?</div>
+                                        <span class="ts-aligned-badge">16 WFH</span>
+                                    </div>
+                                    <div class="ts-row-meta">
+                                        <span data-att-note>Daily staff presence breakdown for Nov 2026 (82.1% attendance)</span>
+                                    </div>
+                                </div>
+                                <div class="ts-row-card">
+                                    <div class="ts-row-head">
+                                        <div class="ts-row-title">How does each person compare to target?</div>
+                                        <span class="ts-tag-chip">3 / 7 ≥ 90%</span>
+                                    </div>
+                                    <div class="ts-row-meta">
+                                        <span>Google SSO self-service views · CL/ML balances auto-computed</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div data-att-view="calendar" style="display:none;flex-direction:column;gap:4px;flex:1;min-height:0;justify-content:center;">
+                            <svg viewBox="0 0 550 185" class="svg-viz" style="max-height:145px;">
+                                <g font-family="var(--font-mono)" font-size="11" text-anchor="middle">
+                                    <rect x="40"  y="8" width="60" height="36" rx="4" fill="rgba(var(--accent-rgb),0.12)" stroke="var(--accent)" stroke-width="0.7"/><text x="70" y="30" fill="#fff">1 WO</text>
+                                    <rect x="108" y="8" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="138" y="30" fill="var(--status-good)">2 P</text>
+                                    <rect x="176" y="8" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-danger)" stroke-width="0.8"/><text x="206" y="30" fill="#fff">3 P*</text>
+                                    <rect x="244" y="8" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="274" y="30" fill="var(--status-good)">4 P</text>
+                                    <rect x="312" y="8" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="342" y="30" fill="var(--status-good)">5 P</text>
+                                    <rect x="380" y="8" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-danger)" stroke-width="0.8"/><text x="410" y="30" fill="#fff">6 P*</text>
+                                    <rect x="448" y="8" width="60" height="36" rx="4" fill="rgba(129,140,248,0.18)" stroke="#818cf8" stroke-width="0.8"/><text x="478" y="30" fill="#818cf8">7 HL</text>
+
+                                    <rect x="40"  y="52" width="60" height="36" rx="4" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="0.8"/><text x="70" y="74" fill="#38bdf8">11 WFH</text>
+                                    <rect x="108" y="52" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="138" y="74" fill="var(--status-good)">12 P</text>
+                                    <rect x="176" y="52" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="206" y="74" fill="var(--status-good)">13 P</text>
+                                    <rect x="244" y="52" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="274" y="74" fill="var(--status-good)">14 P</text>
+                                    <rect x="312" y="52" width="60" height="36" rx="4" fill="rgba(var(--accent-rgb),0.12)" stroke="var(--accent)" stroke-width="0.7"/><text x="342" y="74" fill="#fff">15 WO</text>
+                                    <rect x="380" y="52" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="410" y="74" fill="var(--status-good)">16 P</text>
+                                    <rect x="448" y="52" width="60" height="36" rx="4" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="0.8"/><text x="478" y="74" fill="#38bdf8">21 WFH</text>
+
+                                    <rect x="40"  y="96" width="60" height="36" rx="4" fill="rgba(192,132,252,0.18)" stroke="#c084fc" stroke-width="0.8"/><text x="70" y="118" fill="#c084fc">23 CL</text>
+                                    <rect x="108" y="96" width="60" height="36" rx="4" fill="rgba(192,132,252,0.18)" stroke="#c084fc" stroke-width="0.8"/><text x="138" y="118" fill="#c084fc">24 CL</text>
+                                    <rect x="176" y="96" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="206" y="118" fill="var(--status-good)">25 P</text>
+                                    <rect x="244" y="96" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="274" y="118" fill="var(--status-good)">26 P</text>
+                                    <rect x="312" y="96" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="342" y="118" fill="var(--status-good)">27 P</text>
+                                    <rect x="380" y="96" width="60" height="36" rx="4" fill="rgba(74,222,128,0.16)" stroke="var(--status-good)" stroke-width="0.8"/><text x="410" y="118" fill="var(--status-good)">28 P</text>
+                                    <rect x="448" y="96" width="60" height="36" rx="4" fill="rgba(251,191,36,0.18)" stroke="var(--status-warn)" stroke-width="0.8"/><text x="478" y="118" fill="var(--status-warn)">30 P/2</text>
+
+                                    <text x="275" y="158" fill="var(--muted)" font-size="10">EMPLOYEE 00027 · P (PRESENT) · WFH · CL · HL · WO · P/2</text>
+                                </g>
+                            </svg>
                         </div>
                       </div>`,
                 overlay: ``,
@@ -3639,45 +3850,93 @@
             },
             {
                 title: "Tender Tracker — Bid Pipeline & Stage Board",
-                panelLabel: "Pipeline Stages & Deadline Urgency",
+                panelLabel: "Bid Pipeline · Table & Stage Board",
                 terminal: "> Tracking 4 active UN/NGO/Govt RFPs · Next deadline in 3 days... [OK]",
-                viz: `<div class="aqi-gauge-container">
-                        <div class="aqi-top-label">PROPOSAL PIPELINE · TABLE &amp; STAGE BOARD</div>
-                        <div class="aqi-main-status">4 ACTIVE BIDS TRACKED</div>
-                        <svg viewBox="0 0 550 220" class="svg-viz" style="margin-top: 2px; max-height: 135px;">
-                            <g font-family="var(--font-mono)" font-size="13" fill="var(--muted)">
-                                <rect x="155" y="18" width="290" height="28" fill="rgba(var(--accent-rgb), 0.2)" stroke="var(--accent)" stroke-width="1"/>
-                                <text x="142" y="37" text-anchor="end" fill="#fff">DAY-NRLM</text>
-                                <text x="455" y="37" fill="var(--status-danger)">3d left</text>
-
-                                <rect x="155" y="64" width="260" height="28" fill="rgba(var(--accent-rgb), 0.16)" />
-                                <text x="142" y="83" text-anchor="end" fill="#fff">AKRSP(I)</text>
-                                <text x="425" y="83" fill="var(--status-warn)">4d left</text>
-
-                                <rect x="155" y="110" width="180" height="28" fill="rgba(var(--accent-rgb), 0.12)" />
-                                <text x="142" y="129" text-anchor="end" fill="#fff">UN Women</text>
-                                <text x="345" y="129" fill="var(--status-good)">13d left</text>
-
-                                <rect x="155" y="156" width="140" height="28" fill="rgba(var(--accent-rgb), 0.08)" />
-                                <text x="142" y="175" text-anchor="end" fill="#fff">Stage Board</text>
-                                <text x="305" y="175" fill="#fff">LIVE</text>
-                            </g>
-                        </svg>
-                        <div class="aqi-footer-stats">
-                            <div class="aqi-f-item">
-                                <div class="aqi-f-label">ACTIVE BIDS</div>
-                                <div class="aqi-f-val" style="color:var(--accent)">4</div>
-                                <div class="aqi-f-sub">Identified</div>
+                viz: `<div class="ts-mock">
+                        <div class="ts-topbar">
+                            <div class="ts-brand">
+                                <span>Tender Tracker</span>
+                                <span class="ts-brand-sub">Bid Pipeline · Team Workload</span>
                             </div>
-                            <div class="aqi-f-item">
-                                <div class="aqi-f-label">VIEWS</div>
-                                <div class="aqi-f-val">3 MODES</div>
-                                <div class="aqi-f-sub">Pipeline/Team/Dates</div>
+                            <div class="ts-nav-pills">
+                                <span class="ts-nav-pill active">+ Add Tender</span>
                             </div>
-                            <div class="aqi-f-item">
-                                <div class="aqi-f-label">BOARD</div>
-                                <div class="aqi-f-val">2-WAY</div>
-                                <div class="aqi-f-sub">Table &amp; Stage</div>
+                        </div>
+                        <div class="ts-kpi-strip">
+                            <div class="ts-kpi-box active">
+                                <div class="ts-kpi-title">Active</div>
+                                <div class="ts-kpi-num">4</div>
+                                <div class="ts-kpi-sub">Identified</div>
+                            </div>
+                            <div class="ts-kpi-box">
+                                <div class="ts-kpi-title">Proposal</div>
+                                <div class="ts-kpi-num">0</div>
+                                <div class="ts-kpi-sub">In Review</div>
+                            </div>
+                            <div class="ts-kpi-box">
+                                <div class="ts-kpi-title">Submitted</div>
+                                <div class="ts-kpi-num">0</div>
+                                <div class="ts-kpi-sub">Pitch</div>
+                            </div>
+                            <div class="ts-kpi-box">
+                                <div class="ts-kpi-title">Won</div>
+                                <div class="ts-kpi-num">0</div>
+                                <div class="ts-kpi-sub">Outcomes</div>
+                            </div>
+                        </div>
+                        <div class="ts-filter-row">
+                            <div class="ts-filter-pills" data-tt-filters>
+                                <button type="button" class="ts-filter-pill active" data-tt-filter="table">Tracker Table</button>
+                                <button type="button" class="ts-filter-pill" data-tt-filter="board">Stage Board</button>
+                                <button type="button" class="ts-filter-pill" data-tt-filter="urgent">Urgent (≤4d)</button>
+                            </div>
+                        </div>
+                        <div class="ts-feed" data-tt-view="table">
+                            <div class="ts-row-card" data-tt-urgency="urgent">
+                                <div class="ts-row-head">
+                                    <div class="ts-row-title">Financial Literacy Impact Assessment — DAY-NRLM</div>
+                                    <span class="ts-aligned-badge" style="border-color:var(--status-danger);color:var(--status-danger);">3d left</span>
+                                </div>
+                                <div class="ts-row-meta">
+                                    <span>TT-008 · UN / NGO / Govt · Pre-Bid 17 Nov</span>
+                                    <span class="ts-tag-chip">Due 4 Dec</span>
+                                </div>
+                            </div>
+                            <div class="ts-row-card" data-tt-urgency="urgent">
+                                <div class="ts-row-head">
+                                    <div class="ts-row-title">Skill Development Training Module — AKRSP(I)</div>
+                                    <span class="ts-aligned-badge" style="border-color:var(--status-warn);color:var(--status-warn);">4d left</span>
+                                </div>
+                                <div class="ts-row-meta">
+                                    <span>TT-006 · UN / NGO / Govt · Pre-Bid 2 Dec</span>
+                                    <span class="ts-tag-chip">Due 5 Dec</span>
+                                </div>
+                            </div>
+                            <div class="ts-row-card" data-tt-urgency="normal">
+                                <div class="ts-row-head">
+                                    <div class="ts-row-title">Women's Health &amp; Safety in Textile Sector — UN Women</div>
+                                    <span class="ts-aligned-badge">13d left</span>
+                                </div>
+                                <div class="ts-row-meta">
+                                    <span>TT-007 · UN / NGO / Govt · Pre-Bid 29 Nov</span>
+                                    <span class="ts-tag-chip">Due 14 Dec</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tt-stage-grid" data-tt-view="board" style="display:none;">
+                            <div class="tt-stage-col">
+                                <div class="tt-stage-head"><span>Identified</span><span>4</span></div>
+                                <div class="tt-stage-item">TT-008 · DAY-NRLM (3d)</div>
+                                <div class="tt-stage-item">TT-006 · AKRSP(I) (4d)</div>
+                                <div class="tt-stage-item">TT-007 · UN Women (13d)</div>
+                            </div>
+                            <div class="tt-stage-col">
+                                <div class="tt-stage-head"><span>In Review</span><span>0</span></div>
+                                <div class="tt-stage-empty">Assign owner to move</div>
+                            </div>
+                            <div class="tt-stage-col">
+                                <div class="tt-stage-head"><span>Submitted</span><span>0</span></div>
+                                <div class="tt-stage-empty">Track pitch &amp; outcome</div>
                             </div>
                         </div>
                       </div>`,
@@ -3939,6 +4198,103 @@
                                     ? '> Filtered High match · 19 core M&E, SIA, CSR & survey studies [OK]'
                                     : '> Crawling 57 portals · 1,567 active opportunities · 19 highly matched [OK]';
                                 dbTerminal.innerHTML = `${msg} <span class="terminal-cursor"></span>`;
+                            }
+                        });
+                    });
+                }
+
+                // Wire interactive Attendance Portal (02 PORTAL) filter pills
+                const attFilterWrap = dbMainViz.querySelector('[data-att-filters]');
+                if (attFilterWrap) {
+                    const attPills = attFilterWrap.querySelectorAll('[data-att-filter]');
+                    const summaryView = dbMainViz.querySelector('[data-att-view="summary"]');
+                    const calView = dbMainViz.querySelector('[data-att-view="calendar"]');
+                    const k1 = dbMainViz.querySelector('[data-att-k1]');
+                    const k2 = dbMainViz.querySelector('[data-att-k2]');
+                    const k3 = dbMainViz.querySelector('[data-att-k3]');
+                    const k4 = dbMainViz.querySelector('[data-att-k4]');
+                    const metaEl = dbMainViz.querySelector('[data-att-meta]');
+                    const noteEl = dbMainViz.querySelector('[data-att-note]');
+                    const attPresets = {
+                        all: {
+                            k1: '82.1%', k2: '27.5', k3: '48', k4: '7',
+                            meta: '<span>WFH: 16d · Avg: 8.1 hrs/day · Total: 856.0 hrs · OT: 9 hrs</span>',
+                            note: 'Daily staff presence breakdown for Nov 2026 (82.1% attendance)',
+                            term: '> Syncing Wi-Fi biometric logs · 856.0 hrs logged (3/7 >= 90%)... [OK]'
+                        },
+                        ra: {
+                            k1: '88.4%', k2: '7.5', k3: '14', k4: '2',
+                            meta: '<span>Research Assoc. · WFH: 6d · Avg: 8.3 hrs/day · OT: 4 hrs</span>',
+                            note: 'Research Associate presence slice for Nov 2026 (88.4% attendance)',
+                            term: '> Filtered Attendance Portal: Research Associate slice (88.4% avg)... [OK]'
+                        },
+                        intern: {
+                            k1: '91.2%', k2: '2.0', k3: '5', k4: '1',
+                            meta: '<span>Data Analyst Intern · WFH: 3d · Avg: 8.5 hrs/day · OT: 3 hrs</span>',
+                            note: 'Data Analyst Intern presence slice for Nov 2026 (91.2% attendance)',
+                            term: '> Filtered Attendance Portal: Data Analyst Intern slice (91.2% avg)... [OK]'
+                        }
+                    };
+                    attPills.forEach(p => {
+                        p.addEventListener('click', (ev) => {
+                            ev.stopPropagation();
+                            const mode = p.dataset.attFilter;
+                            attPills.forEach(b => b.classList.toggle('active', b === p));
+                            if (mode === 'calendar') {
+                                if (summaryView) summaryView.style.display = 'none';
+                                if (calView) calView.style.display = 'flex';
+                                if (dbTerminal) {
+                                    dbTerminal.innerHTML = '> Rendering Employee 00027 30-day calendar (P / WFH / CL / HL / WO / P/2)... [OK] <span class="terminal-cursor"></span>';
+                                }
+                            } else {
+                                if (summaryView) summaryView.style.display = 'flex';
+                                if (calView) calView.style.display = 'none';
+                                const preset = attPresets[mode] || attPresets.all;
+                                if (k1) k1.textContent = preset.k1;
+                                if (k2) k2.textContent = preset.k2;
+                                if (k3) k3.textContent = preset.k3;
+                                if (k4) k4.textContent = preset.k4;
+                                if (metaEl) metaEl.innerHTML = preset.meta;
+                                if (noteEl) noteEl.textContent = preset.note;
+                                if (dbTerminal) {
+                                    dbTerminal.innerHTML = `${preset.term} <span class="terminal-cursor"></span>`;
+                                }
+                            }
+                        });
+                    });
+                }
+
+                // Wire interactive Tender Tracker (03 TRACKER) filter pills
+                const ttFilterWrap = dbMainViz.querySelector('[data-tt-filters]');
+                if (ttFilterWrap) {
+                    const ttPills = ttFilterWrap.querySelectorAll('[data-tt-filter]');
+                    const tableView = dbMainViz.querySelector('[data-tt-view="table"]');
+                    const boardView = dbMainViz.querySelector('[data-tt-view="board"]');
+                    const ttCards = dbMainViz.querySelectorAll('[data-tt-urgency]');
+                    ttPills.forEach(p => {
+                        p.addEventListener('click', (ev) => {
+                            ev.stopPropagation();
+                            const mode = p.dataset.ttFilter;
+                            ttPills.forEach(b => b.classList.toggle('active', b === p));
+                            if (mode === 'board') {
+                                if (tableView) tableView.style.display = 'none';
+                                if (boardView) boardView.style.display = 'grid';
+                                if (dbTerminal) {
+                                    dbTerminal.innerHTML = '> Stage Board view · 4 Identified · 0 In Review · 0 Submitted... [OK] <span class="terminal-cursor"></span>';
+                                }
+                            } else {
+                                if (tableView) tableView.style.display = 'flex';
+                                if (boardView) boardView.style.display = 'none';
+                                ttCards.forEach(c => {
+                                    const show = mode === 'urgent' ? (c.dataset.ttUrgency === 'urgent') : true;
+                                    c.style.display = show ? 'flex' : 'none';
+                                });
+                                if (dbTerminal) {
+                                    const msg = mode === 'urgent'
+                                        ? '> Filtered Urgent bids (<= 4 days) · TT-008 (3d) & TT-006 (4d)... [OK]'
+                                        : '> Tracking 4 active UN/NGO/Govt RFPs · Next deadline in 3 days... [OK]';
+                                    dbTerminal.innerHTML = `${msg} <span class="terminal-cursor"></span>`;
+                                }
                             }
                         });
                     });
@@ -4442,6 +4798,124 @@
         projectCards[0]?.classList.add('active-scroll');
         updateDashboard(0);
         initMobileProjectVisuals();
+
+        // ── INTERACTIVE SKILL FILTER ──────────────────────────────────────────
+        (function initSkillFilter() {
+            const filterPills = $$('.skill-filter-pill');
+            const statusEl = $('#skill-filter-status');
+            const summaryEl = $('#skill-filter-summary');
+            const jumpExpBtn = $('#skill-jump-exp');
+            const jumpWorkBtn = $('#skill-jump-work');
+            const clearBtn = $('#skill-clear-btn');
+            const expRows = $$('.exp-row');
+            const projRows = $$('.project-row');
+
+            if (!filterPills.length || !statusEl) return;
+
+            const skillAliases = {
+                'power bi': ['power bi', 'powerbi'],
+                'python': ['python', 'pandas', 'scipy'],
+                'sql': ['sql', 'postgres', 'sqlite'],
+                'dax': ['dax'],
+                'spss': ['spss'],
+                'kobotoolbox': ['kobotoolbox', 'kobo', 'xlsform'],
+                'excel': ['excel', 'xlsx', 'spreadsheet', 'vba', 'power query'],
+                'gemini ai': ['gemini', 'ai'],
+                'figma': ['figma']
+            };
+
+            let activeSkill = null;
+
+            function matchesSkill(el, key) {
+                const text = (el.textContent || '').toLowerCase();
+                const terms = skillAliases[key] || [key];
+                return terms.some(t => text.includes(t));
+            }
+
+            function applySkillFilter(rawSkill, displayLabel) {
+                const key = rawSkill ? rawSkill.trim().toLowerCase() : null;
+                if (!key || key === activeSkill) {
+                    activeSkill = null;
+                    filterPills.forEach(p => p.classList.remove('active'));
+                    expRows.forEach(r => r.classList.remove('skill-match', 'skill-dim'));
+                    projRows.forEach(r => r.classList.remove('skill-match', 'skill-dim'));
+                    statusEl.classList.remove('visible');
+                    return;
+                }
+
+                activeSkill = key;
+                filterPills.forEach(p => {
+                    p.classList.toggle('active', (p.dataset.skill || '').toLowerCase() === key);
+                });
+
+                let expMatches = 0;
+                expRows.forEach(r => {
+                    const hit = matchesSkill(r, key);
+                    r.classList.toggle('skill-match', hit);
+                    r.classList.toggle('skill-dim', !hit);
+                    if (hit) expMatches++;
+                });
+
+                let projMatches = 0;
+                let firstProjIdx = -1;
+                projRows.forEach((r, idx) => {
+                    const hit = matchesSkill(r, key);
+                    r.classList.toggle('skill-match', hit);
+                    r.classList.toggle('skill-dim', !hit);
+                    if (hit) {
+                        projMatches++;
+                        if (firstProjIdx === -1) firstProjIdx = idx;
+                    }
+                });
+
+                if (firstProjIdx !== -1) {
+                    currentActiveIdx = firstProjIdx;
+                    projectCards.forEach((r, i) => r.classList.toggle('active-scroll', i === firstProjIdx));
+                    document.querySelectorAll('.mob-pill').forEach((p, i) => p.classList.toggle('active', i === firstProjIdx));
+                    document.querySelectorAll('.mobile-proj-pill').forEach((p, i) => p.classList.toggle('active', i === firstProjIdx));
+                    updateDashboard(firstProjIdx);
+                }
+
+                const label = (displayLabel || rawSkill).trim().toUpperCase();
+                summaryEl.textContent = `FILTERING BY: ${label} · ${expMatches} ROLE${expMatches === 1 ? '' : 'S'} · ${projMatches} PROJECT${projMatches === 1 ? '' : 'S'}`;
+                if (jumpExpBtn) jumpExpBtn.style.display = expMatches > 0 ? '' : 'none';
+                if (jumpWorkBtn) jumpWorkBtn.style.display = projMatches > 0 ? '' : 'none';
+                statusEl.classList.add('visible');
+            }
+
+            filterPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    applySkillFilter(pill.dataset.skill, pill.textContent);
+                });
+            });
+
+            if (clearBtn) {
+                clearBtn.addEventListener('click', () => applySkillFilter(null));
+            }
+            if (jumpExpBtn) {
+                jumpExpBtn.addEventListener('click', () => {
+                    const target = document.querySelector('.exp-row.skill-match') || document.getElementById('experience');
+                    if (target) lenis.scrollTo(target, { offset: -96, duration: 0.9 });
+                });
+            }
+            if (jumpWorkBtn) {
+                jumpWorkBtn.addEventListener('click', () => {
+                    const target = document.querySelector('.project-row.skill-match') || document.getElementById('projects');
+                    if (target) lenis.scrollTo(target, { offset: -96, duration: 0.9 });
+                });
+            }
+
+            // Allow clicking any skill/tech .tag inside Experience or Selected Work to filter
+            $$('.exp-row .tag, .project-row .tag').forEach(tag => {
+                tag.style.cursor = 'pointer';
+                tag.title = 'Click to filter matching roles & projects';
+                tag.addEventListener('click', (ev) => {
+                    ev.stopPropagation();
+                    const txt = (tag.textContent || '').trim();
+                    if (txt) applySkillFilter(txt, txt);
+                });
+            });
+        })();
 
         // Section number & navbar anchor highlight on scroll
         const sections = $$('section[id]');
