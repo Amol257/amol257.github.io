@@ -2332,6 +2332,249 @@
                 transform: none !important;
             }
         }
+
+        /* ── MARVEL STARK / TVA / MYSTIC HUD ENHANCEMENTS ─────────────────── */
+        @keyframes starkSpinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes starkSpinRev {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        @keyframes vibraniumGlow {
+            0%, 100% { box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.25), 0 0 18px rgba(var(--accent-rgb), 0.08); }
+            50% { box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.55), 0 0 28px rgba(var(--accent-rgb), 0.22); }
+        }
+        @keyframes portalExpand {
+            0% { transform: scale(0.2) rotate(0deg); opacity: 0; }
+            25% { opacity: 0.92; }
+            100% { transform: scale(1.65) rotate(135deg); opacity: 0; }
+        }
+
+        /* Floating Arc Reactor HUD Trigger */
+        #stark-reactor-btn {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 950;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 1px solid rgba(var(--accent-rgb), 0.4);
+            background: var(--surface-glass-scrolled);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s, box-shadow 0.25s;
+            box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.16);
+        }
+        #stark-reactor-btn:hover {
+            transform: scale(1.08);
+            border-color: var(--accent);
+            box-shadow: 0 0 32px rgba(var(--accent-rgb), 0.36);
+        }
+        #stark-reactor-btn .reactor-ring-outer {
+            transform-origin: center;
+            animation: starkSpinSlow 14s linear infinite;
+        }
+        #stark-reactor-btn .reactor-ring-inner {
+            transform-origin: center;
+            animation: starkSpinRev 9s linear infinite;
+        }
+        #stark-reactor-tooltip {
+            position: fixed;
+            right: 88px;
+            bottom: 34px;
+            z-index: 949;
+            padding: 6px 11px;
+            border: 1px solid rgba(var(--accent-rgb), 0.3);
+            background: var(--surface-glass-scrolled);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateX(8px);
+            transition: opacity 0.2s, transform 0.2s;
+            white-space: nowrap;
+        }
+        #stark-reactor-btn:hover + #stark-reactor-tooltip {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* F.R.I.D.A.Y. Tactical Command Palette (Ctrl+K) */
+        #friday-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        #friday-modal.open {
+            display: flex;
+        }
+        .friday-panel {
+            width: 100%;
+            max-width: 560px;
+            background: var(--bg);
+            border: 1px solid rgba(var(--accent-rgb), 0.45);
+            box-shadow: 0 0 48px rgba(var(--accent-rgb), 0.14);
+            font-family: var(--font-mono);
+            overflow: hidden;
+        }
+        .friday-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-soft);
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+        }
+        .friday-close {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            cursor: pointer;
+        }
+        .friday-close:hover { border-color: var(--accent); color: var(--accent); }
+        #friday-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            outline: none;
+        }
+        .friday-list {
+            max-height: 320px;
+            overflow-y: auto;
+            padding: 8px;
+        }
+        .friday-item {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--ink);
+            padding: 10px 12px;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .friday-item:hover, .friday-item.active {
+            background: rgba(var(--accent-rgb), 0.08);
+            border-color: rgba(var(--accent-rgb), 0.35);
+            color: var(--accent);
+        }
+        .friday-tag {
+            font-size: 0.65rem;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+        }
+
+        /* Doctor Strange Mystic Sling-Ring Portal Transition */
+        #mystic-portal {
+            position: fixed;
+            inset: 0;
+            z-index: 1150;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+        }
+        #mystic-portal.firing {
+            opacity: 1;
+        }
+        #mystic-portal.firing svg {
+            animation: portalExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Vibranium Kinetic Border & SHIELD/TVA Dossier Badge */
+        .project-card:hover, .exp-item:hover {
+            animation: vibraniumGlow 2.4s ease-in-out infinite;
+        }
+        .marvel-hud-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px;
+            border: 1px solid rgba(var(--accent-rgb), 0.35);
+            background: rgba(var(--accent-rgb), 0.06);
+            color: var(--accent);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-left: 12px;
+            vertical-align: middle;
+        }
+        .marvel-hud-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+        }
+
+        /* Infinity-Core Pips on Skill Filter Bar */
+        .infinity-cores-strip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: 10px;
+            padding: 4px 9px;
+            border: 1px solid var(--border);
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--muted);
+        }
+        .core-pip {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+        .core-pip:hover { transform: scale(1.45); }
+
+        @media (max-width: 640px) {
+            #stark-reactor-btn { right: 14px; bottom: 14px; width: 48px; height: 48px; }
+            #stark-reactor-tooltip, .marvel-hud-badge, .infinity-cores-strip { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #stark-reactor-btn .reactor-ring-outer,
+            #stark-reactor-btn .reactor-ring-inner,
+            #mystic-portal.firing svg,
+            .project-card:hover, .exp-item:hover {
+                animation: none !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -2571,6 +2814,15 @@
         </div>
         <div class="skill-filter-wrap reveal-item">
             <div class="skill-filter-bar" role="group" aria-label="Filter experience and projects by skill">
+                <span class="infinity-cores-strip" title="6 Analytical Cores (Stark/Infinity Matrix)">
+                    <span>6 CORES</span>
+                    <span class="core-pip" style="background:#38bdf8" title="Python & ETL"></span>
+                    <span class="core-pip" style="background:#facc15" title="Power BI & DAX"></span>
+                    <span class="core-pip" style="background:#f87171" title="SQL & Databases"></span>
+                    <span class="core-pip" style="background:#a855f7" title="AI & LLMs"></span>
+                    <span class="core-pip" style="background:#4ade80" title="Survey QA & Stats"></span>
+                    <span class="core-pip" style="background:#fb923c" title="Cloud & Web"></span>
+                </span>
                 <span class="skill-filter-label">[ FILTER WORK BY SKILL ]</span>
                 <button type="button" class="skill-filter-pill" data-skill="power bi">Power BI</button>
                 <button type="button" class="skill-filter-pill" data-skill="python">Python</button>
@@ -2642,7 +2894,7 @@
     <section id="experience">
         <div class="section-header reveal-item">
             <span class="section-num">[04]</span>
-            <span class="section-title">EXPERIENCE</span>
+            <span class="section-title">EXPERIENCE</span><span class="marvel-hud-badge"><span class="marvel-hud-dot"></span>S.H.I.E.L.D. DOSSIER // LEVEL 7</span>
         </div>
         <div class="reveal-stagger">
             <div class="exp-row">
@@ -5180,6 +5432,127 @@
                 requestAnimationFrame(draw);
             }
             draw();
+        })();
+    </script>
+
+    <!-- MARVEL STARK ARC REACTOR + F.R.I.D.A.Y. COMMAND PALETTE + MYSTIC PORTAL -->
+    <button id="stark-reactor-btn" type="button" aria-label="Open F.R.I.D.A.Y. Tactical HUD (Ctrl+K)">
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <g class="reactor-ring-outer" stroke="var(--accent)" stroke-width="2" stroke-dasharray="10 6">
+                <circle cx="32" cy="32" r="27" opacity="0.85"/>
+            </g>
+            <g class="reactor-ring-inner" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 5">
+                <circle cx="32" cy="32" r="19" opacity="0.65"/>
+            </g>
+            <polygon points="32,18 44,39 20,39" stroke="var(--accent)" stroke-width="1.8" fill="rgba(var(--accent-rgb), 0.14)"/>
+            <circle cx="32" cy="32" r="5" fill="var(--accent)"/>
+        </svg>
+    </button>
+    <div id="stark-reactor-tooltip">F.R.I.D.A.Y. HUD · CTRL+K</div>
+
+    <div id="mystic-portal" aria-hidden="true">
+        <svg width="260" height="260" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="88" stroke="var(--accent)" stroke-width="2.2" stroke-dasharray="14 8"/>
+            <circle cx="100" cy="100" r="68" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 6"/>
+            <rect x="44" y="44" width="112" height="112" stroke="var(--accent)" stroke-width="1.2" opacity="0.75"/>
+            <rect x="44" y="44" width="112" height="112" transform="rotate(45 100 100)" stroke="var(--accent)" stroke-width="1.2" opacity="0.75"/>
+        </svg>
+    </div>
+
+    <div id="friday-modal" role="dialog" aria-modal="true" aria-label="F.R.I.D.A.Y. Tactical Command Palette">
+        <div class="friday-panel">
+            <div class="friday-header">
+                <span>F.R.I.D.A.Y. // TACTICAL PORTFOLIO HUD</span>
+                <button type="button" class="friday-close" id="friday-close-btn">ESC</button>
+            </div>
+            <input id="friday-input" type="text" placeholder="Type a command (e.g. experience, projects, resume, theme)..." autocomplete="off">
+            <div class="friday-list" id="friday-list">
+                <button type="button" class="friday-item" data-cmd="section:#hero"><span>JUMP // HERO BRIEFING</span><span class="friday-tag">PORTAL</span></button>
+                <button type="button" class="friday-item" data-cmd="section:#skills"><span>SCAN // 6 ANALYTICAL CORES</span><span class="friday-tag">SKILLS</span></button>
+                <button type="button" class="friday-item" data-cmd="section:#experience"><span>OPEN // S.H.I.E.L.D. EXPERIENCE DOSSIER</span><span class="friday-tag">WORK</span></button>
+                <button type="button" class="friday-item" data-cmd="section:#projects"><span>INSPECT // DEPLOYED SYSTEMS</span><span class="friday-tag">PROJECTS</span></button>
+                <button type="button" class="friday-item" data-cmd="section:#education"><span>VIEW // CREDENTIALS &amp; EDUCATION</span><span class="friday-tag">EDU</span></button>
+                <button type="button" class="friday-item" data-cmd="resume"><span>DOWNLOAD // ATS RESUME PDF</span><span class="friday-tag">PDF</span></button>
+                <button type="button" class="friday-item" data-cmd="theme"><span>PROTOCOL // TOGGLE DARK &amp; LIGHT HUD</span><span class="friday-tag">THEME</span></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const reactorBtn = document.getElementById('stark-reactor-btn');
+            const modal = document.getElementById('friday-modal');
+            const closeBtn = document.getElementById('friday-close-btn');
+            const input = document.getElementById('friday-input');
+            const items = Array.from(document.querySelectorAll('.friday-item'));
+            const portal = document.getElementById('mystic-portal');
+
+            function firePortal() {
+                if (!portal || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                portal.classList.remove('firing');
+                void portal.offsetWidth;
+                portal.classList.add('firing');
+                setTimeout(() => portal.classList.remove('firing'), 700);
+            }
+
+            function openModal() {
+                modal.classList.add('open');
+                input.value = '';
+                items.forEach(i => i.style.display = 'flex');
+                setTimeout(() => input.focus(), 30);
+            }
+            function closeModal() {
+                modal.classList.remove('open');
+            }
+
+            if (reactorBtn) reactorBtn.addEventListener('click', openModal);
+            if (closeBtn) closeBtn.addEventListener('click', closeModal);
+            if (modal) modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+            document.addEventListener('keydown', e => {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                    e.preventDefault();
+                    modal.classList.contains('open') ? closeModal() : openModal();
+                } else if (e.key === 'Escape' && modal.classList.contains('open')) {
+                    closeModal();
+                }
+            });
+
+            if (input) {
+                input.addEventListener('input', () => {
+                    const q = input.value.trim().toLowerCase();
+                    items.forEach(btn => {
+                        btn.style.display = btn.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+                    });
+                });
+            }
+
+            items.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cmd = btn.getAttribute('data-cmd') || '';
+                    closeModal();
+                    if (cmd.startsWith('section:')) {
+                        const target = document.querySelector(cmd.replace('section:', ''));
+                        if (target) {
+                            firePortal();
+                            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    } else if (cmd === 'resume') {
+                        window.open('AMOL_SINGHAL_Data_Analyst.pdf', '_blank', 'noopener');
+                    } else if (cmd === 'theme') {
+                        const tBtn = document.getElementById('theme-toggle') || document.querySelector('[data-theme-toggle]');
+                        if (tBtn) tBtn.click();
+                        else {
+                            const cur = document.documentElement.getAttribute('data-theme');
+                            document.documentElement.setAttribute('data-theme', cur === 'light' ? 'dark' : 'light');
+                        }
+                    }
+                });
+            });
+
+            document.querySelectorAll('a.nav-anchor[href^="#"]').forEach(link => {
+                link.addEventListener('click', firePortal);
+            });
         })();
     </script>
 </body>
