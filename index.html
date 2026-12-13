@@ -2365,6 +2365,27 @@
             70% { box-shadow: 0 0 0 10px rgba(var(--accent-rgb), 0); }
             100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
         }
+        @keyframes webBurst {
+            0% { transform: scale(0.15) rotate(-12deg); opacity: 0; }
+            25% { opacity: 0.9; }
+            100% { transform: scale(1.6) rotate(12deg); opacity: 0; }
+        }
+        #spidey-web-burst {
+            position: fixed;
+            inset: 0;
+            z-index: 1152;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+        }
+        #spidey-web-burst.firing {
+            opacity: 1;
+        }
+        #spidey-web-burst.firing svg {
+            animation: webBurst 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
         @keyframes webZipShoot {
             0% { height: 0; opacity: 0.95; }
             45% { height: 100vh; opacity: 0.95; }
@@ -5797,6 +5818,23 @@
 
     <div id="doom-scan-sweep" aria-hidden="true"></div>
     <div id="spider-web-line" aria-hidden="true"></div>
+    <div id="spidey-web-burst" aria-hidden="true">
+        <svg width="320" height="320" viewBox="0 0 200 200" fill="none">
+            <g stroke="var(--accent)" stroke-width="1.4">
+                <line x1="100" y1="100" x2="100" y2="8"/>
+                <line x1="100" y1="100" x2="165" y2="35"/>
+                <line x1="100" y1="100" x2="192" y2="100"/>
+                <line x1="100" y1="100" x2="165" y2="165"/>
+                <line x1="100" y1="100" x2="100" y2="192"/>
+                <line x1="100" y1="100" x2="35" y2="165"/>
+                <line x1="100" y1="100" x2="8" y2="100"/>
+                <line x1="100" y1="100" x2="35" y2="35"/>
+                <polygon points="100,65 125,75 135,100 125,125 100,135 75,125 65,100 75,75" opacity="0.85"/>
+                <polygon points="100,38 144,56 162,100 144,144 100,162 56,144 38,100 56,56" opacity="0.65"/>
+                <polygon points="100,14 161,39 186,100 161,161 100,186 39,161 14,100 39,39" opacity="0.45"/>
+            </g>
+        </svg>
+    </div>
 
     <div id="friday-modal" role="dialog" aria-modal="true" aria-label="F.R.I.D.A.Y. Tactical Command Palette">
         <div class="friday-panel">
@@ -5863,11 +5901,18 @@
             const doomHeroBtn = document.getElementById('doom-hero-btn');
             if (doomHeroBtn) doomHeroBtn.addEventListener('click', fireDoomScan);
 
+            const spideyBurst = document.getElementById('spidey-web-burst');
+            function fireSpideyWeb() {
+                if (!spideyBurst || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                spideyBurst.classList.remove('firing');
+                void spideyBurst.offsetWidth;
+                spideyBurst.classList.add('firing');
+                setTimeout(() => spideyBurst.classList.remove('firing'), 1150);
+            }
+
             const spideyEl = document.getElementById('spidey-hero-emblem');
             if (spideyEl) {
-                spideyEl.addEventListener('click', () => {
-                    firePortal();
-                });
+                spideyEl.addEventListener('click', fireSpideyWeb);
             }
 
             const webLine = document.getElementById('spider-web-line');
