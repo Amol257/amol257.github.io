@@ -204,6 +204,9 @@
         }
         #cursor.expand { background: rgba(var(--accent-rgb), 0.1); border: 1.5px solid var(--accent); mix-blend-mode: normal; }
         #cursor.accent { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.14); }
+        #cursor.on-accent { border-color: var(--bg); background: rgba(0, 0, 0, 0.14); }
+        body { caret-color: transparent; }
+        input, textarea { caret-color: var(--accent); }
 
         @media (max-width: 768px) { 
             #cursor { display: none; } 
@@ -3847,10 +3850,11 @@
                 el.addEventListener('mouseenter', () => {
                     cursor.classList.add('expand');
                     targetScale = 1;
-                    if (el.classList.contains('project-row') || el.classList.contains('exp-row')) cursor.classList.add('accent');
+                    if (el.classList.contains('skill-row')) cursor.classList.add('on-accent');
+                    else if (el.classList.contains('project-row') || el.classList.contains('exp-row')) cursor.classList.add('accent');
                 });
                 el.addEventListener('mouseleave', () => {
-                    cursor.classList.remove('expand', 'accent');
+                    cursor.classList.remove('expand', 'accent', 'on-accent');
                     targetScale = 0.22;
                 });
             });
