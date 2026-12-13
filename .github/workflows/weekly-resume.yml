@@ -1,0 +1,38 @@
+name: Weekly Resume Build (RenderCV)
+
+on:
+  schedule:
+    # Every Monday at 12:00 PM IST (06:30 UTC)
+    - cron: '30 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render-resume:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Render ATS Resume PDF
+        working-directory: resume
+        run: |
+          uv tool install "rendercv[full]"
+          rendercv render Amol_Singhal_CV.yaml
+
+      - name: Commit and push updated PDF if changed
+        run: |
+          git config user.name "Amol Singhal"
+          git config user.email "amol.singhal25@gmail.com"
+          if ! git diff --quiet AMOL_SINGHAL_Data_Analyst.pdf; then
+            git add AMOL_SINGHAL_Data_Analyst.pdf
+            git commit -m "chore(resume): weekly cloud RenderCV rebuild"
+            git push
+          else
+            echo "No PDF changes to commit."
+          fi
