@@ -2649,10 +2649,28 @@
             box-shadow: 0 0 12px var(--accent);
         }
 
-        /* Hero Top: Doctor Doom Pill + Spider-Man Hanging Emblem */
+        /* Hero Top: Spider-Man Hanging Emblem & Pendulum Web-Swing */
         @keyframes spideySway {
-            0%, 100% { transform: rotate(-3deg); }
-            50% { transform: rotate(3deg); }
+            0%, 100% { transform: rotate(-16deg); }
+            50% { transform: rotate(16deg); }
+        }
+        @keyframes spideyArcSwing {
+            0% { transform: translate(-15vw, -10px) rotate(32deg); opacity: 0; }
+            15% { opacity: 1; }
+            50% { transform: translate(45vw, 55px) rotate(0deg); opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translate(110vw, -15px) rotate(-35deg); opacity: 0; }
+        }
+        #spidey-swing-across {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1153;
+            pointer-events: none;
+            opacity: 0;
+        }
+        #spidey-swing-across.swinging {
+            animation: spideyArcSwing 1.4s cubic-bezier(0.37, 0, 0.63, 1) forwards;
         }
         .doom-hero-pill {
             display: inline-flex;
@@ -2693,14 +2711,15 @@
             flex-direction: column;
             align-items: center;
             margin-bottom: 10px;
+            transform-origin: top center;
+            animation: spideySway 2.2s ease-in-out infinite;
         }
         .spidey-loader-thread {
             width: 1.5px;
-            height: 36px;
+            height: 38px;
             background: linear-gradient(to bottom, transparent, var(--accent));
         }
         .spidey-loader-icon {
-            animation: spideySway 2.4s ease-in-out infinite;
             filter: drop-shadow(0 0 8px rgba(var(--accent-rgb), 0.55));
         }
         .spidey-hero-hang:hover {
@@ -2709,7 +2728,7 @@
         }
         .spidey-hero-hang .spidey-drop {
             transform-origin: 85px 0;
-            animation: spideySway 5s ease-in-out infinite;
+            animation: spideySway 3.4s ease-in-out infinite;
         }
         @media (max-width: 640px) {
             .doom-hero-pill, .spidey-hero-hang { display: none; }
@@ -5818,6 +5837,14 @@
 
     <div id="doom-scan-sweep" aria-hidden="true"></div>
     <div id="spider-web-line" aria-hidden="true"></div>
+    <div id="spidey-swing-across" aria-hidden="true">
+        <svg width="90" height="140" viewBox="0 0 90 140" fill="none">
+            <line x1="45" y1="0" x2="45" y2="86" stroke="var(--accent)" stroke-width="1.8"/>
+            <circle cx="45" cy="92" r="7" fill="var(--accent)"/>
+            <path d="M45 99 L34 114 L26 110 M45 99 L56 116 L66 108 M45 95 L28 84 M45 95 L62 82" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M41 90 L43 92 M49 90 L47 92" stroke="var(--bg)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </div>
     <div id="spidey-web-burst" aria-hidden="true">
         <svg width="320" height="320" viewBox="0 0 200 200" fill="none">
             <g stroke="var(--accent)" stroke-width="1.4">
@@ -5902,12 +5929,21 @@
             if (doomHeroBtn) doomHeroBtn.addEventListener('click', fireDoomScan);
 
             const spideyBurst = document.getElementById('spidey-web-burst');
+            const spideySwing = document.getElementById('spidey-swing-across');
             function fireSpideyWeb() {
-                if (!spideyBurst || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-                spideyBurst.classList.remove('firing');
-                void spideyBurst.offsetWidth;
-                spideyBurst.classList.add('firing');
-                setTimeout(() => spideyBurst.classList.remove('firing'), 1150);
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                if (spideyBurst) {
+                    spideyBurst.classList.remove('firing');
+                    void spideyBurst.offsetWidth;
+                    spideyBurst.classList.add('firing');
+                    setTimeout(() => spideyBurst.classList.remove('firing'), 1150);
+                }
+                if (spideySwing) {
+                    spideySwing.classList.remove('swinging');
+                    void spideySwing.offsetWidth;
+                    spideySwing.classList.add('swinging');
+                    setTimeout(() => spideySwing.classList.remove('swinging'), 1450);
+                }
             }
 
             const spideyEl = document.getElementById('spidey-hero-emblem');
