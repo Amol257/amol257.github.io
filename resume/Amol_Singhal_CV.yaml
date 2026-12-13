@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+cv:
+  name: Amol Singhal
+  headline: Data Analyst | MIS, BI Dashboards & AI Automation
+  location: Ghaziabad, India
+  email: amol.singhal25@gmail.com
+  phone: +91 9411691825
+  website: https://amol257.github.io
+  social_networks:
+    - network: LinkedIn
+      username: amol-singhal257
+    - network: GitHub
+      username: Amol257
+  sections:
+    professional_summary:
+      - B.Tech Computer Science (Data Science) graduate pursuing an MBA in Business Analytics, currently a Data Analyst Intern at Ikaai India Research. Experienced in building end-to-end MIS automation, validated survey QA pipelines, Power BI dashboards (including 4 dashboards for a national government transit program), and full-stack AI-assisted data platforms using Python, SQL, Power BI, DAX, and React.
+    experience:
+      - company: Ikaai India Research Pvt. Ltd.
+        position: Data Analyst Intern
+        start_date: 2026-10
+        end_date: present
+        location: Delhi, India
+        highlights:
+          - Built **TenderScope** (`tenderscope.ikaai.in`) and **Tender Tracker** (`tracker.ikaai.workers.dev`) using Python, Next.js, and Cloudflare Workers to crawl 13+ state and central portals, extract PDF scope/eligibility, deduplicate tenders, and automate deadline reminders.
+          - Engineered a 3-tier KoboToolbox backcheck and imputation pipeline (`cfi_backcheck_3tier.py`, `cfi_clean_and_impute.py`) across 737 survey forms (Barmer, Jaisalmer, Mulugu, Eluru), reconciling 1,433 cell updates, running OSM GPS village-distance audits, and generating daily Excel/PDF reports with Hinglish WhatsApp surveyor feedback.
+          - Developed and deployed the live **Surveyor Dashboard** (React, Vite, Cloudflare Workers, 60s auto-refresh) and **Staff Attendance Portal** (`ikaai-attendance-portal.onrender.com`, Node/TypeScript, SQL) replacing manual pendrive biometric transfers with Wi-Fi sync, OT/LWP/CL/ML rules, and monthly Excel/PDF reports.
+          - Designed 3 regional **SurveyCTO** forms for the AGNAT project (1,600-submission stratified plan across 20 schools with pre-printed consent IDs), automated DDA/DUSIB portal exports via userscripts and Python, deployed a private AWS Mumbai KoboToolbox server, and built Power BI dashboards (AKRSP, CFI) and SPSS frequency tables.
+      - company: National Capital Region Transport Corporation (NCRTC)
+        position: IT Intern, Data Analytics
+        start_date: 2025-09
+        end_date: 2025-11
+        location: Ghaziabad, India
+        highlights:
+          - Built 4 MIS dashboards in Power BI with advanced DAX to give ministry-level stakeholders real-time visibility into the PM-eBus Sewa national fleet program.
+          - Cut MIS report generation time by 20–25% (and refresh time by ~25%) by replacing manual reporting with automated Excel macros, Power Query, and optimized SQL workflows.
+          - Standardized KPI definitions and report layouts across all 4 dashboards with the Senior GM/IT, validating data accuracy with IT, operations, and ministry liaison teams.
+          - Delivered biweekly review presentations translating technical metrics into plain-language insights for a 5–6 person IT leadership team.
+    projects:
+      - name: '[FundScope: Full-Stack Mutual Fund Analytics Platform](https://amol257.github.io/fundscope/)'
+        highlights:
+          - Built a Next.js 15, Python, and SQLite platform pulling live AMFI API and `yfinance` NAV/holdings data for side-by-side fund screening and comparison.
+          - Implemented a quantitative scoring model (CAGR, Sharpe ratio, Alpha) ranking 32 curated funds across 5 categories, plus **FundBot**, a grounded AI assistant for natural-language queries.
+      - name: '[India AQI Dashboard: AI-Powered National Air Quality Tracker](https://amol257.github.io/aqi-dashboard/)'
+        highlights:
+          - Consolidated live readings from 511 monitoring stations across 28 states using React 19, TypeScript, Python, and Leaflet with daily, weekly, and monthly trend views.
+          - Integrated CPCB 6-tier severity alerts and hourly Gemini AI health-risk insights, deployed on GitHub Pages.
+    skills:
+      - label: Data & Analytics
+        details: Python, SQL, MySQL, Power BI, DAX, SPSS, EDA, Data Cleaning, KPI Validation, SurveyCTO, KoboToolbox (XLSForm)
+      - label: Excel & Automation
+        details: Advanced Excel (XLOOKUP, INDEX-MATCH, Pivot Tables), Power Query, VBA Macros, PowerShell, Userscripts
+      - label: Web & Cloud
+        details: React, TypeScript, Next.js, Node.js, REST APIs, Cloudflare Workers, GitHub Actions, AWS, Render
+      - label: AI & Collaboration
+        details: Gemini AI, Claude AI, Microsoft Copilot, Stakeholder Management, MIS Reporting, Technical Documentation
+    education:
+      - institution: NMIMS CDOE, Mumbai
+        area: Business Analytics Specialization
+        degree: MBA
+        start_date: 2026
+        end_date: present
+      - institution: ABESIT, Ghaziabad (AKTU)
+        area: Computer Science (Data Science Specialization)
+        degree: B.Tech
+        start_date: 2022
+        end_date: 2026
+    certifications:
+      - bullet: '**Generative AI:** Hack2Skill with Google Cloud (May 2025)'
+      - bullet: '**Cloud Computing:** IBM / PBEL Virtual Internship Equivalent (Aug 2025)'
+      - bullet: '**Excel Data Analysis:** Udemy (2025)'
+
+design:
+  theme: engineeringresumes
+  page:
+    size: a4
+    top_margin: 0.35in
+    bottom_margin: 0.35in
+    left_margin: 0.42in
+    right_margin: 0.42in
+    show_footer: false
+    show_top_note: false
+  typography:
+    font_size:
+      body: 8.8pt
+      name: 20pt
+      headline: 9.5pt
+      connections: 8.5pt
+      section_titles: 1.15em
+    line_spacing: 0.42em
+  section_titles:
+    space_above: 0.22cm
+    space_below: 0.08cm
+
+settings:
+  render_command:
+    pdf_path: ../AMOL_SINGHAL_Data_Analyst.pdf
+    dont_generate_html: true
+    dont_generate_markdown: true
+    dont_generate_png: true
