@@ -63,8 +63,10 @@ Last sync: {last_sync or 'Initial baseline'}
 
 Rules:
 - ONLY update the `highlights` under `Ikaai India Research Pvt. Ltd.` (and `skills` if a major new tool was used) to reflect any new verified achievements from the digest.
+- Frame everything strictly for a Data Analyst position (ETL, data cleaning/validation, KPI dashboards, MIS reporting, SQL/Python automation, statistical analysis).
+- Do NOT mention specific client/internal project names, place/district names, WhatsApp feedback, or specific form/cell counts; describe the analytical work and scale (e.g., 50+ portals) generically.
 - Keep the exact RenderCV v2.8 structure, `design` block, `settings` block, NCRTC experience, projects, education, and certifications intact.
-- Keep the entire resume strictly 1 page (4 concise, metric-driven bullets for Ikaai).
+- Keep the entire resume strictly 1 page (4 concise, impact-driven bullets for Ikaai).
 - Output ONLY the complete valid YAML inside a single ```yaml ... ``` block.
 
 --- CURRENT YAML ---
@@ -116,66 +118,50 @@ def update_yaml_with_gemini(digest_text: str, last_sync: str | None) -> bool:
         test_path.unlink(missing_ok=True)
 
 
+def find_drive_desktop_dir(state: dict) -> Path | None:
+    """Locate a mounted Google Drive for Desktop 'My Drive' folder."""
+    configured = os.environ.get("DRIVE_SYNC_DIR") or state.get("drive_sync_dir")
+    if configured:
+        p = Path(configured)
+        if p.parent.exists():
+            return p
+
+    for letter in ("G", "H", "I", "F", "E", "D"):
+        candidate = Path(f"{letter}:\\My Drive")
+        if candidate.exists():
+            return candidate / "Resume"
+    return None
+
+
 def sync_google_drive(state: dict) -> str | None:
-    """Upload or update AMOL_SINGHAL_Data_Analyst.pdf in Google Drive."""
-    gdrive_bin = shutil.which("gdrive")
-    if not gdrive_bin:
-        print("gdrive CLI not found in PATH; skipping Drive upload.", file=sys.stderr)
+    """Sync AMOL_SINGHAL_Data_Analyst.pdf via Google Drive for Desktop or rclone."""
+    drive_dir = find_drive_desktop_dir(state)
+    if drive_dir is not None:
+        drive_dir.mkdir(parents=True, exist_ok=True)
+        dest = drive_dir / DRIVE_FILE_NAME
+        shutil.copy2(PDF_PATH, dest)
+        print(f"Copied {DRIVE_FILE_NAME} to Google Drive for Desktop: {dest}")
         return state.get("drive_file_id")
 
-    env = os.environ.copy()
-    env["AGY_ACCOUNT"] = DRIVE_ACCOUNT
+    rclone_bin = shutil.which("rclone")
+    rclone_remote = os.environ.get("RCLONE_DRIVE_REMOTE") or state.get("rclone_remote") or "gdrive_amol"
+    if rclone_bin:
+        remotes = subprocess.run([rclone_bin, "listremotes"], capture_output=True, text=True)
+        if f"{rclone_remote}:" in remotes.stdout:
+            target = f"{rclone_remote}:Resume/{DRIVE_FILE_NAME}"
+            proc = subprocess.run([rclone_bin, "copyto", str(PDF_PATH), target], capture_output=True, text=True)
+            if proc.returncode == 0:
+                print(f"Uploaded via rclone to {target}")
+                return state.get("drive_file_id")
+            print(f"rclone upload failed: {proc.stderr.strip()}", file=sys.stderr)
 
-    file_id = state.get("drive_file_id")
-    if not file_id:
-        # Check if file already exists in Drive root
-        ls_proc = subprocess.run(
-            [gdrive_bin, "readonly", "ls", "--query", f"name='{DRIVE_FILE_NAME}' and trashed=false", "--json"],
-            capture_output=True,
-            text=True,
-            env=env,
-        )
-        if ls_proc.returncode == 0 and ls_proc.stdout.strip():
-            try:
-                data = json.loads(ls_proc.stdout)
-                files = data if isinstance(data, list) else data.get("files", [])
-                if files:
-                    file_id = files[0].get("id")
-            except json.JSONDecodeError:
-                pass
-
-    if file_id:
-        print(f"Updating existing Google Drive file ({file_id}) for {DRIVE_ACCOUNT} ...")
-        proc = subprocess.run(
-            [gdrive_bin, "mutate", "update", file_id, "--file", str(PDF_PATH)],
-            capture_output=True,
-            text=True,
-            env=env,
-        )
-        if proc.returncode == 0:
-            print("Google Drive file updated in place.")
-            return file_id
-        print(f"Drive update failed: {proc.stderr.strip()}", file=sys.stderr)
-        return file_id
-
-    print(f"Uploading {DRIVE_FILE_NAME} to Google Drive ({DRIVE_ACCOUNT}) ...")
-    proc = subprocess.run(
-        [gdrive_bin, "mutate", "upload", str(PDF_PATH), "--name", DRIVE_FILE_NAME, "--json"],
-        capture_output=True,
-        text=True,
-        env=env,
+    print(
+        "Google Drive for Desktop ('G:\\My Drive') is not mounted and no rclone remote "
+        f"'{rclone_remote}:' was found. Open Google Drive for Desktop (signed in as {DRIVE_ACCOUNT}) "
+        "or set drive_sync_dir in resume/.sync_state.json.",
+        file=sys.stderr,
     )
-    if proc.returncode == 0:
-        try:
-            res = json.loads(proc.stdout)
-            new_id = res.get("id")
-            print(f"Uploaded to Google Drive (id={new_id}).")
-            return new_id
-        except json.JSONDecodeError:
-            print("Uploaded to Google Drive.")
-            return None
-    print(f"Drive upload failed: {proc.stderr.strip()}", file=sys.stderr)
-    return None
+    return state.get("drive_file_id")
 
 
 def git_push_updates() -> None:

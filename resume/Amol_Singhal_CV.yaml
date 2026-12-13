@@ -21,10 +21,10 @@ cv:
         end_date: present
         location: Delhi, India
         highlights:
-          - Built **TenderScope** (`tenderscope.ikaai.in`) and **Tender Tracker** (`tracker.ikaai.workers.dev`) using Python, Next.js, and Cloudflare Workers to crawl 13+ state and central portals, extract PDF scope/eligibility, deduplicate tenders, and automate deadline reminders.
-          - Engineered a 3-tier KoboToolbox backcheck and imputation pipeline (`cfi_backcheck_3tier.py`, `cfi_clean_and_impute.py`) across 737 survey forms (Barmer, Jaisalmer, Mulugu, Eluru), reconciling 1,433 cell updates, running OSM GPS village-distance audits, and generating daily Excel/PDF reports with Hinglish WhatsApp surveyor feedback.
-          - Developed and deployed the live **Surveyor Dashboard** (React, Vite, Cloudflare Workers, 60s auto-refresh) and **Staff Attendance Portal** (`ikaai-attendance-portal.onrender.com`, Node/TypeScript, SQL) replacing manual pendrive biometric transfers with Wi-Fi sync, OT/LWP/CL/ML rules, and monthly Excel/PDF reports.
-          - Designed 3 regional **SurveyCTO** forms for the AGNAT project (1,600-submission stratified plan across 20 schools with pre-printed consent IDs), automated DDA/DUSIB portal exports via userscripts and Python, deployed a private AWS Mumbai KoboToolbox server, and built Power BI dashboards (AKRSP, CFI) and SPSS frequency tables.
+          - Built an automated tender intelligence and tracking pipeline using Python, SQL, and web dashboards to crawl 50+ government and enterprise portals, extract scope and eligibility criteria from PDFs, deduplicate records, and automate deadline alerts.
+          - Engineered an automated 3-tier survey data quality, cleaning, and imputation pipeline in Python, reconciling field inconsistencies, auditing GPS coordinates, and generating daily Excel and PDF validation reports.
+          - Developed live operational MIS dashboards and a Wi-Fi biometric attendance analytics system (SQL, Node/TypeScript, React) with automated OT, leave, and shift rules, producing one-click monthly Excel and PDF stakeholder reports.
+          - Designed digital survey instruments (XLSForm, SurveyCTO, KoboToolbox) with stratified sampling plans, automated portal data extraction scripts, and delivered interactive Power BI dashboards and SPSS frequency tables.
       - company: National Capital Region Transport Corporation (NCRTC)
         position: IT Intern, Data Analytics
         start_date: 2025-09
