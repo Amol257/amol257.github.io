@@ -3037,6 +3037,7 @@
                     <button class="mob-pill" data-index="3" aria-label="Jump to PM-eBus">04 EBUS</button>
                     <button class="mob-pill" data-index="4" aria-label="Jump to India AQI">05 AQI</button>
                     <button class="mob-pill" data-index="5" aria-label="Jump to FundScope">06 FUNDS</button>
+                    <button class="mob-pill" data-index="6" aria-label="Jump to Surveyor Dashboard">07 SURVEY</button>
                 </div>
             </div>
         </div>
@@ -3278,10 +3279,49 @@
                         </div>
                     </div>
                 </div>
+                <div class="project-row" data-index="6">
+                    <div class="project-codestream"></div>
+                    <div class="project-top-row">
+                        <span class="project-num-tag">[ PROJECT 07 / 07 ]</span>
+                        <div class="project-top-right">
+                            <span class="project-year">2026</span>
+                            <a href="https://surveyor-dashboard.ikaai.workers.dev/" target="_blank" class="view-link" onclick="event.stopPropagation()">[ VIEW ↗ ]</a>
+                        </div>
+                    </div>
+                    <div class="project-main">
+                        <h2 class="project-name">SURVEYOR DASHBOARD</h2>
+                    </div>
+                    <div class="project-impact-pill">
+                        <span class="pill-icon">✦</span>
+                        <span>Live village &amp; district sample tracking with 60s auto-refresh &amp; Excel exports</span>
+                    </div>
+                    <div class="project-mobile-viz" id="mob-viz-6"></div>
+                    <p class="project-summary-text">
+                        Real-time survey analytics dashboard built with React, Vite, and Cloudflare Workers—tracking daily submissions, district-level sample targets, village completion rates, and one-click filtered Excel exports.
+                    </p>
+                    <div class="project-tags-row">
+                        <span class="tag">React</span>
+                        <span class="tag">Cloudflare Workers</span>
+                        <span class="tag">Data Analysis</span>
+                        <span class="tag">Excel Export</span>
+                        <span class="tag">Live Sync</span>
+                    </div>
+                    <div class="project-toggle-hint"></div>
+                    <div class="project-desc">
+                        <div class="project-desc-inner">
+                            <div class="project-story">
+                                <span><span class="story-label">BEFORE</span>Field submission progress and village sample targets had to be checked manually via raw spreadsheet exports</span>
+                                <span><span class="story-label">PROBLEM</span>No live visibility into district-level sample completion, daily surveyor velocity, or pending village quotas</span>
+                                <span><span class="story-label">FIX</span>Built a React + Cloudflare Workers analytics dashboard with VillageTracker, Today/7D/All filters, 60s auto-refresh, and filtered raw Excel export</span>
+                                <span><span class="story-label">RESULT</span>Instant operational visibility into submission velocity, district sample targets, and village-level completion across active field surveys</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
                 <div class="projects-end-indicator">
                     <div class="end-line"></div>
-                    <div class="end-label">[ END OF SELECTED ARCHIVE — 06 / 06 ]</div>
+                    <div class="end-label">[ END OF SELECTED ARCHIVE — 07 / 07 ]</div>
                 </div>
 
             </div>
@@ -3304,6 +3344,7 @@
                             <button class="mobile-proj-pill" data-index="3" aria-label="View Project 04 PM-eBus">04 EBUS</button>
                             <button class="mobile-proj-pill" data-index="4" aria-label="View Project 05 AQI">05 AQI</button>
                             <button class="mobile-proj-pill" data-index="5" aria-label="View Project 06 FundScope">06 FUNDS</button>
+                            <button class="mobile-proj-pill" data-index="6" aria-label="View Project 07 Surveyor Dashboard">07 SURVEY</button>
                         </div>
                         <div class="dashboard-status status-badge"><span class="status-dot"></span> LIVE</div>
                     </div>
@@ -4382,6 +4423,67 @@
                         ["quant Small Cap", "Small Cap", "74.0"],
                         ["Parag Parikh Flexi", "Mid Cap", "64.2"],
                         ["UTI Nifty Index", "Index", "46.7"]
+                    ]
+                }
+            },
+            {
+                title: "Surveyor Dashboard — Live Sample & Velocity Analytics",
+                panelLabel: "District Sample Completion & Daily Velocity",
+                terminal: "> Syncing KoboToolbox submissions (60s auto-refresh)... [OK]",
+                viz: `<div class="aqi-gauge-container">
+                        <div class="aqi-top-label">FIELD ANALYTICS TELEMETRY</div>
+                        <div class="aqi-main-status">SAMPLE TRACKING — LIVE</div>
+                        <svg viewBox="0 0 550 220" class="svg-viz" style="margin-top: 4px; max-height: 140px;">
+                            <g font-family="var(--font-mono)" font-size="13" fill="var(--muted)">
+                                <rect x="148" y="18" width="310" height="26" fill="rgba(var(--accent-rgb), 0.18)" />
+                                <rect x="148" y="18" width="310" height="26" fill="none" stroke="var(--accent)" stroke-width="1"/>
+                                <text x="134" y="36" text-anchor="end" fill="#fff">District A</text>
+                                <text x="468" y="36" fill="#fff">96%</text>
+
+                                <rect x="148" y="62" width="275" height="26" fill="rgba(var(--accent-rgb), 0.15)" />
+                                <text x="134" y="80" text-anchor="end" fill="#fff">District B</text>
+                                <text x="433" y="80" fill="#fff">85%</text>
+
+                                <rect x="148" y="106" width="240" height="26" fill="rgba(var(--accent-rgb), 0.12)" />
+                                <text x="134" y="124" text-anchor="end" fill="#fff">District C</text>
+                                <text x="398" y="124" fill="#fff">74%</text>
+
+                                <rect x="148" y="150" width="292" height="26" fill="rgba(var(--accent-rgb), 0.16)" />
+                                <text x="134" y="168" text-anchor="end" fill="#fff">District D</text>
+                                <text x="450" y="168" fill="#fff">90%</text>
+                            </g>
+                        </svg>
+                        <div class="aqi-footer-stats">
+                            <div class="aqi-f-item">
+                                <div class="aqi-f-label">REFRESH</div>
+                                <div class="aqi-f-val">60s</div>
+                                <div class="aqi-f-sub">Auto-Sync</div>
+                            </div>
+                            <div class="aqi-f-item">
+                                <div class="aqi-f-label">FILTERS</div>
+                                <div class="aqi-f-val">Today / 7D</div>
+                                <div class="aqi-f-sub">State &amp; District</div>
+                            </div>
+                            <div class="aqi-f-item">
+                                <div class="aqi-f-label">EXPORT</div>
+                                <div class="aqi-f-val">.XLSX</div>
+                                <div class="aqi-f-sub">Filtered Raw Data</div>
+                            </div>
+                        </div>
+                      </div>`,
+                overlay: ``,
+                kpis: [
+                    { label: "Sample Target Progress", value: "86.3%", percent: 86 },
+                    { label: "Live Sync Uptime", value: "99.9%", percent: 100 }
+                ],
+                table: {
+                    label: "Analytics Modules",
+                    headers: ["Module", "Capability", "Status"],
+                    rows: [
+                        ["VillageTracker", "Quota vs Submitted", "LIVE"],
+                        ["District Bars", "Completion %", "LIVE"],
+                        ["Date Filters", "Today / 7D / All", "LIVE"],
+                        ["Excel Export", "Filtered Raw Sheet", "READY"]
                     ]
                 }
             }
