@@ -2544,12 +2544,15 @@
 
         /* Infinity-Core Pips on Skill Filter Bar */
         .infinity-cores-strip {
+            position: relative;
+            z-index: 2;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            margin-left: 10px;
-            padding: 4px 9px;
+            margin-right: 10px;
+            padding: 4px 10px;
             border: 1px solid var(--border);
+            background: var(--bg);
             font-family: var(--font-mono);
             font-size: 0.65rem;
             color: var(--muted);
